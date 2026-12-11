@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, type Dataset } from "../lib/api";
+import Screen from "../components/Screen";
 import Mascot from "../components/Mascot";
-import Icon from "../components/Icons";
-import PageHeader from "../components/PageHeader";
 
 interface AskResponse {
   sql: string;
@@ -51,117 +50,123 @@ export default function AskPage() {
     }
   }
 
-  const suggestions = current ? ["How many rows are there?", `What are the most common values of ${current.columns[0]}?`, "Show me 5 example rows"] : [];
-  const mood = loading ? "thinking" : msgs.at(-1)?.from === "pip" ? ((msgs.at(-1) as { failed?: boolean }).failed ? "worried" : "cheer") : "happy";
+  const suggestions = current ? ["How many rows are there?", `Most common ${current.columns[0]}?`, "Show me 5 example rows"] : [];
+  const lastPip = msgs.at(-1)?.from === "pip" ? (msgs.at(-1) as { failed?: boolean }) : null;
+  const mood = loading ? "thinking" : lastPip ? (lastPip.failed ? "worried" : "cheer") : "happy";
+
+  const right =
+    datasets && datasets.length > 1 ? (
+      <select aria-label="Table" value={table} onChange={(e) => setParams({ table: e.target.value })}>
+        {datasets.map((d) => (
+          <option key={d.name} value={d.name}>
+            {d.label}
+          </option>
+        ))}
+      </select>
+    ) : (
+      current?.label
+    );
+
+  if (datasets && datasets.length === 0) {
+    return (
+      <Screen tone="sky" left={<Link to="/">← Home</Link>}>
+        <div className="flood">
+          <h1 className="mega">No data yet.</h1>
+          <p className="sub">Give me a file and I can answer questions about it.</p>
+          <div className="pip">
+            <Mascot mood="thinking" size={200} />
+          </div>
+        </div>
+        <Link to="/data" className="cta">
+          Upload data <span>→</span>
+        </Link>
+      </Screen>
+    );
+  }
 
   return (
-    <div className="chat">
-      <PageHeader
-        title="Ask Pip"
-        sub={current ? `${current.row_count.toLocaleString()} rows` : undefined}
-        right={
-          datasets && datasets.length > 1 ? (
-            <select className="mini" aria-label="Table" value={table} onChange={(e) => setParams({ table: e.target.value })}>
-              {datasets.map((d) => (
-                <option key={d.name} value={d.name}>
-                  {d.label}
-                </option>
-              ))}
-            </select>
-          ) : undefined
-        }
-      />
-
-      <div className="chat-body">
-        <div className="chat-hero">
-          <Mascot mood={mood} size={msgs.length ? 96 : 168} />
-          {msgs.length === 0 && datasets && (
-            <>
-              <h1 className="display">{datasets.length ? "What would you like to know?" : "I need some data first"}</h1>
-              <p className="lead">{current ? `I'm looking at “${current.label}”. Ask in your own words.` : datasets.length ? "" : "Upload a file and I can answer questions about it."}</p>
-              {datasets.length === 0 && (
-                <Link to="/data" className="btn btn-ink">
-                  <Icon name="upload" size={18} /> Upload data
-                </Link>
-              )}
-            </>
-          )}
-        </div>
-
-        {msgs.map((m, i) =>
-          m.from === "me" ? (
-            <div key={i} className="msg msg-me">
-              {m.text}
-            </div>
-          ) : (
-            <div key={i} className="msg msg-pip">
-              <p>{m.text}</p>
-              {m.result && m.result.rows.length > 0 && (
-                <div className="table-wrap">
-                  <table>
-                    <thead>
-                      <tr>
-                        {m.result.columns.map((c) => (
-                          <th key={c}>{c}</th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {m.result.rows.slice(0, 50).map((r, n) => (
-                        <tr key={n}>
-                          {m.result!.columns.map((c) => (
-                            <td key={c}>{r[c] == null ? "" : String(r[c])}</td>
-                          ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-              {(m.result?.sql || m.sql) && (
-                <details>
-                  <summary className="muted small">How I worked it out</summary>
-                  <pre className="code">{m.result?.sql ?? m.sql}</pre>
-                </details>
-              )}
-            </div>
-          ),
-        )}
-        {loading && (
-          <div className="msg msg-pip typing" aria-label="Pip is thinking">
-            <i />
-            <i />
-            <i />
-          </div>
-        )}
-        <div ref={end} />
-      </div>
-
-      {current && (
-        <div className="composer">
-          {msgs.length === 0 && (
-            <div className="chips">
+    <Screen tone="sky" left={<Link to="/">← Home</Link>} right={right}>
+      <div className="flood">
+        {msgs.length === 0 ? (
+          <>
+            <h1 className="mega">Ask Pip.</h1>
+            <p className="sub">{current ? `I'm looking at “${current.label}”. Ask in your own words, or tap one.` : " "}</p>
+            <div className="opts">
               {suggestions.map((s) => (
-                <button key={s} type="button" className="chip" onClick={() => void ask(s)}>
-                  {s}
+                <button key={s} type="button" className="opt" onClick={() => void ask(s)}>
+                  {s} <span>→</span>
                 </button>
               ))}
             </div>
-          )}
-          <form
-            className="composer-bar"
-            onSubmit={(e: FormEvent) => {
-              e.preventDefault();
-              void ask(question);
-            }}
-          >
-            <input value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Ask anything…" aria-label="Your question" />
-            <button className="round round-ink" aria-label="Send" disabled={loading || !question.trim()}>
-              <Icon name="send" size={20} />
-            </button>
-          </form>
+          </>
+        ) : (
+          <div className="thread">
+            {msgs.map((m, i) =>
+              m.from === "me" ? (
+                <div key={i} className="msg msg-me">
+                  {m.text}
+                </div>
+              ) : (
+                <div key={i} className="msg msg-pip">
+                  <p>{m.text}</p>
+                  {m.result && m.result.rows.length > 0 && (
+                    <div className="table-wrap">
+                      <table>
+                        <thead>
+                          <tr>
+                            {m.result.columns.map((c) => (
+                              <th key={c}>{c}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {m.result.rows.slice(0, 50).map((r, n) => (
+                            <tr key={n}>
+                              {m.result!.columns.map((c) => (
+                                <td key={c}>{r[c] == null ? "" : String(r[c])}</td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                  {(m.result?.sql || m.sql) && (
+                    <details>
+                      <summary>How I worked it out</summary>
+                      <pre className="code">{m.result?.sql ?? m.sql}</pre>
+                    </details>
+                  )}
+                </div>
+              ),
+            )}
+            {loading && (
+              <div className="msg msg-pip typing" aria-label="Pip is thinking">
+                <i />
+                <i />
+                <i />
+              </div>
+            )}
+            <div ref={end} />
+          </div>
+        )}
+        <div className="pip">
+          <Mascot mood={mood} size={msgs.length ? 110 : 170} />
         </div>
-      )}
-    </div>
+      </div>
+
+      <form
+        className="cta cta-input"
+        onSubmit={(e: FormEvent) => {
+          e.preventDefault();
+          void ask(question);
+        }}
+      >
+        <input value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Type a question" aria-label="Your question" />
+        <button aria-label="Send" disabled={loading || !question.trim()}>
+          →
+        </button>
+      </form>
+    </Screen>
   );
 }

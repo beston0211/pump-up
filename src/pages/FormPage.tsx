@@ -1,37 +1,36 @@
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import Screen from "../components/Screen";
 import Mascot from "../components/Mascot";
-import Icon, { type IconName } from "../components/Icons";
-import PageHeader from "../components/PageHeader";
 import { saveEntry, useOnline } from "../lib/outbox";
 
 /**
- * Guided record flow: Pip asks one question per screen.
- * To change what gets recorded, edit `steps` (and the saveEntry call at the bottom).
+ * Guided record flow: one question per screen, one button at the bottom.
+ * To change what gets recorded, edit `steps` (and the saveEntry call below).
  */
 type Step =
   | { key: "title" | "note"; ask: string; hint?: string; type: "text" | "textarea"; placeholder?: string; optional?: boolean }
   | { key: "amount"; ask: string; hint?: string; type: "number"; placeholder?: string; optional?: boolean }
-  | { key: "category"; ask: string; hint?: string; type: "choice"; options: { value: string; label: string; icon: IconName }[]; optional?: boolean };
+  | { key: "category"; ask: string; hint?: string; type: "choice"; options: { value: string; label: string }[]; optional?: boolean };
 
 const steps: Step[] = [
   { key: "title", ask: "What are we recording?", hint: "A short name is fine.", type: "text", placeholder: "e.g. Clinic visit" },
   {
     key: "category",
-    ask: "What kind of record is it?",
+    ask: "What kind is it?",
     type: "choice",
     options: [
-      { value: "general", label: "General", icon: "tag" },
-      { value: "idea", label: "Idea", icon: "idea" },
-      { value: "issue", label: "Issue", icon: "alert" },
-      { value: "feedback", label: "Feedback", icon: "ask" },
+      { value: "general", label: "General" },
+      { value: "idea", label: "Idea" },
+      { value: "issue", label: "Issue" },
+      { value: "feedback", label: "Feedback" },
     ],
   },
-  { key: "amount", ask: "Is there a number to note?", hint: "Skip this if there isn't one.", type: "number", placeholder: "0", optional: true },
-  { key: "note", ask: "Anything else I should write down?", type: "textarea", placeholder: "Add a note…", optional: true },
+  { key: "amount", ask: "Any number to note?", hint: "Skip this if there isn't one.", type: "number", placeholder: "0", optional: true },
+  { key: "note", ask: "Anything else?", hint: "I'll write it down.", type: "textarea", placeholder: "Add a note", optional: true },
 ];
 
-const empty = { title: "", category: "general", amount: "", note: "" };
+const empty = { title: "", category: "", amount: "", note: "" };
 
 export default function FormPage() {
   const navigate = useNavigate();
@@ -65,77 +64,74 @@ export default function FormPage() {
 
   if (done) {
     return (
-      <section className="flow flow-done">
-        <div className="stage-art">
-          <Mascot mood="cheer" size={232} />
+      <Screen tone="green" left="Record" right={online ? "Sending" : "Saved on phone"}>
+        <div className="flood">
+          <h1 className="mega">Saved.</h1>
+          <p className="sub">{online ? "I'm sending it now." : "It's safe on this phone. I'll send it when we're back online."}</p>
+          <div className="pip">
+            <Mascot mood="cheer" size={220} />
+          </div>
         </div>
-        <h1 className="display">Saved!</h1>
-        <p className="lead">{online ? "I'm sending it now." : "It's safe on this phone. I'll send it when we're back online."}</p>
-        <div className="flow-actions">
-          <button
-            className="btn btn-ink btn-block"
-            onClick={() => {
-              setForm(empty);
-              setI(0);
-              setDone(false);
-            }}
-          >
-            Add another
-          </button>
-          <button className="btn btn-ghost btn-block" onClick={() => navigate("/")}>
-            Back home
-          </button>
-        </div>
-      </section>
+        <Link to="/" className="cta cta-quiet">
+          Back home
+        </Link>
+        <button
+          className="cta"
+          onClick={() => {
+            setForm(empty);
+            setI(0);
+            setDone(false);
+          }}
+        >
+          Add another <span>→</span>
+        </button>
+      </Screen>
     );
   }
 
   return (
-    <form className="flow" onSubmit={submit}>
-      <PageHeader
-        close={i === 0}
-        onBack={() => (i === 0 ? navigate("/") : setI(i - 1))}
-        right={<span className="muted small">{i + 1} of {steps.length}</span>}
-      />
-      <div className="progress" aria-hidden>
-        {steps.map((s, n) => (
-          <i key={s.key} className={n <= i ? "on" : ""} />
-        ))}
-      </div>
-
-      <div className="question" key={step.key}>
-        <Mascot mood={online ? "happy" : "sleepy"} size={112} />
-        <div className="bubble bubble-up">
-          <h2>{step.ask}</h2>
-          {step.hint && <p className="muted">{step.hint}</p>}
+    <Screen
+      tone="yellow"
+      left={
+        <button type="button" onClick={() => (i === 0 ? navigate("/") : setI(i - 1))}>
+          {i === 0 ? "✕ Close" : "← Back"}
+        </button>
+      }
+      right={`${i + 1} of ${steps.length}`}
+    >
+      <form id="flow" className="flood" onSubmit={submit}>
+        <div className="bar" aria-hidden>
+          <i style={{ width: `${((i + 1) / steps.length) * 100}%` }} />
         </div>
+        <div className="q" key={step.key}>
+          <h1 className="mega mega-q">{step.ask}</h1>
+          {step.hint && <p className="sub">{step.hint}</p>}
 
-        {step.type === "choice" && (
-          <div className="choices">
-            {step.options.map((o) => (
-              <button type="button" key={o.value} className={`choice tone-${o.value}${value === o.value ? " on" : ""}`} onClick={() => void next({ [step.key]: o.value })}>
-                <span className="choice-icon">
-                  <Icon name={o.icon} size={26} />
-                </span>
-                {o.label}
-              </button>
-            ))}
-          </div>
-        )}
-        {step.type === "text" && <input className="big" autoFocus value={value} placeholder={step.placeholder} onChange={(e) => setForm({ ...form, [step.key]: e.target.value })} />}
-        {step.type === "number" && (
-          <input className="big big-num" autoFocus type="number" inputMode="decimal" step="any" value={value} placeholder={step.placeholder} onChange={(e) => setForm({ ...form, [step.key]: e.target.value })} />
-        )}
-        {step.type === "textarea" && <textarea className="big" autoFocus rows={4} value={value} placeholder={step.placeholder} onChange={(e) => setForm({ ...form, [step.key]: e.target.value })} />}
-      </div>
+          {step.type === "choice" && (
+            <div className="opts">
+              {step.options.map((o) => (
+                <button type="button" key={o.value} className={`opt${value === o.value ? " on" : ""}`} onClick={() => void next({ [step.key]: o.value })}>
+                  {o.label} <span>→</span>
+                </button>
+              ))}
+            </div>
+          )}
+          {step.type === "text" && <input className="big" autoFocus value={value} placeholder={step.placeholder} onChange={(e) => setForm({ ...form, [step.key]: e.target.value })} />}
+          {step.type === "number" && (
+            <input className="big big-num" autoFocus type="number" inputMode="decimal" step="any" value={value} placeholder={step.placeholder} onChange={(e) => setForm({ ...form, [step.key]: e.target.value })} />
+          )}
+          {step.type === "textarea" && <textarea className="big" autoFocus rows={3} value={value} placeholder={step.placeholder} onChange={(e) => setForm({ ...form, [step.key]: e.target.value })} />}
+        </div>
+        <div className="pip">
+          <Mascot mood={online ? "happy" : "sleepy"} size={150} />
+        </div>
+      </form>
 
       {step.type !== "choice" && (
-        <div className="flow-actions">
-          <button className="btn btn-ink btn-block" disabled={!canContinue}>
-            {last ? "Save record" : value.trim() === "" && step.optional ? "Skip" : "Continue"}
-          </button>
-        </div>
+        <button form="flow" className="cta" disabled={!canContinue}>
+          {last ? "Save record" : value.trim() === "" && step.optional ? "Skip" : "Continue"} <span>→</span>
+        </button>
       )}
-    </form>
+    </Screen>
   );
 }

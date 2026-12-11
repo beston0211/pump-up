@@ -2,8 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api } from "../lib/api";
 import Chart from "../components/Chart";
-import PageHeader from "../components/PageHeader";
-import Icon from "../components/Icons";
+import Screen from "../components/Screen";
 
 interface RowsResponse {
   table: string;
@@ -56,18 +55,9 @@ export default function TablePage() {
   const pages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
 
   return (
-    <>
-      <PageHeader
-        title={data?.label ?? table}
-        sub={data ? `${data.total.toLocaleString()} rows` : undefined}
-        onBack={() => navigate("/data")}
-        right={
-          <Link to={`/ask?table=${table}`} className="round round-ink" aria-label="Ask about this table">
-            <Icon name="ask" size={20} />
-          </Link>
-        }
-      />
-
+    <Screen tone="paper" left={<Link to="/data">← Data</Link>} right={<Link to={`/ask?table=${table}`}>Ask Pip →</Link>}>
+      <div className="flood flood-scroll">
+        <h1 className="mega mega-q">{data?.label ?? table}</h1>
       <section className="card">
         <input
           type="search"
@@ -137,6 +127,7 @@ export default function TablePage() {
       <button className="danger" onClick={() => void remove()}>
         Delete table
       </button>
-    </>
+      </div>
+    </Screen>
   );
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Papa from "papaparse";
-import Guide from "../components/Guide";
+import Screen from "../components/Screen";
 import { api, type Dataset } from "../lib/api";
 
 const BATCH_SIZE = 500;
@@ -82,86 +82,68 @@ export default function DataPage() {
   }
 
   return (
-    <>
-      <header className="title">
-        <h1 className="display">Your data</h1>
-      </header>
-      <Guide mood={error ? "worried" : progress !== null ? "thinking" : parsed ? "cheer" : "happy"}>
-        {error
-          ? "Something went wrong with that file. The message below says what."
-          : progress !== null
-            ? "Loading your rows. Hang tight!"
-            : parsed
-              ? "Looks good! Check the first rows, then tap the button to load it."
-              : "Give me a CSV file and I'll turn it into a table you can search, chart and ask about."}
-      </Guide>
-      <section className="card">
-        <p className="label">Upload a CSV file</p>
-        <input
-          type="file"
-          accept=".csv,text/csv"
-          onChange={(e) => void onFile(e.target.files?.[0])}
-          disabled={progress !== null}
-        />
+    <Screen tone="paper" left={<Link to="/">← Home</Link>} right={datasets ? `${datasets.length} ${datasets.length === 1 ? "table" : "tables"}` : ""}>
+      <div className="flood flood-scroll">
+        <h1 className="mega">Data.</h1>
 
-        {parsed && (
-          <>
-            <label className="field">
-              <span>Table name</span>
-              <input value={name} onChange={(e) => setName(e.target.value)} />
-            </label>
-            <p className="muted">
-              {parsed.rows.length.toLocaleString()} rows · {parsed.headers.length} columns
-            </p>
-            <div className="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    {parsed.headers.map((h, i) => (
-                      <th key={i}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {parsed.rows.slice(0, 5).map((r, i) => (
-                    <tr key={i}>
-                      {parsed.headers.map((_, j) => (
-                        <td key={j}>{r[j]}</td>
+        <section className="card">
+          <p className="label">Upload a CSV file</p>
+          <input type="file" accept=".csv,text/csv" onChange={(e) => void onFile(e.target.files?.[0])} disabled={progress !== null} />
+          {parsed && (
+            <>
+              <label className="field">
+                <span>Table name</span>
+                <input value={name} onChange={(e) => setName(e.target.value)} />
+              </label>
+              <p className="muted">
+                {parsed.rows.length.toLocaleString()} rows · {parsed.headers.length} columns
+              </p>
+              <div className="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      {parsed.headers.map((h, i) => (
+                        <th key={i}>{h}</th>
                       ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <button className="primary" onClick={() => void upload()} disabled={progress !== null}>
-              {progress === null ? "Create table & upload" : `Uploading… ${Math.round(progress * 100)}%`}
-            </button>
-            {progress !== null && <progress value={progress} max={1} />}
-          </>
-        )}
-        {error && <p className="error">{error}</p>}
-      </section>
+                  </thead>
+                  <tbody>
+                    {parsed.rows.slice(0, 5).map((r, i) => (
+                      <tr key={i}>
+                        {parsed.headers.map((_, j) => (
+                          <td key={j}>{r[j]}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <button className="blockbtn" onClick={() => void upload()} disabled={progress !== null}>
+                {progress === null ? "Load this table" : `Loading ${Math.round(progress * 100)}%`} <span>→</span>
+              </button>
+              {progress !== null && <progress value={progress} max={1} />}
+            </>
+          )}
+          {error && <p className="error">{error}</p>}
+        </section>
 
-      <section className="card">
         <p className="label">Tables</p>
         {!datasets && <p className="muted">Loading…</p>}
-        {datasets?.length === 0 && <p className="muted">No tables yet.</p>}
-        <ul className="list">
+        {datasets?.length === 0 && <p className="muted">No tables yet. Upload a file above.</p>}
+        <div className="rows">
           {datasets?.map((d) => (
-            <li key={d.name}>
-              <Link to={`/t/${d.name}`} className="list-item">
-                <div>
-                  <strong>{d.label}</strong>
-                  <div className="muted small">
-                    {d.name} · {d.columns.length} columns
-                  </div>
-                </div>
-                <span className="pill">{d.row_count.toLocaleString()} rows</span>
-              </Link>
-            </li>
+            <Link key={d.name} to={`/t/${d.name}`} className="li li-ink">
+              <span>
+                {d.label}
+                <small>
+                  {d.row_count.toLocaleString()} rows · {d.columns.length} columns
+                </small>
+              </span>
+              <span>→</span>
+            </Link>
           ))}
-        </ul>
-      </section>
-    </>
+        </div>
+      </div>
+    </Screen>
   );
 }

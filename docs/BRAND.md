@@ -2,52 +2,58 @@
 
 **App name:** Pip (working name; change it in `src/brand.ts`). **Live:** https://hearts.beston.one
 
+## The idea: a poster, not an app
+Built for a busy clinic and for people who don't love technology. Every screen is one flat colour, one giant
+line of type, and one black bar to tap. You can read the state from across the room and in sunlight.
+
+## Rules
+1. **One job per screen.** One question, one answer, or one list. Never two.
+2. **One black bar.** The main action is always the full-width black bar at the bottom (`.cta`).
+   A second, quieter action sits above it as an outlined bar (`.cta-quiet`). Never more than two.
+3. **Colour is the status.** The whole screen changes colour, so nobody has to read small labels.
+4. **Giant words say the state.** "SAVED." "NOT DETECTED." Colour never carries meaning on its own.
+5. **No tab bar.** Home is the menu. Every other screen has one way back, top left.
+6. **Square, flat, hard.** No rounded cards, no gradients, no soft shadows. White blocks have a 3px ink edge.
+
+## Screen colours (`TONES` in `src/components/Screen.tsx`)
+| Tone | Hex | Means |
+|---|---|---|
+| `tomato` | `#ff5a3c` | Home. Also a positive result. |
+| `yellow` | `#ffd60a` | Doing something: questions, waiting on the machine |
+| `green` | `#19c37d` | Done, saved, not detected |
+| `sky` | `#6ccbff` | Asking Pip |
+| `paper` | `#f1ede6` | Reading data, tables and charts |
+| ink | `#101010` | All text, the action bar, the Home menu |
+
+Use `<Screen tone="yellow" left={...} right={...}>`. It also colours the phone's status bar.
+
+## Type
+**Archivo** (variable, bundled, works offline), one family at different widths:
+- `.mega`: weight 900, width 68%, uppercase. The headline. End statements with a full stop.
+- `.mega-q`: the same, smaller, for questions and long names.
+- `.sub`: weight 600, normal width, sentence case. One or two short lines.
+- `.mini` and `.label`: small caps with wide tracking, for the top row and section labels.
+
 ## Pip, the mascot
-A small egg-shaped companion robot with a glowing coral heart on its chest. Friendly and calm, never cold or techy.
-Pip is the guide: it greets the user by name, explains each screen in one or two short sentences, and reacts to
-what is happening. Artwork was generated with Sunra (Nano Banana 3). App-size images are in `src/assets/mascot/`,
-full-size ones for slides in `docs/mascot/`.
+A small egg-shaped companion robot with a glowing coral heart. Artwork generated with Sunra (Nano Banana 3).
+App-size images are in `src/assets/mascot/`, full-size ones for slides in `docs/mascot/`.
+Pip stands at the bottom of the colour, just above the black bar, and reacts:
 
 | Mood | When |
 |---|---|
-| `happy` | Default, everything is fine |
-| `thinking` | Loading, or records are waiting to send |
-| `cheer` | Something just worked (saved, answer found) |
+| `happy` | Default |
+| `thinking` | Loading, waiting, or records waiting to send |
+| `cheer` | Something just worked |
 | `sleepy` | Offline. Calm, never alarming |
 | `worried` | An error the user needs to act on |
 
-Use `<Guide mood="...">text</Guide>` at the top of a page. One Guide per page. The Home hero uses `<Mascot>` directly.
-
 ## Voice
-- Pip speaks in the first person, in short plain sentences. "I'll send it when we're back online."
+- Short, plain, first person. "I'm sending it now." "It's safe on this phone."
 - Reassure first, then say what to do. Offline is normal, not an error.
-- No jargon, no blame. Say "record" and "send", not "entry" and "sync".
+- Say "record" and "send", not "entry" and "sync".
 
-## Design principles (from studying Duolingo, Finch and top health-companion apps)
-1. **Pip is the star.** On Home, Record and Ask, Pip is large and centred. Chrome stays quiet around it.
-2. **Conversation, not forms.** Pip asks one question per screen (`steps` in `src/pages/FormPage.tsx`).
-   Ask is a chat. Choices are big coloured tiles; one tap moves on.
-3. **One clear action per screen.** A single ink-black button at the bottom. Record and Ask are full-screen
-   flows with a back button; the floating nav hides there.
-4. **Colour means something.** The interface is near-white and ink. Colour is kept for categories,
-   status (green sent, amber waiting) and Pip's coral heart.
-
-## Colour (tokens at the top of `src/styles.css`, light by default)
-| Token | Light | Use |
-|---|---|---|
-| `--bg` / `--surface` / `--panel` | `#f5f5f8` / `#fff` / `#f0f0f5` | Ground, cards, inset fields |
-| `--ink` | `#111118` | Main buttons, active nav item, my chat bubbles |
-| `--brand` | `#5b4fe9` indigo | Links, charts, counts (from Pip's trim) |
-| `--coral` | `#ff6b5c` | Pip's heart: badges and "today" count only |
-| `--glow-a` / `--glow-b` | lilac / peach | The soft glow behind Pip at the top of every screen |
-| `.tone-*` | indigo, amber, red, green | Record categories |
-
-## Type, shape, motion
-- **Plus Jakarta Sans** throughout (bundled, works offline). What Pip says and big numbers use weight 800 with tight tracking (`.display`, `.stat`).
-- Light mode is the default on every phone. A dark palette exists but is opt-in (`data-theme="dark"` on `<html>`).
-- White cards with a hairline edge, 28px radius. Pill buttons, 46px minimum tap size.
-- Floating glass nav of round icons; the active one opens to show its name.
-- Content rises in on page change; Pip pops in and floats. All motion is off under "reduce motion".
+## Changing the record questions
+Edit `steps` in `src/pages/FormPage.tsx`. Each step is one screen.
 
 ## Respect
 The app is for work with Aboriginal and Torres Strait Islander communities. The mascot and palette are deliberately

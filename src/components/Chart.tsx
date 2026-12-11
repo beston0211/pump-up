@@ -49,7 +49,7 @@ export default function Chart({ url, type = "bar", title, valueLabel = "Value", 
       contentStyle={{
         background: "var(--surface)",
         border: "1px solid var(--border)",
-        borderRadius: 8,
+        borderRadius: 0,
         color: "var(--text)",
         fontSize: 13,
       }}
@@ -117,7 +117,7 @@ export default function Chart({ url, type = "bar", title, valueLabel = "Value", 
                 <XAxis dataKey="label" {...axis} interval="preserveStartEnd" minTickGap={8} />
                 <YAxis {...axis} allowDecimals={false} width={48} />
                 {tooltip}
-                <Bar dataKey="value" fill="var(--series-1)" radius={[4, 4, 0, 0]} maxBarSize={40} />
+                <Bar dataKey="value" fill="var(--series-1)" radius={0} maxBarSize={40} />
               </BarChart>
             )}
           </ResponsiveContainer>
