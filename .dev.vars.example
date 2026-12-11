@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local dev (never commit .dev.vars).
+# Optional: use Claude instead of Workers AI for "Ask the data".
+# LLM_API_KEY=sk-ant-...
+# LLM_MODEL=claude-opus-5-5
