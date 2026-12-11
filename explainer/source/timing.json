@@ -1,0 +1,935 @@
+{
+ "scenes": [
+  {
+   "key": "hook",
+   "start": 0.5,
+   "dur": 8.078,
+   "segs": [
+    [
+     0,
+     1.93073
+    ],
+    [
+     2.50875,
+     3.37262
+    ],
+    [
+     3.86146,
+     5.67475
+    ],
+    [
+     6.1601,
+     8.077813
+    ]
+   ],
+   "caps": [
+    {
+     "text": "A tiny sore on a kid's leg.",
+     "s": 0,
+     "e": 1.931
+    },
+    {
+     "text": "A few weeks later\u2026",
+     "s": 1.546,
+     "e": 3.373
+    },
+    {
+     "text": "a heart that's scarred for life.",
+     "s": 3.154,
+     "e": 5.675
+    },
+    {
+     "text": "That's the chain we're here to break.",
+     "s": 5.475,
+     "e": 8.078
+    }
+   ]
+  },
+  {
+   "key": "germ",
+   "start": 11.728,
+   "dur": 8.273,
+   "segs": [
+    [
+     0,
+     2.5259
+    ],
+    [
+     2.97006,
+     6.24429
+    ],
+    [
+     6.75383,
+     8.272708
+    ]
+   ],
+   "caps": [
+    {
+     "text": "It starts with a common germ called Strep A.",
+     "s": 0,
+     "e": 2.526
+    },
+    {
+     "text": "It grows in little chains,",
+     "s": 2.496,
+     "e": 4.416
+    },
+    {
+     "text": "and spreads from person to person,",
+     "s": 4.416,
+     "e": 6.854
+    },
+    {
+     "text": "fastest in crowded homes.",
+     "s": 6.754,
+     "e": 8.273
+    }
+   ]
+  },
+  {
+   "key": "sore",
+   "start": 20.551,
+   "dur": 9.624,
+   "segs": [
+    [
+     0,
+     1.58231
+    ],
+    [
+     1.94431,
+     5.40902
+    ],
+    [
+     5.77842,
+     9.62375
+    ]
+   ],
+   "caps": [
+    {
+     "text": "It gets in through broken skin,",
+     "s": 0,
+     "e": 2.129
+    },
+    {
+     "text": "often scabies that's been scratched open,",
+     "s": 1.944,
+     "e": 4.466
+    },
+    {
+     "text": "and becomes a skin sore.",
+     "s": 4.466,
+     "e": 6.204
+    },
+    {
+     "text": "Nearly one in two remote Aboriginal kids",
+     "s": 5.778,
+     "e": 8.484
+    },
+    {
+     "text": "has one at any time.",
+     "s": 8.484,
+     "e": 9.624
+    }
+   ]
+  },
+  {
+   "key": "fever",
+   "start": 30.724,
+   "dur": 10.428,
+   "segs": [
+    [
+     0,
+     0.926229
+    ],
+    [
+     1.22473,
+     4.64312
+    ],
+    [
+     5.10098,
+     6.83531
+    ],
+    [
+     7.21265,
+     10.427583
+    ]
+   ],
+   "caps": [
+    {
+     "text": "Left untreated,",
+     "s": 0,
+     "e": 0.926
+    },
+    {
+     "text": "one to five weeks later,",
+     "s": 1.225,
+     "e": 2.731
+    },
+    {
+     "text": "the immune system can overreact.",
+     "s": 2.731,
+     "e": 5.185
+    },
+    {
+     "text": "That's acute rheumatic fever.",
+     "s": 5.101,
+     "e": 7.371
+    },
+    {
+     "text": "The body attacks its own heart, joints and brain.",
+     "s": 7.213,
+     "e": 10.428
+    }
+   ]
+  },
+  {
+   "key": "valves",
+   "start": 41.702,
+   "dur": 13.407,
+   "segs": [
+    [
+     0,
+     2.98215
+    ],
+    [
+     3.3061,
+     6.073
+    ],
+    [
+     6.53742,
+     7.43438
+    ],
+    [
+     7.79933,
+     11.4372
+    ],
+    [
+     11.8602,
+     13.406708
+    ]
+   ],
+   "caps": [
+    {
+     "text": "Your heart has four one-way doors called valves.",
+     "s": 0,
+     "e": 2.982
+    },
+    {
+     "text": "Rheumatic fever makes them heal thick and stiff.",
+     "s": 2.73,
+     "e": 6.073
+    },
+    {
+     "text": "They stop sealing,",
+     "s": 5.784,
+     "e": 7.434
+    },
+    {
+     "text": "blood leaks backwards,",
+     "s": 7.272,
+     "e": 8.889
+    },
+    {
+     "text": "and every repeat attack adds more damage.",
+     "s": 8.889,
+     "e": 11.437
+    },
+    {
+     "text": "That's rheumatic heart disease.",
+     "s": 11.221,
+     "e": 13.407
+    }
+   ]
+  },
+  {
+   "key": "numbers",
+   "start": 55.659,
+   "dur": 15.548,
+   "segs": [
+    [
+     0,
+     0.746604
+    ],
+    [
+     1.04821,
+     4.51133
+    ],
+    [
+     5.1381,
+     10.2664
+    ],
+    [
+     10.913,
+     12.6871
+    ],
+    [
+     13.0576,
+     15.547583
+    ]
+   ],
+   "caps": [
+    {
+     "text": "In Australia, 94% of new diagnoses",
+     "s": 0,
+     "e": 2.969
+    },
+    {
+     "text": "are First Nations people.",
+     "s": 2.969,
+     "e": 4.511
+    },
+    {
+     "text": "In the Northern Territory, the First Nations rate",
+     "s": 4.302,
+     "e": 7.543
+    },
+    {
+     "text": "is over 140 times the national rate.",
+     "s": 7.543,
+     "e": 10.963
+    },
+    {
+     "text": "The cause isn't people's choices.",
+     "s": 10.913,
+     "e": 12.687
+    },
+    {
+     "text": "It's crowded housing, and hard access to care.",
+     "s": 13.058,
+     "e": 15.548
+    }
+   ]
+  },
+  {
+   "key": "needles",
+   "start": 71.756,
+   "dur": 10.066,
+   "segs": [
+    [
+     0,
+     1.49277
+    ],
+    [
+     1.80454,
+     4.70727
+    ],
+    [
+     4.99629,
+     6.11652
+    ],
+    [
+     6.53625,
+     7.77504
+    ],
+    [
+     8.06954,
+     10.065875
+    ]
+   ],
+   "caps": [
+    {
+     "text": "Once you've had rheumatic fever,",
+     "s": 0,
+     "e": 2.051
+    },
+    {
+     "text": "you need a penicillin injection every 3 to 4 weeks,",
+     "s": 1.805,
+     "e": 5.493
+    },
+    {
+     "text": "for about ten years.",
+     "s": 5.493,
+     "e": 6.999
+    },
+    {
+     "text": "In 2024, only a third of people got enough of them.",
+     "s": 6.999,
+     "e": 10.066
+    }
+   ]
+  },
+  {
+   "key": "missed",
+   "start": 82.372,
+   "dur": 11.502,
+   "segs": [
+    [
+     0,
+     1.46556
+    ],
+    [
+     2.00556,
+     3.15454
+    ],
+    [
+     3.62352,
+     5.00967
+    ],
+    [
+     5.36662,
+     8.24638
+    ],
+    [
+     8.6206,
+     11.502479
+    ]
+   ],
+   "caps": [
+    {
+     "text": "Why do doses get missed?",
+     "s": 0,
+     "e": 1.466
+    },
+    {
+     "text": "The injections hurt.",
+     "s": 1.378,
+     "e": 3.155
+    },
+    {
+     "text": "Clinic staff change often,",
+     "s": 3.067,
+     "e": 5.01
+    },
+    {
+     "text": "one site had 8 coordinators in 15 months.",
+     "s": 5.367,
+     "e": 8.246
+    },
+    {
+     "text": "And reminders rely on whoever happens to be there.",
+     "s": 8.621,
+     "e": 11.502
+    }
+   ]
+  },
+  {
+   "key": "stops",
+   "start": 94.424,
+   "dur": 11.26,
+   "segs": [
+    [
+     0,
+     2.07152
+    ],
+    [
+     2.57517,
+     3.38704
+    ],
+    [
+     3.78052,
+     5.06196
+    ],
+    [
+     5.375,
+     6.53342
+    ],
+    [
+     6.7744,
+     8.54333
+    ],
+    [
+     8.9764,
+     11.259667
+    ]
+   ],
+   "caps": [
+    {
+     "text": "So there are four places to break the chain.",
+     "s": 0,
+     "e": 3.387
+    },
+    {
+     "text": "Better housing.",
+     "s": 2.575,
+     "e": 4.25
+    },
+    {
+     "text": "Treat the sore fast.",
+     "s": 4.25,
+     "e": 5.699
+    },
+    {
+     "text": "Keep up the injections.",
+     "s": 5.375,
+     "e": 7.247
+    },
+    {
+     "text": "And care for damaged hearts.",
+     "s": 7.247,
+     "e": 9.271
+    },
+    {
+     "text": "Our hackathon zooms in on step two.",
+     "s": 8.976,
+     "e": 11.26
+    }
+   ]
+  },
+  {
+   "key": "clinic",
+   "start": 106.234,
+   "dur": 18.561,
+   "segs": [
+    [
+     0,
+     0.449042
+    ],
+    [
+     0.715625,
+     2.43923
+    ],
+    [
+     2.78808,
+     3.69738
+    ],
+    [
+     4.03838,
+     4.6445
+    ],
+    [
+     5.11273,
+     5.72319
+    ],
+    [
+     6.22323,
+     7.14079
+    ],
+    [
+     7.42344,
+     9.47021
+    ],
+    [
+     9.84852,
+     10.6087
+    ],
+    [
+     11.166,
+     16.1463
+    ],
+    [
+     16.382,
+     17.1949
+    ],
+    [
+     17.4366,
+     18.561229
+    ]
+   ],
+   "caps": [
+    {
+     "text": "Today, a remote nurse swabs the sore,",
+     "s": 0,
+     "e": 2.439
+    },
+    {
+     "text": "posts it to a lab, and waits.",
+     "s": 2.788,
+     "e": 5.723
+    },
+    {
+     "text": "Days. Often too late.",
+     "s": 5.113,
+     "e": 7.141
+    },
+    {
+     "text": "So kids get a painful injection, just in case.",
+     "s": 7.423,
+     "e": 10.609
+    },
+    {
+     "text": "The SToPPING ARF trial is testing a small PCR machine",
+     "s": 10.409,
+     "e": 14.319
+    },
+    {
+     "text": "that answers in about 15 minutes,",
+     "s": 14.319,
+     "e": 17.195
+    },
+    {
+     "text": "right there in the clinic.",
+     "s": 16.382,
+     "e": 18.561
+    }
+   ]
+  },
+  {
+   "key": "trial",
+   "start": 125.345,
+   "dur": 16.598,
+   "segs": [
+    [
+     0,
+     1.90256
+    ],
+    [
+     2.2766,
+     4.3061
+    ],
+    [
+     4.59929,
+     7.14815
+    ],
+    [
+     7.67615,
+     8.48954
+    ],
+    [
+     9.03548,
+     10.3483
+    ],
+    [
+     10.8589,
+     11.5397
+    ],
+    [
+     12.0117,
+     13.5352
+    ],
+    [
+     13.944,
+     14.7207
+    ],
+    [
+     15.1743,
+     16.59775
+    ]
+   ],
+   "caps": [
+    {
+     "text": "364 children,",
+     "s": 0,
+     "e": 1.903
+    },
+    {
+     "text": "in regional and remote Queensland clinics,",
+     "s": 2.277,
+     "e": 4.306
+    },
+    {
+     "text": "co-designed with community-controlled health services.",
+     "s": 4.599,
+     "e": 7.775
+    },
+    {
+     "text": "The big question: is the quick test accurate?",
+     "s": 7.676,
+     "e": 11.041
+    },
+    {
+     "text": "Sensitivity: does it catch the real cases?",
+     "s": 10.859,
+     "e": 13.535
+    },
+    {
+     "text": "Specificity: does it clear the healthy ones?",
+     "s": 13.944,
+     "e": 16.598
+    }
+   ]
+  },
+  {
+   "key": "why",
+   "start": 142.493,
+   "dur": 13.319,
+   "segs": [
+    [
+     0,
+     0.456208
+    ],
+    [
+     0.747687,
+     3.61085
+    ],
+    [
+     4.17348,
+     6.88442
+    ],
+    [
+     7.50008,
+     10.5788
+    ],
+    [
+     10.8496,
+     13.318604
+    ]
+   ],
+   "caps": [
+    {
+     "text": "For now, treatment in the trial still follows normal guidelines.",
+     "s": 0,
+     "e": 4.238
+    },
+    {
+     "text": "The first job is to prove the quick test is accurate.",
+     "s": 4.173,
+     "e": 7.655
+    },
+    {
+     "text": "If it is, clinics could treat the kids who need it, sooner,",
+     "s": 7.5,
+     "e": 11.045
+    },
+    {
+     "text": "and skip the injections given just in case.",
+     "s": 10.85,
+     "e": 13.319
+    }
+   ]
+  },
+  {
+   "key": "people",
+   "start": 156.362,
+   "dur": 13.302,
+   "segs": [
+    [
+     0,
+     2.09683
+    ],
+    [
+     2.74675,
+     3.29127
+    ],
+    [
+     3.62679,
+     4.52727
+    ],
+    [
+     4.91996,
+     6.36538
+    ],
+    [
+     6.64569,
+     7.5641
+    ],
+    [
+     8.20012,
+     9.32852
+    ],
+    [
+     9.56931,
+     10.4841
+    ],
+    [
+     10.8789,
+     11.8976
+    ],
+    [
+     12.1267,
+     13.302292
+    ]
+   ],
+   "caps": [
+    {
+     "text": "Around every sore, there are people.",
+     "s": 0,
+     "e": 2.097
+    },
+    {
+     "text": "The nurse, buried in forms.",
+     "s": 1.826,
+     "e": 4.527
+    },
+    {
+     "text": "The Aboriginal health worker, tracking who's due.",
+     "s": 4.181,
+     "e": 7.564
+    },
+    {
+     "text": "The child and family, who carry the burden.",
+     "s": 7.339,
+     "e": 10.484
+    },
+    {
+     "text": "And the researchers, matching up the results.",
+     "s": 10.396,
+     "e": 13.302
+    }
+   ]
+  },
+  {
+   "key": "words",
+   "start": 170.214,
+   "dur": 23.538,
+   "segs": [
+    [
+     0,
+     1.47783
+    ],
+    [
+     2.0689,
+     2.96183
+    ],
+    [
+     3.36531,
+     4.72456
+    ],
+    [
+     5.25094,
+     6.13431
+    ],
+    [
+     6.50165,
+     7.7081
+    ],
+    [
+     8.13069,
+     9.0934
+    ],
+    [
+     9.48771,
+     11.3022
+    ],
+    [
+     11.8522,
+     12.6768
+    ],
+    [
+     12.9719,
+     15.4907
+    ],
+    [
+     15.9796,
+     16.5513
+    ],
+    [
+     16.8804,
+     18.1915
+    ],
+    [
+     18.5772,
+     18.8882
+    ],
+    [
+     19.113,
+     20.6481
+    ],
+    [
+     21.034,
+     23.538
+    ]
+   ],
+   "caps": [
+    {
+     "text": "A few words you'll hear a lot.",
+     "s": 0,
+     "e": 2.962
+    },
+    {
+     "text": "ARF: acute rheumatic fever.",
+     "s": 2.552,
+     "e": 5.378
+    },
+    {
+     "text": "RHD: rheumatic heart disease.",
+     "s": 5.251,
+     "e": 8.194
+    },
+    {
+     "text": "BPG: the long-acting penicillin injection.",
+     "s": 8.131,
+     "e": 12.015
+    },
+    {
+     "text": "PCR: a test that finds the germ by its DNA.",
+     "s": 11.852,
+     "e": 15.491
+    },
+    {
+     "text": "An echo: an ultrasound of the heart.",
+     "s": 15.252,
+     "e": 18.888
+    },
+    {
+     "text": "And an ACCHO: a health service run by the Aboriginal community.",
+     "s": 18.577,
+     "e": 23.538
+    }
+   ]
+  },
+  {
+   "key": "respect",
+   "start": 194.302,
+   "dur": 8.78,
+   "segs": [
+    [
+     0,
+     1.294
+    ],
+    [
+     1.7961,
+     3.21562
+    ],
+    [
+     3.54044,
+     5.19204
+    ],
+    [
+     5.50983,
+     6.14527
+    ],
+    [
+     6.51487,
+     8.779979
+    ]
+   ],
+   "caps": [
+    {
+     "text": "And build it the right way.",
+     "s": 0,
+     "e": 2.059
+    },
+    {
+     "text": "Name the real causes.",
+     "s": 1.796,
+     "e": 3.216
+    },
+    {
+     "text": "Lead with community strengths.",
+     "s": 3.54,
+     "e": 5.643
+    },
+    {
+     "text": "Co-design.",
+     "s": 5.51,
+     "e": 6.145
+    },
+    {
+     "text": "And keep data under community control.",
+     "s": 6.515,
+     "e": 8.78
+    }
+   ]
+  },
+  {
+   "key": "close",
+   "start": 203.632,
+   "dur": 7.25,
+   "segs": [
+    [
+     0,
+     3.88808
+    ],
+    [
+     4.38121,
+     7.249542
+    ]
+   ],
+   "caps": [
+    {
+     "text": "Australia's goal is to end rheumatic heart disease by 2031.",
+     "s": 0,
+     "e": 3.888
+    },
+    {
+     "text": "Let's build something a clinic could actually use.",
+     "s": 3.657,
+     "e": 7.25
+    }
+   ]
+  }
+ ],
+ "total": 214.232,
+ "titleStart": 8.908
+}

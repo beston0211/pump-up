@@ -1,0 +1,115 @@
+{
+ "hook": [
+  "A tiny sore on a kid's leg.",
+  "A few weeks later\u2026",
+  "a heart that's scarred for life.",
+  "That's the chain we're here to break."
+ ],
+ "germ": [
+  "It starts with a common germ called Strep A.",
+  "It grows in little chains,",
+  "and spreads from person to person,",
+  "fastest in crowded homes."
+ ],
+ "sore": [
+  "It gets in through broken skin,",
+  "often scabies that's been scratched open,",
+  "and becomes a skin sore.",
+  "Nearly one in two remote Aboriginal kids",
+  "has one at any time."
+ ],
+ "fever": [
+  "Left untreated,",
+  "one to five weeks later,",
+  "the immune system can overreact.",
+  "That's acute rheumatic fever.",
+  "The body attacks its own heart, joints and brain."
+ ],
+ "valves": [
+  "Your heart has four one-way doors called valves.",
+  "Rheumatic fever makes them heal thick and stiff.",
+  "They stop sealing,",
+  "blood leaks backwards,",
+  "and every repeat attack adds more damage.",
+  "That's rheumatic heart disease."
+ ],
+ "numbers": [
+  "In Australia, 94% of new diagnoses",
+  "are First Nations people.",
+  "In the Northern Territory, the First Nations rate",
+  "is over 140 times the national rate.",
+  "The cause isn't people's choices.",
+  "It's crowded housing, and hard access to care."
+ ],
+ "needles": [
+  "Once you've had rheumatic fever,",
+  "you need a penicillin injection every 3 to 4 weeks,",
+  "for about ten years.",
+  "In 2024, only a third of people got enough of them."
+ ],
+ "stops": [
+  "So there are four places to break the chain.",
+  "Better housing.",
+  "Treat the sore fast.",
+  "Keep up the injections.",
+  "And care for damaged hearts.",
+  "Our hackathon zooms in on step two."
+ ],
+ "clinic": [
+  "Today, a remote nurse swabs the sore,",
+  "posts it to a lab, and waits.",
+  "Days. Often too late.",
+  "So kids get a painful injection, just in case.",
+  "The SToPPING ARF trial is testing a small PCR machine",
+  "that answers in about 15 minutes,",
+  "right there in the clinic."
+ ],
+ "trial": [
+  "364 children,",
+  "in regional and remote Queensland clinics,",
+  "co-designed with community-controlled health services.",
+  "The big question: is the quick test accurate?",
+  "Sensitivity: does it catch the real cases?",
+  "Specificity: does it clear the healthy ones?"
+ ],
+ "people": [
+  "Around every sore, there are people.",
+  "The nurse, buried in forms.",
+  "The Aboriginal health worker, tracking who's due.",
+  "The child and family, who carry the burden.",
+  "And the researchers, matching up the results."
+ ],
+ "respect": [
+  "And build it the right way.",
+  "Name the real causes.",
+  "Lead with community strengths.",
+  "Co-design.",
+  "And keep data under community control."
+ ],
+ "close": [
+  "Australia's goal is to end rheumatic heart disease by 2031.",
+  "Let's build something a clinic could actually use."
+ ],
+ "missed": [
+  "Why do doses get missed?",
+  "The injections hurt.",
+  "Clinic staff change often,",
+  "one site had 8 coordinators in 15 months.",
+  "And reminders rely on whoever happens to be there."
+ ],
+ "why": [
+  "For now, treatment in the trial still follows normal guidelines.",
+  "The first job is to prove the quick test is accurate.",
+  "If it is, clinics could treat the kids who need it, sooner,",
+  "and skip the injections given just in case."
+ ],
+ "words": [
+  "A few words you'll hear a lot.",
+  "ARF: acute rheumatic fever.",
+  "RHD: rheumatic heart disease.",
+  "BPG: the long-acting penicillin injection.",
+  "PCR: a test that finds the germ by its DNA.",
+  "An echo: an ultrasound of the heart.",
+  "And an ACCHO: a health service run by the Aboriginal community."
+ ]
+}
