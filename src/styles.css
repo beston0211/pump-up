@@ -1,8 +1,7 @@
 @import "@fontsource-variable/plus-jakarta-sans";
-@import "@fontsource/instrument-serif";
 
 /* Mobile-first. Brand tokens first; components only use these names.
-   Look: quiet near-white ground with a soft glow behind Pip, a serif display face for the
+   Look: quiet near-white ground with a soft glow behind Pip, heavy tight headings for the
    words Pip "says", ink-black actions, and colour only where it means something. */
 :root {
   --bg: #f5f5f8;
@@ -31,41 +30,43 @@
   --shadow: 0 1px 1px rgba(17, 17, 24, 0.03), 0 10px 30px rgba(17, 17, 24, 0.05);
   --shadow-lg: 0 12px 40px rgba(17, 17, 24, 0.18);
   --r: 28px;
-  --display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  color-scheme: light dark;
+  --display: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --display-weight: 800;
+  --display-track: -0.03em;
+  color-scheme: light;
   font-family: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0b0b12;
-    --surface: #16161f;
-    --panel: #20202c;
-    --text: #f3f3f8;
-    --text-secondary: #9c9cb2;
-    --line: rgba(255, 255, 255, 0.09);
-    --border: rgba(255, 255, 255, 0.09);
-    --grid: #262633;
-    --hover: rgba(255, 255, 255, 0.06);
-    --ink: #f3f3f8;
-    --ink-text: #111118;
-    --brand: #a9a0ff;
-    --brand-soft: #26244a;
-    --coral: #ff8573;
-    --ok: #4fd6ad;
-    --ok-soft: #12352b;
-    --warn: #f6c453;
-    --warn-soft: #3a2d0a;
-    --danger: #ff8a80;
-    --series-1: #a9a0ff;
-    --glow-a: #2f2a6e;
-    --glow-b: #4a2430;
-    --glass: rgba(26, 26, 36, 0.82);
-    --shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
-    --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.6);
-  }
+/* Light is the default. Dark is opt-in: set data-theme="dark" on <html>. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0b12;
+  --surface: #16161f;
+  --panel: #20202c;
+  --text: #f3f3f8;
+  --text-secondary: #9c9cb2;
+  --line: rgba(255, 255, 255, 0.09);
+  --border: rgba(255, 255, 255, 0.09);
+  --grid: #262633;
+  --hover: rgba(255, 255, 255, 0.06);
+  --ink: #f3f3f8;
+  --ink-text: #111118;
+  --brand: #a9a0ff;
+  --brand-soft: #26244a;
+  --coral: #ff8573;
+  --ok: #4fd6ad;
+  --ok-soft: #12352b;
+  --warn: #f6c453;
+  --warn-soft: #3a2d0a;
+  --danger: #ff8a80;
+  --series-1: #a9a0ff;
+  --glow-a: #2f2a6e;
+  --glow-b: #4a2430;
+  --glass: rgba(26, 26, 36, 0.82);
+  --shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.6);
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -94,7 +95,7 @@ input, select, textarea, button { font: inherit; color: inherit; }
 .app-immersive .content { padding-bottom: calc(env(safe-area-inset-bottom) + 18px); }
 
 /* Type */
-.display { font-family: var(--display); font-weight: 400; font-size: clamp(2.5rem, 11vw, 3.1rem); line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
+.display { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(2.1rem, 9.5vw, 2.6rem); line-height: 1.04; letter-spacing: var(--display-track); text-wrap: balance; }
 .lead { color: var(--text-secondary); font-size: 1.02rem; font-weight: 500; text-wrap: pretty; }
 .label { font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); }
 .muted { color: var(--text-secondary); }
@@ -192,7 +193,7 @@ button.link, a.link { color: var(--brand); text-decoration: none; font-size: 0.8
   background: var(--surface); border-radius: var(--r); padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0;
   box-shadow: var(--shadow), inset 0 0 0 1px var(--line);
 }
-.stat { font-family: var(--display); font-size: 3rem; line-height: 1; letter-spacing: -0.02em; }
+.stat { font-family: var(--display); font-weight: var(--display-weight); font-size: 2.6rem; line-height: 1; letter-spacing: var(--display-track); }
 .stat span { font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--text-secondary); letter-spacing: 0; }
 .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
 .day { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 8px; border-radius: 18px; background: var(--panel); }
@@ -239,7 +240,7 @@ select.mini { width: auto; max-width: 130px; height: 38px; padding: 0 12px; bord
 }
 .bubble-up { flex: none; width: 100%; text-align: center; padding: 20px; display: flex; flex-direction: column; gap: 6px; }
 .bubble-up::before { left: 50%; top: -6px; margin: 0 0 0 -7px; box-shadow: -1px -1px 0 var(--line); }
-.bubble-up h2 { font-family: var(--display); font-weight: 400; font-size: 1.9rem; line-height: 1.05; text-wrap: balance; }
+.bubble-up h2 { font-family: var(--display); font-weight: var(--display-weight); font-size: 1.55rem; line-height: 1.1; letter-spacing: var(--display-track); text-wrap: balance; }
 
 /* Guided flow (Record) */
 .flow { flex: 1; display: flex; flex-direction: column; gap: 16px; min-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 32px); }
@@ -253,7 +254,7 @@ input.big, textarea.big {
   background: var(--surface); box-shadow: var(--shadow), inset 0 0 0 1.5px var(--line); transition: box-shadow 0.2s;
 }
 input.big:focus, textarea.big:focus { box-shadow: var(--shadow), inset 0 0 0 2px var(--ink); }
-input.big-num { text-align: center; font-family: var(--display); font-size: 3rem; font-weight: 400; padding: 14px; }
+input.big-num { text-align: center; font-family: var(--display); font-size: 2.6rem; font-weight: var(--display-weight); letter-spacing: var(--display-track); padding: 14px; }
 textarea.big { resize: none; }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
 .choice {

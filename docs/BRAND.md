@@ -32,7 +32,7 @@ Use `<Guide mood="...">text</Guide>` at the top of a page. One Guide per page. T
 4. **Colour means something.** The interface is near-white and ink. Colour is kept for categories,
    status (green sent, amber waiting) and Pip's coral heart.
 
-## Colour (tokens at the top of `src/styles.css`, light and dark)
+## Colour (tokens at the top of `src/styles.css`, light by default)
 | Token | Light | Use |
 |---|---|---|
 | `--bg` / `--surface` / `--panel` | `#f5f5f8` / `#fff` / `#f0f0f5` | Ground, cards, inset fields |
@@ -43,7 +43,8 @@ Use `<Guide mood="...">text</Guide>` at the top of a page. One Guide per page. T
 | `.tone-*` | indigo, amber, red, green | Record categories |
 
 ## Type, shape, motion
-- **Instrument Serif** for what Pip says and for big numbers (`.display`, `.stat`). **Plus Jakarta Sans** for everything else. Both bundled, so they work offline.
+- **Plus Jakarta Sans** throughout (bundled, works offline). What Pip says and big numbers use weight 800 with tight tracking (`.display`, `.stat`).
+- Light mode is the default on every phone. A dark palette exists but is opt-in (`data-theme="dark"` on `<html>`).
 - White cards with a hairline edge, 28px radius. Pill buttons, 46px minimum tap size.
 - Floating glass nav of round icons; the active one opens to show its name.
 - Content rises in on page change; Pip pops in and floats. All motion is off under "reduce motion".
