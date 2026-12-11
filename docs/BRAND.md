@@ -3,8 +3,10 @@
 **App name:** Pip (working name; change it in `src/brand.ts`). **Live:** https://hearts.beston.one
 
 ## Pip, the mascot
-A small heart with a face (`src/components/Mascot.tsx`, pure SVG). Pip is the guide: it greets the user by name,
-explains each screen in one or two short sentences, and reacts to what is happening.
+A small egg-shaped companion robot with a glowing coral heart on its chest. Friendly and calm, never cold or techy.
+Pip is the guide: it greets the user by name, explains each screen in one or two short sentences, and reacts to
+what is happening. Artwork was generated with Sunra (Nano Banana 3). App-size images are in `src/assets/mascot/`,
+full-size ones for slides in `docs/mascot/`.
 
 | Mood | When |
 |---|---|
@@ -14,7 +16,7 @@ explains each screen in one or two short sentences, and reacts to what is happen
 | `sleepy` | Offline. Calm, never alarming |
 | `worried` | An error the user needs to act on |
 
-Use `<Guide mood="...">text</Guide>` at the top of a page. One Guide per page.
+Use `<Guide mood="...">text</Guide>` at the top of a page. One Guide per page. The Home hero uses `<Mascot>` directly.
 
 ## Voice
 - Pip speaks in the first person, in short plain sentences. "I'll send it when we're back online."
@@ -24,17 +26,18 @@ Use `<Guide mood="...">text</Guide>` at the top of a page. One Guide per page.
 ## Colour (tokens at the top of `src/styles.css`, light and dark)
 | Token | Light | Use |
 |---|---|---|
-| `--bg` | `#fbf5ec` cream | Page ground |
-| `--primary` | `#c4412c` heart coral | Main action, active tab |
-| `--teal` | `#1f7a72` | Data, charts, "online / all good" |
-| `--gold` | `#e5a93b` | Waiting to send, sparkles |
-| `--surface-warm` | `#fdeee6` | Pip's speech bubble |
-| `--text` | `#2b1d1a` | Text |
+| `--bg` | `#f3f4fa` | Page ground, cool lilac-grey |
+| `--primary` | `#14152b` ink | Main buttons, the centre + button |
+| `--brand` | `#5548e0` indigo | Links, focus, charts, eyebrow text (from Pip's trim) |
+| `--brand-soft` | `#e8e6ff` | Hero, active tab, icon chips |
+| `--coral` | `#ff6b5c` | Pip's heart: badges and the active + button only |
+| `--mint-soft` / `--peach-soft` / `--sky-soft` | pastels | Home tiles |
 
-Red is for actions and Pip only. Data and "good" states are teal, so a chart never looks like an alarm.
-
-## Type and shape
-Nunito (bundled, works offline), weights 600 to 900. Rounded: 18px cards, pill buttons, 46px minimum tap height.
+## Shape, type, motion
+- Plus Jakarta Sans (bundled, works offline), weights 500 to 800, tight letter-spacing on headings.
+- Borderless white surfaces on a tinted ground, 24px radius, soft shadows. Pill buttons, 46px minimum tap height.
+- Floating glass tab bar with a raised centre "+" for the main action.
+- Content rises in on page change; Pip pops in and bobs. All motion is off under "reduce motion".
 
 ## Respect
 The app is for work with Aboriginal and Torres Strait Islander communities. The mascot and palette are deliberately
