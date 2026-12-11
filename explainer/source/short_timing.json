@@ -1,0 +1,356 @@
+{
+ "scenes": [
+  {
+   "key": "hook",
+   "start": 0.3,
+   "dur": 3.372,
+   "sent": [
+    {
+     "text": "This tiny skin sore can scar a kid's heart for life.",
+     "s": 0
+    }
+   ],
+   "words": [
+    {
+     "text": "This tiny skin",
+     "s": 0
+    },
+    {
+     "text": "sore can scar",
+     "s": 0.954
+    },
+    {
+     "text": "a kid's heart",
+     "s": 1.845
+    },
+    {
+     "text": "for life.",
+     "s": 2.736
+    }
+   ]
+  },
+  {
+   "key": "germ",
+   "start": 4.022,
+   "dur": 7.605,
+   "sent": [
+    {
+     "text": "It starts with Strep A, a common germ that spreads fast in crowded homes.",
+     "s": 0
+    },
+    {
+     "text": "It gets into broken skin, and causes sores.",
+     "s": 5.068
+    }
+   ],
+   "words": [
+    {
+     "text": "It starts with",
+     "s": 0
+    },
+    {
+     "text": "Strep A,",
+     "s": 0.856
+    },
+    {
+     "text": "a common germ",
+     "s": 1.37
+    },
+    {
+     "text": "that spreads fast",
+     "s": 2.565
+    },
+    {
+     "text": "in crowded homes.",
+     "s": 3.592
+    },
+    {
+     "text": "It gets into",
+     "s": 5.068
+    },
+    {
+     "text": "broken skin,",
+     "s": 5.836
+    },
+    {
+     "text": "and causes sores.",
+     "s": 6.578
+    }
+   ]
+  },
+  {
+   "key": "fever",
+   "start": 11.978,
+   "dur": 8.887,
+   "sent": [
+    {
+     "text": "Weeks later, the immune system can overreact.",
+     "s": 0
+    },
+    {
+     "text": "That's rheumatic fever.",
+     "s": 2.755
+    },
+    {
+     "text": "It attacks the heart's valves, and every repeat attack scars them more.",
+     "s": 4.763
+    }
+   ],
+   "words": [
+    {
+     "text": "Weeks later,",
+     "s": 0
+    },
+    {
+     "text": "the immune system",
+     "s": 0.905
+    },
+    {
+     "text": "can overreact.",
+     "s": 1.922
+    },
+    {
+     "text": "That's rheumatic",
+     "s": 2.755
+    },
+    {
+     "text": "fever.",
+     "s": 4.088
+    },
+    {
+     "text": "It attacks the",
+     "s": 4.763
+    },
+    {
+     "text": "heart's valves,",
+     "s": 5.72
+    },
+    {
+     "text": "and every repeat",
+     "s": 6.609
+    },
+    {
+     "text": "attack scars them",
+     "s": 7.554
+    },
+    {
+     "text": "more.",
+     "s": 8.554
+    }
+   ]
+  },
+  {
+   "key": "numbers",
+   "start": 21.215,
+   "dur": 9.116,
+   "sent": [
+    {
+     "text": "In Australia, 94% of new cases are First Nations people.",
+     "s": 0
+    },
+    {
+     "text": "The cause isn't choices.",
+     "s": 4.624
+    },
+    {
+     "text": "It's crowded housing, and hard access to care.",
+     "s": 6.382
+    }
+   ],
+   "words": [
+    {
+     "text": "In Australia,",
+     "s": 0
+    },
+    {
+     "text": "94% of new",
+     "s": 0.992
+    },
+    {
+     "text": "cases are First",
+     "s": 2.47
+    },
+    {
+     "text": "Nations people.",
+     "s": 3.327
+    },
+    {
+     "text": "The cause isn't",
+     "s": 4.624
+    },
+    {
+     "text": "choices.",
+     "s": 5.617
+    },
+    {
+     "text": "It's crowded housing,",
+     "s": 6.382
+    },
+    {
+     "text": "and hard access",
+     "s": 7.752
+    },
+    {
+     "text": "to care.",
+     "s": 8.634
+    }
+   ]
+  },
+  {
+   "key": "clinic",
+   "start": 30.681,
+   "dur": 7.829,
+   "sent": [
+    {
+     "text": "Today, a remote clinic swabs the sore, and waits days for a lab.",
+     "s": 0
+    },
+    {
+     "text": "So kids often get a painful injection, just in case.",
+     "s": 4.442
+    }
+   ],
+   "words": [
+    {
+     "text": "Today,",
+     "s": 0
+    },
+    {
+     "text": "a remote clinic",
+     "s": 0.397
+    },
+    {
+     "text": "swabs the sore,",
+     "s": 1.587
+    },
+    {
+     "text": "and waits days",
+     "s": 2.494
+    },
+    {
+     "text": "for a lab.",
+     "s": 3.345
+    },
+    {
+     "text": "So kids often",
+     "s": 4.442
+    },
+    {
+     "text": "get a painful",
+     "s": 5.254
+    },
+    {
+     "text": "injection,",
+     "s": 6.047
+    },
+    {
+     "text": "just in case.",
+     "s": 6.671
+    }
+   ]
+  },
+  {
+   "key": "trial",
+   "start": 38.861,
+   "dur": 9.365,
+   "sent": [
+    {
+     "text": "The SToPPING ARF trial is testing a PCR machine that answers in about 15 minutes, right in the clinic.",
+     "s": 0
+    },
+    {
+     "text": "If it's accurate, the right kids get treated sooner.",
+     "s": 6.056
+    }
+   ],
+   "words": [
+    {
+     "text": "The SToPPING ARF",
+     "s": 0
+    },
+    {
+     "text": "trial is testing",
+     "s": 0.962
+    },
+    {
+     "text": "a PCR machine",
+     "s": 1.823
+    },
+    {
+     "text": "that answers in",
+     "s": 2.633
+    },
+    {
+     "text": "about 15 minutes,",
+     "s": 3.443
+    },
+    {
+     "text": "right in the",
+     "s": 4.807
+    },
+    {
+     "text": "clinic.",
+     "s": 5.373
+    },
+    {
+     "text": "If it's accurate,",
+     "s": 6.056
+    },
+    {
+     "text": "the right kids",
+     "s": 7.278
+    },
+    {
+     "text": "get treated sooner.",
+     "s": 8.352
+    }
+   ]
+  },
+  {
+   "key": "close",
+   "start": 48.575,
+   "dur": 5.988,
+   "sent": [
+    {
+     "text": "Australia wants to end rheumatic heart disease by 2031.",
+     "s": 0
+    },
+    {
+     "text": "That's the chain we're helping to break.",
+     "s": 3.118
+    }
+   ],
+   "words": [
+    {
+     "text": "Australia wants",
+     "s": 0
+    },
+    {
+     "text": "to end rheumatic",
+     "s": 0.891
+    },
+    {
+     "text": "heart disease by",
+     "s": 1.838
+    },
+    {
+     "text": "2031.",
+     "s": 2.784
+    },
+    {
+     "text": "That's the chain",
+     "s": 3.118
+    },
+    {
+     "text": "we're helping to",
+     "s": 4.652
+    },
+    {
+     "text": "break.",
+     "s": 5.598
+    }
+   ]
+  }
+ ],
+ "total": 57.313
+}

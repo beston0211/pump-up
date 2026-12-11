@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Outfit;font-weight:800;src:url(node_modules/@fontsource/outfit/files/outfit-latin-800-normal.woff2)}
+@font-face{font-family:Outfit;font-weight:900;src:url(node_modules/@fontsource/outfit/files/outfit-latin-900-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:700;src:url(node_modules/@fontsource/nunito-sans/files/nunito-sans-latin-700-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:900;src:url(node_modules/@fontsource/nunito-sans/files/nunito-sans-latin-900-normal.woff2)}
+@font-face{font-family:Caveat;font-weight:700;src:url(node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}
+:root{--red:#cf1f3d;--deep:#7a1426;--rs:#fde6ea;--sand:#e9a21c;--ss:#fff1cf;--blue:#1b5ea8;--bs:#e1ecfa;--ink:#1f1417;--mut:#6b585d;--cream:#fffaf5;--line:#efe2e5}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--cream);font-family:Nunito,sans-serif;color:var(--ink)}
+.scene{position:absolute;inset:0;visibility:hidden;opacity:0}
+.abs{position:absolute}
+.h1{font-family:Outfit;font-weight:900;letter-spacing:-.03em;line-height:.95}
+.note{font-family:Caveat;font-weight:700}
+.card{background:#fff;border-radius:40px;box-shadow:0 24px 60px rgba(80,20,30,.12)}
+.pill{display:inline-block;border-radius:999px;padding:12px 30px;font-weight:900;font-size:32px;letter-spacing:.06em;text-transform:uppercase}
+.vid{position:absolute;object-fit:cover}
+.stat{font-family:Outfit;font-weight:900;color:var(--red);letter-spacing:-.04em;line-height:.9}
+#cap{position:absolute;left:60px;right:60px;top:1330px;height:260px;display:flex;align-items:center;justify-content:center;z-index:50;text-align:center}
+#capT{font-family:Outfit;font-weight:900;font-size:84px;line-height:1.08;color:#fff;letter-spacing:-.01em;background:rgba(26,11,15,.92);padding:18px 40px 24px;border-radius:30px;box-shadow:0 16px 40px rgba(0,0,0,.28);max-width:960px}
+#capT:empty{display:none}
+#capT b{color:#ffcf3a}
+#brand{position:absolute;left:0;right:0;top:110px;z-index:50;display:flex;justify-content:center}
+#brand span{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.9);border-radius:99px;padding:12px 28px;font-family:Outfit;font-weight:800;font-size:32px;color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+#prog{position:absolute;left:0;top:0;height:12px;background:var(--red);z-index:60;width:0}
+</style></head>
+<body>
+<div id="stage">
+
+<div class="scene" id="s-hook" style="background:#12070a">
+  <img class="vid" data-clip="germ" style="inset:0;width:1080px;height:1920px">
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,7,10,.2),rgba(18,7,10,.75) 70%)"></div>
+  <svg id="hkHeart" class="abs" style="left:340px;top:520px" width="400" height="360" viewBox="0 0 120 108"><path d="M60 100C20 74 8 46 24 30c12-12 28-8 36 6 8-14 24-18 36-6 16 16 4 44-36 70z" fill="#cf1f3d"/><path id="hkCrack" d="M60 36l-8 18 12 8-10 16 8 10" stroke="#2b0910" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+
+<div class="scene" id="s-germ">
+  <div class="abs pill" id="gPill" style="left:0;right:0;top:250px;margin:0 auto;width:max-content;background:var(--rs);color:var(--red)">The germ</div>
+  <div class="abs h1" id="gTitle" style="left:0;right:0;top:330px;text-align:center;font-size:190px">Strep A</div>
+  <svg class="abs" id="gSvg" style="left:190px;top:520px" width="700" height="420" viewBox="0 0 700 420"><g id="gChain"></g></svg>
+  <svg class="abs" id="gArm" style="left:0;top:900px;overflow:visible" width="1080" height="340" viewBox="0 0 1080 340">
+    <rect x="-60" y="60" width="1200" height="220" rx="110" fill="#e8b58c"/>
+    <rect x="-40" y="70" width="1160" height="56" rx="28" fill="#fff" opacity=".16"/>
+    <g id="scratch" stroke="#b5643c" stroke-width="9" stroke-linecap="round" fill="none"><path d="M240 120 l80 70"/><path d="M280 110 l80 75"/><path d="M325 105 l75 70"/></g>
+    <g id="soreG"><circle cx="640" cy="170" r="84" fill="#e7c14a"/><circle cx="640" cy="170" r="52" fill="#c0392b"/><circle cx="800" cy="150" r="34" fill="#e7c14a"/><circle cx="800" cy="150" r="18" fill="#c0392b"/></g>
+  </svg>
+</div>
+
+<div class="scene" id="s-fever">
+  <div class="abs" id="fvHeart" style="left:90px;top:220px;width:900px;height:900px;border-radius:60px;overflow:hidden">
+    <img class="vid" data-clip="heart" style="left:-350px;top:0;width:1600px;height:900px">
+  </div>
+  <div class="abs" id="fvLabel" style="left:0;right:0;top:1000px;text-align:center"><span class="pill" style="background:var(--red);color:#fff;font-size:40px">Rheumatic fever</span></div>
+  <div class="abs card" id="fvValve" style="left:90px;top:240px;width:900px;height:880px;padding:50px">
+    <div class="h1" style="font-size:80px;color:var(--red)">Scarred valve</div>
+    <div style="font-size:36px;color:var(--mut);font-weight:700;margin-top:10px">thick, stiff flaps · blood leaks back</div>
+    <svg width="800" height="420" viewBox="0 0 760 400" style="margin-top:20px">
+      <rect x="0" y="60" width="760" height="280" rx="30" fill="#fde6ea"/>
+      <path d="M0 60h760M0 340h760" stroke="#cf1f3d" stroke-width="14"/>
+      <path id="sfTop" d="M380 66 Q410 120 396 170" stroke="#7a1426" stroke-width="20" fill="none" stroke-linecap="round"/>
+      <path id="sfBot" d="M380 334 Q410 280 396 230" stroke="#7a1426" stroke-width="20" fill="none" stroke-linecap="round"/>
+      <g id="sLeak"><path d="M700 200 H170" stroke="#cf1f3d" stroke-width="14" stroke-linecap="round" stroke-dasharray="4 30" id="sLeakP"/><path d="M200 172l-34 28 34 28" stroke="#cf1f3d" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </svg>
+    <div style="display:flex;gap:20px;margin-top:40px;align-items:center" id="atks">
+      <div style="font-family:Outfit;font-weight:800;font-size:38px;margin-right:10px">attacks</div>
+      <div class="atk" style="flex:1;height:60px;border-radius:16px;background:var(--line);overflow:hidden"><div style="height:100%;background:#e98a99"></div></div>
+      <div class="atk" style="flex:1;height:60px;border-radius:16px;background:var(--line);overflow:hidden"><div style="height:100%;background:#cf1f3d"></div></div>
+      <div class="atk" style="flex:1;height:60px;border-radius:16px;background:var(--line);overflow:hidden"><div style="height:100%;background:#7a1426"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="scene" id="s-numbers" style="background:#fff7ea">
+  <div class="abs" id="nTop" style="left:0;right:0;top:230px;text-align:center">
+    <div class="stat" style="font-size:330px" id="n94">0%</div>
+    <div style="font-size:44px;font-weight:900;margin-top:10px">of new cases are <span style="color:var(--red)">First Nations people</span></div>
+    <div id="waf" style="display:grid;grid-template-columns:repeat(10,58px);gap:10px;justify-content:center;margin-top:50px"></div>
+  </div>
+  <div class="abs" id="nCause" style="left:0;right:0;top:300px;text-align:center">
+    <div class="h1" style="font-size:110px;display:inline-block;position:relative">Not choices.<div id="nStrike" style="position:absolute;left:-10px;right:-10px;top:52%;height:16px;background:var(--red);border-radius:8px;transform-origin:left"></div></div>
+    <div class="card nc" style="margin:70px auto 0;width:860px;padding:44px;display:flex;align-items:center;gap:36px">
+      <svg width="170" height="150" viewBox="0 0 150 130"><path d="M10 60 L75 10 L140 60 V125 H10Z" fill="#fff4d8" stroke="#e9a21c" stroke-width="7" stroke-linejoin="round"/><g fill="#cf1f3d"><circle cx="40" cy="80" r="9"/><circle cx="62" cy="80" r="9"/><circle cx="84" cy="80" r="9"/><circle cx="106" cy="80" r="9"/><circle cx="51" cy="104" r="9"/><circle cx="73" cy="104" r="9"/><circle cx="95" cy="104" r="9"/></g></svg>
+      <div class="h1" style="font-size:72px;text-align:left">Crowded housing</div></div>
+    <div class="card nc" style="margin:36px auto 0;width:860px;padding:44px;display:flex;align-items:center;gap:36px">
+      <svg width="170" height="150" viewBox="0 0 150 130"><path d="M10 120 C50 90 40 50 90 40 S130 20 140 10" stroke="#e9a21c" stroke-width="10" fill="none" stroke-dasharray="14 12" stroke-linecap="round"/><rect x="104" y="4" width="40" height="30" rx="6" fill="#1b5ea8"/><path d="M124 10v18M115 19h18" stroke="#fff" stroke-width="5"/><circle cx="16" cy="114" r="12" fill="#cf1f3d"/></svg>
+      <div class="h1" style="font-size:72px;text-align:left">Hard access to care</div></div>
+  </div>
+</div>
+
+<div class="scene" id="s-clinic" style="background:#fff7ea">
+  <div class="abs" id="clA" style="left:0;right:0;top:250px;text-align:center">
+    <div class="pill" style="background:var(--ss);color:#8a5a00">Today</div>
+    <svg width="460" height="460" viewBox="0 0 110 110" style="display:block;margin:40px auto 0"><circle cx="55" cy="55" r="48" fill="#fff" stroke="#cf1f3d" stroke-width="7"/><path id="oHand" d="M55 55V20" stroke="#cf1f3d" stroke-width="6" stroke-linecap="round"/><path id="oHand2" d="M55 55h22" stroke="#1f1417" stroke-width="6" stroke-linecap="round"/></svg>
+    <div class="h1" style="font-size:150px;color:var(--red);margin-top:20px">Wait… days</div>
+  </div>
+  <div class="abs" id="clB" style="left:0;right:0;top:300px;text-align:center">
+    <svg width="520" height="520" viewBox="0 0 150 150" style="display:block;margin:0 auto"><g transform="rotate(-45 75 75)"><rect x="30" y="60" width="70" height="30" rx="8" fill="#cf1f3d"/><path d="M100 75h36M14 52v46M14 75h16" stroke="#cf1f3d" stroke-width="10" stroke-linecap="round"/></g></svg>
+    <div class="note" style="font-size:110px;color:var(--red)">“just in case”</div>
+  </div>
+</div>
+
+<div class="scene" id="s-trial">
+  <div class="abs" id="pcrCard" style="left:60px;top:220px;width:960px;height:760px;border-radius:50px;overflow:hidden">
+    <img class="vid" data-clip="pcr" style="left:-150px;top:0;width:1351px;height:760px">
+  </div>
+  <div class="abs" id="tmr" style="left:0;right:0;top:1010px;display:flex;justify-content:center;align-items:center;gap:40px">
+    <svg width="250" height="250" viewBox="0 0 220 220"><circle cx="110" cy="110" r="92" fill="#fff" stroke="#e1ecfa" stroke-width="22"/><circle id="timerArc" cx="110" cy="110" r="92" fill="none" stroke="#1b5ea8" stroke-width="22" stroke-linecap="round" transform="rotate(-90 110 110)" stroke-dasharray="578" stroke-dashoffset="578"/><text id="timerTxt" x="110" y="128" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="54" fill="#1b5ea8">0:00</text></svg>
+    <div class="stat" style="font-size:150px;color:var(--blue)">~15 min</div>
+  </div>
+</div>
+
+<div class="scene" id="s-close" style="background:#1b0c08">
+  <img class="vid" data-clip="clinic" style="inset:0;width:1080px;height:1920px">
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(20,8,6,.75),rgba(20,8,6,.15) 45%,rgba(20,8,6,.7))"></div>
+  <div class="abs" id="clGoal" style="left:0;right:0;top:260px;text-align:center;color:#fff">
+    <div class="note" style="font-size:80px;color:#f4b942">Australia's goal</div>
+    <div class="h1" style="font-size:150px">End RHD<br>by <span id="yr" style="color:#ff6079">2026</span></div>
+  </div>
+  <div class="abs" id="endCard" style="inset:0;background:var(--rs);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center">
+    <svg width="260" height="234" viewBox="0 0 120 108"><path d="M60 100C20 74 8 46 24 30c12-12 28-8 36 6 8-14 24-18 36-6 16 16 4 44-36 70z" fill="#cf1f3d"/></svg>
+    <div class="h1" style="font-size:140px">Hack for<br>Hearts</div>
+    <div style="font-size:44px;font-weight:900;color:var(--mut)">Perth AI Summit 2026</div>
+    <div class="note" style="font-size:70px;color:var(--red);margin-top:20px">let's break the chain</div>
+  </div>
+</div>
+
+<div id="brand"><span><svg width="34" height="31" viewBox="0 0 120 108"><path d="M60 100C20 74 8 46 24 30c12-12 28-8 36 6 8-14 24-18 36-6 16 16 4 44-36 70z" fill="#cf1f3d"/></svg>Hack for Hearts</span></div>
+<div id="cap"><div id="capT"></div></div>
+<div id="prog"></div>
+</div>
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+(async()=>{
+const T=await (await fetch('short_timing.json')).json();
+const CLIPS=await (await fetch('clips/manifest.json')).json();
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const SC={};T.scenes.forEach(s=>SC[s.key]=s);
+const st=k=>SC[k].start, cue=(k,i)=>SC[k].start+SC[k].sent[i].s, endOf=k=>SC[k].start+SC[k].dur;
+const wcue=(k,i)=>SC[k].start+SC[k].words[i].s;
+const tl=gsap.timeline({paused:true});const E='power3.out',B='back.out(1.7)';
+const inn=(el,t,from={},dur=.5,ease=E)=>tl.fromTo(el,{autoAlpha:0,...from},{autoAlpha:1,x:0,y:0,scale:1,duration:dur,ease},t);
+const out=(el,t,to={},dur=.35)=>tl.to(el,{autoAlpha:0,duration:dur,ease:'power2.in',...to},t);
+const pop=(el,t,dur=.5)=>inn(el,t,{scale:0},dur,B);
+const counters=[];const counter=(el,t0,t1,from,to,fmt)=>counters.push({el:$(el),t0,t1,from,to,fmt});
+const draw=(el,t,dur=1)=>{const p=$(el);const L=p.getTotalLength();tl.fromTo(p,{strokeDasharray:L,strokeDashoffset:L},{strokeDashoffset:0,duration:dur,ease:'power2.inOut'},t)};
+const keys=T.scenes.map(s=>s.key);
+keys.forEach((k,i)=>{const el=$('#s-'+k);const s=i?st(k)-0.2:0;tl.fromTo(el,{autoAlpha:0,scale:1.06},{autoAlpha:1,scale:1,duration:.35,ease:'power2.out'},s);if(keys[i+1])tl.to(el,{autoAlpha:0,duration:.3},st(keys[i+1])-0.2)});
+
+// hook
+tl.fromTo('#hkHeart',{scale:0,rotation:-10},{scale:1,rotation:0,duration:.6,ease:B,transformOrigin:'50% 50%'},wcue('hook',2)-0.1);
+draw('#hkCrack',wcue('hook',3),.5);
+tl.to('#hkHeart',{x:10,duration:.05,yoyo:true,repeat:7},wcue('hook',3)+0.1);
+// germ
+{let s='';for(let i=0;i<9;i++){const x=70+i*70,y=330-i*30+Math.sin(i*1.2)*30;s+=`<g class="bd"><circle cx="${x}" cy="${y}" r="40" fill="#cf1f3d"/><circle cx="${x-13}" cy="${y-13}" r="12" fill="#fff" opacity=".45"/></g>`}$('#gChain').innerHTML=s;
+ pop('#gPill',st('germ'));inn('#gTitle',st('germ')+0.4,{y:60});
+ tl.fromTo('#gChain .bd',{scale:0,transformOrigin:'50% 50%'},{scale:1,stagger:.12,duration:.35,ease:'back.out(3)'},st('germ')+0.8);
+ tl.to('#gChain',{y:-20,duration:1,yoyo:true,repeat:5,ease:'sine.inOut'},st('germ')+2);
+ inn('#gArm',cue('germ',1)-0.2,{x:-300});
+ $$('#scratch path').forEach((p,i)=>{const L=p.getTotalLength();tl.fromTo(p,{strokeDasharray:L,strokeDashoffset:L},{strokeDashoffset:0,duration:.25},cue('germ',1)+0.3+i*.18)});
+ tl.fromTo('#soreG circle',{scale:0,transformOrigin:'50% 50%'},{scale:1,stagger:.1,duration:.45,ease:B},cue('germ',1)+1.3);
+}
+// fever
+{inn('#fvHeart',st('fever'),{y:80});pop('#fvLabel',cue('fever',1)-0.1);
+ tl.to('#fvHeart',{scale:1.04,duration:.4,yoyo:true,repeat:5,ease:'sine.inOut'},cue('fever',1));
+ out('#fvHeart',cue('fever',2)-0.2,{scale:.9});out('#fvLabel',cue('fever',2)-0.2);
+ inn('#fvValve',cue('fever',2)-0.05,{y:80});
+ tl.fromTo('#sLeakP',{strokeDashoffset:0},{strokeDashoffset:300,duration:5,ease:'none'},cue('fever',2));
+ tl.fromTo('.atk div',{width:'0%'},{width:'100%',stagger:.55,duration:.4},wcue('fever',SC.fever.words.length-3));
+ tl.fromTo(['#sfTop','#sfBot'],{strokeWidth:20},{strokeWidth:46,duration:1.8},wcue('fever',SC.fever.words.length-3));
+}
+// numbers
+{$('#waf').innerHTML=Array.from({length:100},()=>'<i style="width:58px;height:58px;border-radius:12px;background:#efe2e5;display:block"></i>').join('');
+ inn('#nTop',st('numbers'),{y:60});counter('#n94',st('numbers')+0.6,st('numbers')+2.2,0,94,v=>Math.round(v)+'%');
+ tl.to('#waf i:nth-child(-n+94)',{backgroundColor:'#cf1f3d',stagger:.017,duration:.1},st('numbers')+0.6);
+ out('#nTop',cue('numbers',1)-0.25,{y:-60});inn('#nCause',cue('numbers',1)-0.1,{y:60});
+ tl.fromTo('#nStrike',{scaleX:0},{scaleX:1,duration:.45},cue('numbers',1)+0.7);
+ tl.fromTo('#nCause .nc',{autoAlpha:0,y:60},{autoAlpha:1,y:0,stagger:.9,duration:.45,ease:B},cue('numbers',2));
+}
+// clinic
+{inn('#clA',st('clinic'),{y:60});
+ tl.fromTo('#oHand',{rotation:0},{rotation:360*8,svgOrigin:'55 55',duration:4.5,ease:'none'},st('clinic')+0.3);
+ tl.fromTo('#oHand2',{rotation:0},{rotation:480,svgOrigin:'55 55',duration:4.5,ease:'none'},st('clinic')+0.3);
+ out('#clA',cue('clinic',1)-0.25,{y:-60});pop('#clB',cue('clinic',1)-0.1);
+ tl.to('#clB svg',{rotation:6,duration:.07,yoyo:true,repeat:11,transformOrigin:'50% 50%'},cue('clinic',1)+0.6);
+}
+// trial
+{inn('#pcrCard',st('trial'),{y:80});inn('#tmr',wcue('trial',4)-0.2,{y:40});
+ tl.fromTo('#timerArc',{strokeDashoffset:578},{strokeDashoffset:0,duration:2.2,ease:'power1.inOut'},wcue('trial',4));
+ counter('#timerTxt',wcue('trial',4),wcue('trial',4)+2.2,0,15,v=>Math.floor(v)+':'+String(Math.floor((v%1)*60)).padStart(2,'0'));
+}
+// close
+{inn('#clGoal',st('close')+0.1,{y:40});counter('#yr',st('close')+0.6,st('close')+2.4,2026,2031,v=>Math.round(v));
+ const e=endOf('close')+0.3;tl.fromTo('#endCard',{autoAlpha:0},{autoAlpha:1,duration:.4},e);
+ tl.fromTo('#endCard>*',{y:40,autoAlpha:0},{y:0,autoAlpha:1,stagger:.1,duration:.45,ease:B},e+0.1);
+}
+tl.set({},{},T.total);
+const HL=['Strep A','crowded','sore','heart','rheumatic','fever','valves','94%','First','Nations','choices','housing','care','days','painful','injection','PCR','15','minutes','sooner','2031','break','scar','life'];
+const caps=[];T.scenes.forEach(s=>s.words.forEach((w,i)=>{const nx=s.words[i+1];caps.push({text:w.text,s:s.start+w.s-0.04,e:nx?s.start+nx.s-0.04:s.start+s.dur+0.25})}));
+const fmt=t=>t.split(' ').map(w=>HL.some(h=>w.replace(/[.,?']/g,'').toLowerCase().startsWith(h.toLowerCase().split(' ')[0])&&h.split(' ')[0].length>1)?`<b>${w}</b>`:w).join(' ');
+const clipEls=$$('img.vid');
+const clipStart={germ:0,heart:st('fever')-0.3,pcr:st('trial')-0.3,clinic:st('close')-0.3};const clipRate={germ:.75,heart:.85,pcr:.7,clinic:.75};
+let lastCap=null;
+window.seek=async(t)=>{
+  tl.seek(t,true);
+  for(const c of counters){const p=Math.min(1,Math.max(0,(t-c.t0)/(c.t1-c.t0)));const e=1-Math.pow(1-p,3);c.el.textContent=c.fmt(c.from+(c.to-c.from)*e)}
+  const cap=caps.find(c=>t>=c.s&&t<c.e);const ct=cap?cap.text:'';
+  const capEl=$('#capT');
+  if(ct!==lastCap){capEl.innerHTML=fmt(ct);lastCap=ct}
+  if(cap){const p=Math.min(1,(t-cap.s)/0.12);capEl.style.transform=`scale(${0.86+0.14*(1-Math.pow(1-p,3))})`}
+  $('#brand').style.opacity=(t>endOf('close')+0.2)?0:1;
+  $('#prog').style.width=(t/T.total*100)+'%';
+  const ps=[];for(const img of clipEls){const k=img.dataset.clip,m=CLIPS[k];let f=Math.floor(Math.max(0,t-clipStart[k])*m.fps*clipRate[k]);f=Math.min(m.frames-1,f);const src=`clips/${k}/${String(f+1).padStart(4,'0')}.jpg`;if(img.getAttribute('src')!==src){img.setAttribute('src',src);ps.push(img.decode().catch(()=>{}))}}
+  await Promise.all(ps);
+};
+tl.seek(T.total,true);tl.seek(0,true);await document.fonts.ready;window.TOTAL=T.total;window.ready=true;
+})();
+</script>
+</body></html>
