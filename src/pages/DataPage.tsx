@@ -83,6 +83,9 @@ export default function DataPage() {
 
   return (
     <>
+      <header className="title">
+        <h1 className="display">Your data</h1>
+      </header>
       <Guide mood={error ? "worried" : progress !== null ? "thinking" : parsed ? "cheer" : "happy"}>
         {error
           ? "Something went wrong with that file. The message below says what."
@@ -93,7 +96,7 @@ export default function DataPage() {
               : "Give me a CSV file and I'll turn it into a table you can search, chart and ask about."}
       </Guide>
       <section className="card">
-        <h2>Upload a CSV</h2>
+        <p className="label">Upload a CSV file</p>
         <input
           type="file"
           accept=".csv,text/csv"
@@ -140,9 +143,9 @@ export default function DataPage() {
       </section>
 
       <section className="card">
-        <h2>Tables</h2>
+        <p className="label">Tables</p>
         {!datasets && <p className="muted">Loading…</p>}
-        {datasets?.length === 0 && <p className="muted">No tables yet. Upload a CSV above.</p>}
+        {datasets?.length === 0 && <p className="muted">No tables yet.</p>}
         <ul className="list">
           {datasets?.map((d) => (
             <li key={d.name}>

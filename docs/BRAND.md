@@ -23,21 +23,30 @@ Use `<Guide mood="...">text</Guide>` at the top of a page. One Guide per page. T
 - Reassure first, then say what to do. Offline is normal, not an error.
 - No jargon, no blame. Say "record" and "send", not "entry" and "sync".
 
+## Design principles (from studying Duolingo, Finch and top health-companion apps)
+1. **Pip is the star.** On Home, Record and Ask, Pip is large and centred. Chrome stays quiet around it.
+2. **Conversation, not forms.** Pip asks one question per screen (`steps` in `src/pages/FormPage.tsx`).
+   Ask is a chat. Choices are big coloured tiles; one tap moves on.
+3. **One clear action per screen.** A single ink-black button at the bottom. Record and Ask are full-screen
+   flows with a back button; the floating nav hides there.
+4. **Colour means something.** The interface is near-white and ink. Colour is kept for categories,
+   status (green sent, amber waiting) and Pip's coral heart.
+
 ## Colour (tokens at the top of `src/styles.css`, light and dark)
 | Token | Light | Use |
 |---|---|---|
-| `--bg` | `#f3f4fa` | Page ground, cool lilac-grey |
-| `--primary` | `#14152b` ink | Main buttons, the centre + button |
-| `--brand` | `#5548e0` indigo | Links, focus, charts, eyebrow text (from Pip's trim) |
-| `--brand-soft` | `#e8e6ff` | Hero, active tab, icon chips |
-| `--coral` | `#ff6b5c` | Pip's heart: badges and the active + button only |
-| `--mint-soft` / `--peach-soft` / `--sky-soft` | pastels | Home tiles |
+| `--bg` / `--surface` / `--panel` | `#f5f5f8` / `#fff` / `#f0f0f5` | Ground, cards, inset fields |
+| `--ink` | `#111118` | Main buttons, active nav item, my chat bubbles |
+| `--brand` | `#5b4fe9` indigo | Links, charts, counts (from Pip's trim) |
+| `--coral` | `#ff6b5c` | Pip's heart: badges and "today" count only |
+| `--glow-a` / `--glow-b` | lilac / peach | The soft glow behind Pip at the top of every screen |
+| `.tone-*` | indigo, amber, red, green | Record categories |
 
-## Shape, type, motion
-- Plus Jakarta Sans (bundled, works offline), weights 500 to 800, tight letter-spacing on headings.
-- Borderless white surfaces on a tinted ground, 24px radius, soft shadows. Pill buttons, 46px minimum tap height.
-- Floating glass tab bar with a raised centre "+" for the main action.
-- Content rises in on page change; Pip pops in and bobs. All motion is off under "reduce motion".
+## Type, shape, motion
+- **Instrument Serif** for what Pip says and for big numbers (`.display`, `.stat`). **Plus Jakarta Sans** for everything else. Both bundled, so they work offline.
+- White cards with a hairline edge, 28px radius. Pill buttons, 46px minimum tap size.
+- Floating glass nav of round icons; the active one opens to show its name.
+- Content rises in on page change; Pip pops in and floats. All motion is off under "reduce motion".
 
 ## Respect
 The app is for work with Aboriginal and Torres Strait Islander communities. The mascot and palette are deliberately

@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api } from "../lib/api";
 import Chart from "../components/Chart";
+import PageHeader from "../components/PageHeader";
+import Icon from "../components/Icons";
 
 interface RowsResponse {
   table: string;
@@ -55,17 +57,18 @@ export default function TablePage() {
 
   return (
     <>
-      <div className="row between">
-        <Link to="/data" className="link">
-          ← Tables
-        </Link>
-        <Link to={`/ask?table=${table}`} className="link">
-          Ask this table →
-        </Link>
-      </div>
+      <PageHeader
+        title={data?.label ?? table}
+        sub={data ? `${data.total.toLocaleString()} rows` : undefined}
+        onBack={() => navigate("/data")}
+        right={
+          <Link to={`/ask?table=${table}`} className="round round-ink" aria-label="Ask about this table">
+            <Icon name="ask" size={20} />
+          </Link>
+        }
+      />
 
       <section className="card">
-        <h2>{data?.label ?? table}</h2>
         <input
           type="search"
           placeholder="Search all columns…"

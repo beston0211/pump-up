@@ -2,7 +2,7 @@
 // - Navigations: network first, fall back to the cached index.html.
 // - Static assets (/assets/*, icons): cache first, then network (and cache it).
 // - /api/*: never cached. The offline form uses IndexedDB instead.
-const CACHE = "app-shell-v3";
+const CACHE = "app-shell-v4";
 const SHELL = ["/", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {

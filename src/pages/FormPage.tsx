@@ -1,128 +1,141 @@
-import { useEffect, useState, type FormEvent } from "react";
-import Guide from "../components/Guide";
-import { saveEntry, sync, useOnline, usePending, type Entry } from "../lib/outbox";
+import { useState, type FormEvent } from "react";
+import { useNavigate } from "react-router-dom";
+import Mascot from "../components/Mascot";
+import Icon, { type IconName } from "../components/Icons";
+import PageHeader from "../components/PageHeader";
+import { saveEntry, useOnline } from "../lib/outbox";
+
+/**
+ * Guided record flow: Pip asks one question per screen.
+ * To change what gets recorded, edit `steps` (and the saveEntry call at the bottom).
+ */
+type Step =
+  | { key: "title" | "note"; ask: string; hint?: string; type: "text" | "textarea"; placeholder?: string; optional?: boolean }
+  | { key: "amount"; ask: string; hint?: string; type: "number"; placeholder?: string; optional?: boolean }
+  | { key: "category"; ask: string; hint?: string; type: "choice"; options: { value: string; label: string; icon: IconName }[]; optional?: boolean };
+
+const steps: Step[] = [
+  { key: "title", ask: "What are we recording?", hint: "A short name is fine.", type: "text", placeholder: "e.g. Clinic visit" },
+  {
+    key: "category",
+    ask: "What kind of record is it?",
+    type: "choice",
+    options: [
+      { value: "general", label: "General", icon: "tag" },
+      { value: "idea", label: "Idea", icon: "idea" },
+      { value: "issue", label: "Issue", icon: "alert" },
+      { value: "feedback", label: "Feedback", icon: "ask" },
+    ],
+  },
+  { key: "amount", ask: "Is there a number to note?", hint: "Skip this if there isn't one.", type: "number", placeholder: "0", optional: true },
+  { key: "note", ask: "Anything else I should write down?", type: "textarea", placeholder: "Add a note…", optional: true },
+];
 
 const empty = { title: "", category: "general", amount: "", note: "" };
 
 export default function FormPage() {
+  const navigate = useNavigate();
   const online = useOnline();
-  const pending = usePending();
   const [form, setForm] = useState(empty);
-  const [synced, setSynced] = useState<Entry[] | null>(null);
-  const [message, setMessage] = useState<string | null>(null);
+  const [i, setI] = useState(0);
+  const [done, setDone] = useState(false);
 
-  const loadSynced = () =>
-    fetch("/api/entries?limit=20")
-      .then((r) => r.json() as Promise<{ entries: Entry[] }>)
-      .then((b: { entries: Entry[] }) => setSynced(b.entries))
-      .catch(() => setSynced(null)); // offline: just show pending
+  const step = steps[i];
+  const value = form[step.key];
+  const last = i === steps.length - 1;
+  const canContinue = step.optional || value.trim() !== "";
 
-  useEffect(() => {
-    void loadSynced();
-    window.addEventListener("entries-synced", loadSynced);
-    return () => window.removeEventListener("entries-synced", loadSynced);
-  }, []);
-
-  async function submit(e: FormEvent) {
-    e.preventDefault();
-    if (!form.title.trim()) return;
+  async function next(patch?: Partial<typeof empty>) {
+    const f = { ...form, ...patch };
+    setForm(f);
+    if (!last) return setI(i + 1);
     await saveEntry({
-      title: form.title.trim(),
-      category: form.category.trim() || "general",
-      amount: form.amount === "" ? null : Number(form.amount),
-      note: form.note.trim(),
+      title: f.title.trim(),
+      category: f.category || "general",
+      amount: f.amount === "" ? null : Number(f.amount),
+      note: f.note.trim(),
     });
-    setForm(empty);
-    setMessage(online ? "Saved! Sending it now." : "Saved on this phone. I'll send it when we're back online.");
-    setTimeout(() => setMessage(null), 3000);
+    setDone(true);
   }
 
-  const set = (k: keyof typeof empty) => (e: { target: { value: string } }) =>
-    setForm((f) => ({ ...f, [k]: e.target.value }));
+  function submit(e: FormEvent) {
+    e.preventDefault();
+    if (canContinue) void next();
+  }
 
-  return (
-    <>
-      <Guide mood={message ? "cheer" : online ? "happy" : "sleepy"}>
-        {message ??
-          (online
-            ? "Fill this in and tap Save. I'll send it straight away."
-            : "No signal? No worries. Save it here and I'll send it when we're back online.")}
-      </Guide>
-      <form className="card" onSubmit={(e) => void submit(e)}>
-        <h2>New record</h2>
-        <label className="field">
-          <span>Title *</span>
-          <input value={form.title} onChange={set("title")} required />
-        </label>
-        <div className="row gap">
-          <label className="field grow">
-            <span>Category</span>
-            <input value={form.category} onChange={set("category")} list="categories" />
-            <datalist id="categories">
-              <option value="general" />
-              <option value="idea" />
-              <option value="issue" />
-              <option value="feedback" />
-            </datalist>
-          </label>
-          <label className="field grow">
-            <span>Amount</span>
-            <input type="number" inputMode="decimal" step="any" value={form.amount} onChange={set("amount")} />
-          </label>
+  if (done) {
+    return (
+      <section className="flow flow-done">
+        <div className="stage-art">
+          <Mascot mood="cheer" size={232} />
         </div>
-        <label className="field">
-          <span>Note</span>
-          <textarea rows={2} value={form.note} onChange={set("note")} />
-        </label>
-        <button className="primary">Save</button>
-      </form>
-
-      {pending.length > 0 && (
-        <section className="card">
-          <div className="row between">
-            <h3>
-              Waiting to send <span className="badge badge-warn">{pending.length}</span>
-            </h3>
-            <button onClick={() => void sync()} disabled={!online}>
-              Send now
-            </button>
-          </div>
-          <ul className="list">
-            {pending.map((e) => (
-              <EntryItem key={e.id} entry={e} pending />
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <section className="card">
-        <h3>Sent</h3>
-        {synced === null && <p className="muted small">Not available offline.</p>}
-        {synced?.length === 0 && <p className="muted small">Nothing sent yet.</p>}
-        <ul className="list">
-          {synced?.map((e) => (
-            <EntryItem key={e.id} entry={e} />
-          ))}
-        </ul>
+        <h1 className="display">Saved!</h1>
+        <p className="lead">{online ? "I'm sending it now." : "It's safe on this phone. I'll send it when we're back online."}</p>
+        <div className="flow-actions">
+          <button
+            className="btn btn-ink btn-block"
+            onClick={() => {
+              setForm(empty);
+              setI(0);
+              setDone(false);
+            }}
+          >
+            Add another
+          </button>
+          <button className="btn btn-ghost btn-block" onClick={() => navigate("/")}>
+            Back home
+          </button>
+        </div>
       </section>
-    </>
-  );
-}
+    );
+  }
 
-function EntryItem({ entry, pending }: { entry: Entry; pending?: boolean }) {
   return (
-    <li className="list-item">
-      <div>
-        <strong>{entry.title}</strong>
-        <div className="muted small">
-          {entry.category} · {new Date(entry.created_at).toLocaleString()}
-          {entry.note ? ` · ${entry.note}` : ""}
+    <form className="flow" onSubmit={submit}>
+      <PageHeader
+        close={i === 0}
+        onBack={() => (i === 0 ? navigate("/") : setI(i - 1))}
+        right={<span className="muted small">{i + 1} of {steps.length}</span>}
+      />
+      <div className="progress" aria-hidden>
+        {steps.map((s, n) => (
+          <i key={s.key} className={n <= i ? "on" : ""} />
+        ))}
+      </div>
+
+      <div className="question" key={step.key}>
+        <Mascot mood={online ? "happy" : "sleepy"} size={112} />
+        <div className="bubble bubble-up">
+          <h2>{step.ask}</h2>
+          {step.hint && <p className="muted">{step.hint}</p>}
         </div>
+
+        {step.type === "choice" && (
+          <div className="choices">
+            {step.options.map((o) => (
+              <button type="button" key={o.value} className={`choice tone-${o.value}${value === o.value ? " on" : ""}`} onClick={() => void next({ [step.key]: o.value })}>
+                <span className="choice-icon">
+                  <Icon name={o.icon} size={26} />
+                </span>
+                {o.label}
+              </button>
+            ))}
+          </div>
+        )}
+        {step.type === "text" && <input className="big" autoFocus value={value} placeholder={step.placeholder} onChange={(e) => setForm({ ...form, [step.key]: e.target.value })} />}
+        {step.type === "number" && (
+          <input className="big big-num" autoFocus type="number" inputMode="decimal" step="any" value={value} placeholder={step.placeholder} onChange={(e) => setForm({ ...form, [step.key]: e.target.value })} />
+        )}
+        {step.type === "textarea" && <textarea className="big" autoFocus rows={4} value={value} placeholder={step.placeholder} onChange={(e) => setForm({ ...form, [step.key]: e.target.value })} />}
       </div>
-      <div className="right">
-        {entry.amount != null && <div>{entry.amount}</div>}
-        {pending && <span className="badge badge-warn">waiting</span>}
-      </div>
-    </li>
+
+      {step.type !== "choice" && (
+        <div className="flow-actions">
+          <button className="btn btn-ink btn-block" disabled={!canContinue}>
+            {last ? "Save record" : value.trim() === "" && step.optional ? "Skip" : "Continue"}
+          </button>
+        </div>
+      )}
+    </form>
   );
 }
