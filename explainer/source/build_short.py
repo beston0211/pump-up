@@ -1,6 +1,7 @@
 import json,subprocess,re
 S=json.load(open('short_script.json'))
 TEMPO=1.07;GAP=0.35;LEAD=0.3
+EXTRA={'fever':1.3,'trial':0.6}  # breathing room after key-term cards
 spoken={'94%':'ninety-four percent','15 minutes':'fifteen minutes','SToPPING ARF':'Stopping A R F','PCR':'P C R'}
 def L(s):
     for k,v in spoken.items(): s=s.replace(k,v)
@@ -43,7 +44,7 @@ for i,(key,text) in enumerate(S):
         return res
     sents=[x.strip() for x in re.split(r'(?<=[.?])\s+',text) if x.strip()]
     out.append({'key':key,'start':round(t,3),'dur':round(dur,3),'sent':align(sents),'words':align(chunks_words(text))})
-    t+=dur+GAP
+    t+=dur+GAP+EXTRA.get(key,0)
 total=t+2.4
 json.dump({'scenes':out,'total':round(total,3)},open('short_timing.json','w'),indent=1)
 print('total',round(total,2))
