@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
+import Guide from "../components/Guide";
 import { api, type Dataset } from "../lib/api";
 
 interface AskResponse {
@@ -48,15 +49,21 @@ export default function AskPage() {
 
   if (datasets.length === 0) {
     return (
-      <section className="card">
-        <h2>Ask the data</h2>
-        <p className="muted">Upload a CSV on the Data tab first.</p>
-      </section>
+      <Guide mood="thinking">I need some data before I can answer questions. Upload a CSV on the Data tab first.</Guide>
     );
   }
 
   return (
     <>
+      <Guide mood={loading ? "thinking" : error ? "worried" : result ? "cheer" : "happy"}>
+        {loading
+          ? "Let me look through the data…"
+          : error
+            ? "I couldn't answer that one. Try asking it a different way."
+            : result
+              ? "Here's what I found. Tap SQL if you want to check my working."
+              : "Ask me anything about a table, in your own words."}
+      </Guide>
       <form className="card" onSubmit={(e) => void submit(e)}>
         <h2>Ask the data</h2>
         <label className="field">

@@ -48,7 +48,7 @@ export default function TablePage() {
   async function remove() {
     if (!confirm(`Delete table ${table}? This cannot be undone.`)) return;
     await api(`/api/datasets/${table}`, { method: "DELETE" });
-    navigate("/");
+    navigate("/data");
   }
 
   const pages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
@@ -56,7 +56,7 @@ export default function TablePage() {
   return (
     <>
       <div className="row between">
-        <Link to="/" className="link">
+        <Link to="/data" className="link">
           ← Tables
         </Link>
         <Link to={`/ask?table=${table}`} className="link">

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Guide from "../components/Guide";
 import Chart from "../components/Chart";
 
 // Each chart is the same component pointed at a different GET route.
@@ -13,6 +14,7 @@ export default function ChartsPage() {
 
   return (
     <>
+      <Guide>These charts update as new records come in. Tap one to see the numbers behind it.</Guide>
       <Chart url="/api/charts/entries?groupBy=category" title="Entries by category" valueLabel="Entries" refreshKey={refreshKey} />
       <Chart
         url="/api/charts/entries?groupBy=day"

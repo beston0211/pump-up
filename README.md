@@ -137,3 +137,10 @@ Each person's local D1 is separate (it lives in `.wrangler/`). Everyone shares t
 - **There is no auth.** Anyone with the URL can upload, read and delete data. Add [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/policies/access/) or your own auth before sharing anything sensitive.
 - **CSV limits:** at most 100 columns (D1 allows 100 bound parameters per statement); everything is stored as `TEXT`. Use `CAST(col AS REAL)` for math.
 - **Vite plugin version:** `@cloudflare/vite-plugin` is pinned to 1.x. Version 2 no longer reads `wrangler.jsonc` and needs a `cloudflare.config.ts` instead.
+
+## Live app, brand and deploy notes
+
+- Live at https://hearts.beston.one (Worker `hackathon-starter`, D1 `hackathon-starter-db`).
+- Brand, mascot (Pip) and theme rules: see `docs/BRAND.md`. Rename the app in `src/brand.ts`.
+- `npm run deploy` bundles the built frontend into the Worker (`scripts/embed-assets.mjs` writes `.embed/`)
+  instead of using Cloudflare's separate static-asset upload. Local dev (`npm run dev`) is unchanged.

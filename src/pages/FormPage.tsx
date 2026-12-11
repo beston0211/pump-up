@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import Guide from "../components/Guide";
 import { saveEntry, sync, useOnline, usePending, type Entry } from "../lib/outbox";
 
 const empty = { title: "", category: "general", amount: "", note: "" };
@@ -32,7 +33,7 @@ export default function FormPage() {
       note: form.note.trim(),
     });
     setForm(empty);
-    setMessage(online ? "Saved. Syncing…" : "Saved on this device. It will sync when you're back online.");
+    setMessage(online ? "Saved! Sending it now." : "Saved on this phone. I'll send it when we're back online.");
     setTimeout(() => setMessage(null), 3000);
   }
 
@@ -41,9 +42,14 @@ export default function FormPage() {
 
   return (
     <>
+      <Guide mood={message ? "cheer" : online ? "happy" : "sleepy"}>
+        {message ??
+          (online
+            ? "Fill this in and tap Save. I'll send it straight away."
+            : "No signal? No worries. Save it here and I'll send it when we're back online.")}
+      </Guide>
       <form className="card" onSubmit={(e) => void submit(e)}>
-        <h2>New entry</h2>
-        <p className="muted small">Works offline: entries are saved on the device first, then synced.</p>
+        <h2>New record</h2>
         <label className="field">
           <span>Title *</span>
           <input value={form.title} onChange={set("title")} required />
@@ -69,17 +75,16 @@ export default function FormPage() {
           <textarea rows={2} value={form.note} onChange={set("note")} />
         </label>
         <button className="primary">Save</button>
-        {message && <p className="muted small">{message}</p>}
       </form>
 
       {pending.length > 0 && (
         <section className="card">
           <div className="row between">
             <h3>
-              Pending <span className="badge badge-warn">{pending.length}</span>
+              Waiting to send <span className="badge badge-warn">{pending.length}</span>
             </h3>
             <button onClick={() => void sync()} disabled={!online}>
-              Sync now
+              Send now
             </button>
           </div>
           <ul className="list">
@@ -91,9 +96,9 @@ export default function FormPage() {
       )}
 
       <section className="card">
-        <h3>Synced</h3>
+        <h3>Sent</h3>
         {synced === null && <p className="muted small">Not available offline.</p>}
-        {synced?.length === 0 && <p className="muted small">Nothing synced yet.</p>}
+        {synced?.length === 0 && <p className="muted small">Nothing sent yet.</p>}
         <ul className="list">
           {synced?.map((e) => (
             <EntryItem key={e.id} entry={e} />
@@ -116,7 +121,7 @@ function EntryItem({ entry, pending }: { entry: Entry; pending?: boolean }) {
       </div>
       <div className="right">
         {entry.amount != null && <div>{entry.amount}</div>}
-        {pending && <span className="badge badge-warn">pending</span>}
+        {pending && <span className="badge badge-warn">waiting</span>}
       </div>
     </li>
   );

@@ -13,9 +13,7 @@
     {
       "binding": "DB",
       "database_name": "hackathon-starter-db",
-      // Replace with the id printed by `npx wrangler d1 create hackathon-starter-db` before deploying.
-      // Local dev works with this placeholder.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "2e62a2a6-a53f-4975-ad52-37efd6140138",
       "migrations_dir": "migrations"
     }
   ],
@@ -26,5 +24,6 @@
     "LLM_MODEL": "",
     "WORKERS_AI_MODEL": ""
   },
+  "routes": [{ "pattern": "hearts.beston.one", "custom_domain": true }],
   "observability": { "enabled": true }
 }

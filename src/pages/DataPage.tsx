@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Papa from "papaparse";
+import Guide from "../components/Guide";
 import { api, type Dataset } from "../lib/api";
 
 const BATCH_SIZE = 500;
@@ -82,9 +83,17 @@ export default function DataPage() {
 
   return (
     <>
+      <Guide mood={error ? "worried" : progress !== null ? "thinking" : parsed ? "cheer" : "happy"}>
+        {error
+          ? "Something went wrong with that file. The message below says what."
+          : progress !== null
+            ? "Loading your rows. Hang tight!"
+            : parsed
+              ? "Looks good! Check the first rows, then tap the button to load it."
+              : "Give me a CSV file and I'll turn it into a table you can search, chart and ask about."}
+      </Guide>
       <section className="card">
         <h2>Upload a CSV</h2>
-        <p className="muted">Parsed in your browser, then stored in D1 as a new table (all columns TEXT).</p>
         <input
           type="file"
           accept=".csv,text/csv"
