@@ -278,3 +278,17 @@ details summary { cursor: pointer; }
   @keyframes fall { 0% { opacity: 1; transform: translateY(0) rotate(0); } 100% { opacity: 0; transform: translateY(420px) rotate(540deg); } }
   @keyframes blink { 0%, 60%, 100% { opacity: 0.25; } 30% { opacity: 1; } }
 }
+
+/* Our own dropdown arrow, inset from the edge (the browser's sits against the border). */
+select:not(.mini select) {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23677381' stroke-width='2.5'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 44px !important;
+}
+
+/* A main action that sits in the page rather than in the bottom bar. */
+.btn-link { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 18px; border-radius: 16px; border: 2px solid var(--border); box-shadow: 0 4px 0 var(--border); background: var(--surface); color: var(--accent); font-weight: 900; font-size: 0.92rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px; }
+.btn-link:active { transform: translateY(4px); box-shadow: none; }
+.screen > .flood:first-child { padding-top: calc(env(safe-area-inset-top) + 22px); }

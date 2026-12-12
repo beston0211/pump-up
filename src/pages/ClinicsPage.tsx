@@ -91,7 +91,7 @@ export default function ClinicsPage() {
             <Icon name="phone" size={16} />
             {made}/{GOAL}
           </span>
-          <span className={`pill ${online ? "" : "pill-amber"}`}>{online ? "Online" : waiting ? `${waiting} saved` : "Offline"}</span>
+          {!online && <span className="pill pill-amber">{waiting ? `${waiting} saved` : "Offline"}</span>}
         </div>
       </header>
 
@@ -168,7 +168,7 @@ export default function ClinicsPage() {
           ))}
         </div>
         <p className="note">
-          Clinics are listed by where they are in the call cycle, then A to Z. They are never ranked by their numbers. Counts only, no patient names. All data is synthetic, and the counts are as at{" "}
+          Clinics are listed by where they are in the call cycle, then A to Z. They are never ranked by their numbers. Counts only, no patient names. The counts are as at{" "}
           {new Date(TODAY + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}, the last day in the data.
         </p>
       </div>

@@ -55,22 +55,6 @@ export default function ClinicPage() {
   const showRate = periods.filter((p) => p.rate != null).length >= 3;
   const quiet = (insights as unknown as { silver: { quiet: { id: string; month: string; value: number; expected: number }[] } }).silver.quiet.filter((q) => q.id === s.id);
 
-  // Read it out loud: useful in a busy clinic, and it works offline (the phone's own voice).
-  const [speaking, setSpeaking] = useState(false);
-  const canSpeak = typeof window !== "undefined" && "speechSynthesis" in window;
-  function listen() {
-    if (speaking) {
-      window.speechSynthesis.cancel();
-      return setSpeaking(false);
-    }
-    const u = new SpeechSynthesisUtterance(`${s.label}. ${lines.join(" ")}`);
-    u.rate = 0.95;
-    u.onend = () => setSpeaking(false);
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(u);
-    setSpeaking(true);
-  }
-
   const poctLabel = s.poctStart ? (useQuarters ? quarterOf(s.poctStart).replace("20", "'") : shortMonth(s.poctStart.slice(0, 7))) : null;
 
   const axis = { stroke: "#25303d", fontSize: 11, tickLine: false, axisLine: false, fontWeight: 600 };
@@ -80,7 +64,7 @@ export default function ClinicPage() {
   const big = (n: number, d: number) => (d >= MIN_N ? `${pct(n, d)}%` : `${n} of ${d}`);
 
   return (
-    <Screen tone="paper" left={<Link to="/">← Calls</Link>} right="Synthetic data">
+    <Screen tone="paper">
       <div className="flood flood-scroll">
         <h1 className="mega mega-q">{s.label}</h1>
 
@@ -105,17 +89,12 @@ export default function ClinicPage() {
 
         <section className="readout" key={s.id}>
           <div className="readout-pip">
-            <Mascot mood={speaking ? "cheer" : now.valid >= MIN_N ? "happy" : "thinking"} size={92} />
+            <Mascot mood={now.valid >= MIN_N ? "happy" : "thinking"} size={92} />
           </div>
           <p className="label">The read-out · {when}</p>
           {lines.map((l) => (
             <p key={l}>{l}</p>
           ))}
-          {canSpeak && (
-            <button className="listen" onClick={listen}>
-              {speaking ? "■ Stop" : "▶ Listen"}
-            </button>
-          )}
           <p className="caveat">{caveat}</p>
           {approved && (
             <p className="label">

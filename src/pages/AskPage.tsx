@@ -73,23 +73,23 @@ export default function AskPage() {
 
   if (datasets && datasets.length === 0) {
     return (
-      <Screen tone="sky" left={<Link to="/">← Calls</Link>}>
+      <Screen tone="sky">
         <div className="flood">
           <h1 className="mega">No data yet</h1>
           <p className="sub">Give me a file and I can answer questions about it.</p>
+          <Link to="/data" className="btn-link">
+            Upload data <span>→</span>
+          </Link>
           <div className="pip">
             <Mascot mood="thinking" size={200} />
           </div>
         </div>
-        <Link to="/data" className="cta">
-          Upload data <span>→</span>
-        </Link>
       </Screen>
     );
   }
 
   return (
-    <Screen tone="sky" left={<Link to="/">← Calls</Link>} right={right}>
+    <Screen tone="sky" right={right}>
       <div className="flood">
         {msgs.length === 0 ? (
           <>

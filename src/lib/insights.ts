@@ -91,6 +91,6 @@ export function readout(s: Scope): { lines: string[]; caveat: string } {
   return {
     lines,
     caveat:
-      "What this can't tell you: the share of tests that find Strep A depends on who gets tested. It can rise because more unwell children were tested, not because there is more Strep A. All data here is synthetic.",
+      "What this can't tell you: the share of tests that find Strep A depends on who gets tested. It can rise because more unwell children were tested, not because there is more Strep A.",
   };
 }

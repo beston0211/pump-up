@@ -46,7 +46,6 @@ export default function ClinicCallPage() {
   const [ticked, setTicked] = useState<number[]>([]);
   const [note, setNote] = useState("");
   const [back, setBack] = useState<number | null | undefined>(undefined);
-  const [speaking, setSpeaking] = useState(false);
 
   if (!c) return <p className="empty">Clinic not found.</p>;
   const s = statusOf(c.id, calls);
@@ -66,16 +65,6 @@ export default function ClinicCallPage() {
     setCalls(await addCall(c!, outcome, [raised, note.trim()].filter(Boolean).join(" "), back ?? null));
     setStep("done");
   }
-  function listen() {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    if (speaking) return setSpeaking(false);
-    const u = new SpeechSynthesisUtterance(`${c!.clinic}. ${c!.points.map((p) => p.text).join(" ")}`);
-    u.onend = () => setSpeaking(false);
-    window.speechSynthesis.speak(u);
-    setSpeaking(true);
-  }
-
   // ---- Logging a call: one question per screen ----
   if (step) {
     const p = plan(calls, localStorage.getItem("pumpup.region") ?? "");
@@ -268,10 +257,6 @@ export default function ClinicCallPage() {
 
         <div className="sec-head">
           <h2>What to raise</h2>
-          <button className="link" onClick={listen}>
-            <Icon name="speaker" size={18} />
-            {speaking ? "Stop" : "Listen"}
-          </button>
         </div>
         <div className="stack">
           {c.points.map((pt) => (
