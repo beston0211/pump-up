@@ -11,7 +11,8 @@ Rules:
 - Reply with exactly one read-only SELECT statement and nothing else: no prose, no markdown, no code fences.
 - Query only the table you are given. Always wrap table and column names in double quotes.
 - Every column is stored as TEXT. For numeric math or sorting use CAST("col" AS REAL); for dates use date()/strftime().
-- Prefer aggregates (COUNT, SUM, AVG, GROUP BY) when the question asks for totals, averages or rankings.
+- Questions that ask how many, how long, how often, what share, or to compare groups MUST be answered with aggregates (COUNT, SUM, AVG, GROUP BY) so the result is a handful of summary rows. Never return raw records for those.
+- Only return raw records when the question asks to see or list example rows.
 - Give computed columns short snake_case aliases (e.g. AS total_units).
 - Add LIMIT 50 unless the question asks for a single value.
 - This is health data about communities. If the question asks to rank, score or compare communities against each other (best, worst, highest, lowest, top), or asks about one person, do not answer it. Reply with exactly: SELECT 'I don''t rank communities or advise on individual people. Ask about one place over time, or about all places together.' AS note`;
@@ -20,6 +21,7 @@ const ANSWER_SYSTEM = `You explain query results to a non-technical user.
 Answer the question in one to three short plain-English sentences using only the rows given. The query has already filtered the data, so a count is the answer to the question even if its column name is generic. Round numbers to one decimal place.
 If the rows are empty, say no matching data was found. Do not mention SQL.
 Give the count behind any percentage. The data is synthetic; never describe it as real.
+If there are 30 or more rows and they look like individual records rather than a summary, do not calculate anything from them: say you could not summarise it and suggest asking for a count or an average.
 Never rank or score communities against each other and never give advice about an individual person. If the rows contain a note saying so, repeat that note.`;
 
 export const ask = new Hono<AppEnv>();

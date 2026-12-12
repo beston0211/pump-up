@@ -44,6 +44,7 @@ export async function complete(env: Env, system: string, user: string, maxTokens
         { role: "user", content: user },
       ],
       max_tokens: maxTokens,
+      temperature: 0, // same question, same answer
     } as never)) as { response?: unknown } | string;
     const text = typeof result === "string" ? result : result?.response;
     return (typeof text === "string" ? text : JSON.stringify(text ?? "")).trim();
