@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import Screen from "../components/Screen";
+import InsightsSwitch from "../components/InsightsSwitch";
 import { insights, MIN_N, monthName, pct } from "../lib/insights";
 
 interface Arm {
@@ -45,6 +46,7 @@ export default function WorkedPage() {
   return (
     <Screen tone="green">
       <div className="flood flood-scroll">
+        <InsightsSwitch />
         <h1 className="mega">Did rapid testing work?</h1>
 
         <section className="readout">

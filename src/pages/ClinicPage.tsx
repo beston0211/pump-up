@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { Bar, CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import Screen from "../components/Screen";
 import Mascot from "../components/Mascot";
+import InsightsSwitch from "../components/InsightsSwitch";
 import { insights, MIN_N, monthName, pct, readout, span, type Scope } from "../lib/insights";
 
 const NAME_KEY = "pip.userName";
@@ -66,6 +67,7 @@ export default function ClinicPage() {
   return (
     <Screen tone="paper">
       <div className="flood flood-scroll">
+        <InsightsSwitch />
         <h1 className="mega mega-q">{s.label}</h1>
 
         <div className="pickers">
