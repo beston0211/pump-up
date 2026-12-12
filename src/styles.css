@@ -58,7 +58,8 @@ strong, b { font-weight: 700; }
 .app.has-tabs { --tabs-h: calc(76px + env(safe-area-inset-bottom)); }
 .screen { flex: 1; display: flex; flex-direction: column; padding-bottom: calc(var(--tabs-h) + 24px); }
 .top, .bar, .mini, .flowbar { padding: calc(env(safe-area-inset-top) + 14px) 18px 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.wordmark { display: flex; align-items: center; gap: 8px; font-size: 1.45rem; }
+.wordmark { display: flex; align-items: center; gap: 9px; font-size: 1.8rem; }
+.wordmark svg { width: 30px; height: 30px; }
 .wordmark span { color: var(--red); display: grid; }
 .pills { display: flex; gap: 6px; }
 .pill { display: inline-flex; align-items: center; gap: 5px; font-size: 0.85rem; font-weight: 700; padding: 6px 11px; border-radius: 999px; border: 2px solid var(--border); color: var(--text-secondary); white-space: nowrap; }
@@ -419,9 +420,9 @@ select:not(.mini select) {
   .app, .app.has-tabs { max-width: none; margin: 0; padding-left: 256px; --tabs-h: 0px; }
   /* Sidebar: calm and plain. One colour for icons, sentence case, a quiet highlight for the current page. */
   .tabs, .tabs.tabs-m-hide { display: flex; flex-direction: column; gap: 2px; top: 0; bottom: 0; left: 0; transform: none; width: 256px; padding: 20px 12px; border-top: 0; border-right: 1px solid var(--border); background: var(--soft); }
-  .tabs-brand { display: flex; align-items: center; gap: 9px; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; padding: 4px 12px 18px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .tabs-brand { display: flex; align-items: center; gap: 10px; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.01em; padding: 4px 12px 18px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
   .tabs-brand span { color: var(--red); display: grid; }
-  .tabs-brand svg { width: 20px; height: 20px; }
+  .tabs-brand svg { width: 28px; height: 28px; }
   .tabs a { position: relative; flex-direction: row; gap: 12px; padding: 9px 12px; font-size: 0.95rem; font-weight: 600; letter-spacing: 0; text-transform: none; border: 0; border-radius: 9px; color: var(--text-secondary); }
   .tabs a span { color: inherit !important; opacity: 0.85; }
   .tabs a svg { width: 19px; height: 19px; }
