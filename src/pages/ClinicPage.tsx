@@ -73,16 +73,16 @@ export default function ClinicPage() {
 
   const poctLabel = s.poctStart ? (useQuarters ? quarterOf(s.poctStart).replace("20", "'") : shortMonth(s.poctStart.slice(0, 7))) : null;
 
-  const axis = { stroke: "#101010", fontSize: 11, tickLine: false, axisLine: false, fontWeight: 600 };
-  const tip = <Tooltip cursor={{ fill: "rgba(16,16,16,0.06)" }} contentStyle={{ border: "3px solid #101010", borderRadius: 0, fontSize: 13, fontWeight: 600 }} />;
-  const poctLine = poctLabel && <ReferenceLine x={poctLabel} stroke="#101010" strokeDasharray="4 3" label={{ value: "Rapid test starts", position: "insideTopLeft", fontSize: 10, fontWeight: 800, fill: "#101010" }} />;
+  const axis = { stroke: "#25303d", fontSize: 11, tickLine: false, axisLine: false, fontWeight: 600 };
+  const tip = <Tooltip cursor={{ fill: "rgba(16,16,16,0.06)" }} contentStyle={{ border: "1px solid #e4e4e0", borderRadius: 10, fontSize: 13, fontWeight: 600 }} />;
+  const poctLine = poctLabel && <ReferenceLine x={poctLabel} stroke="#25303d" strokeDasharray="4 3" label={{ value: "Rapid test starts", position: "insideTopLeft", fontSize: 10, fontWeight: 800, fill: "#25303d" }} />;
 
   const big = (n: number, d: number) => (d >= MIN_N ? `${pct(n, d)}%` : `${n} of ${d}`);
 
   return (
-    <Screen tone="paper" left={<Link to="/">← Home</Link>} right="Synthetic data">
+    <Screen tone="paper" left={<Link to="/">← Calls</Link>} right="Synthetic data">
       <div className="flood flood-scroll">
-        <h1 className="mega mega-q">{s.label}.</h1>
+        <h1 className="mega mega-q">{s.label}</h1>
 
         <div className="pickers">
           <select aria-label="Region" value={regionId} onChange={(e) => setParams(e.target.value ? { place: e.target.value } : {})}>
@@ -164,10 +164,10 @@ export default function ClinicPage() {
           <h3>Tests, and how many found Strep A</h3>
           <p className="key">
             <span>
-              <i style={{ background: "#ff5a3c" }} /> Found Strep A
+              <i style={{ background: "#ff5a5f" }} /> Found Strep A
             </span>
             <span>
-              <i style={{ background: "#101010" }} /> Did not
+              <i style={{ background: "#25303d" }} /> Did not
             </span>
             {showRate && (
               <span>
@@ -184,10 +184,10 @@ export default function ClinicPage() {
                 <YAxis {...axis} allowDecimals={false} />
                 {showRate && <YAxis yAxisId="r" orientation="right" domain={[0, 100]} unit="%" {...axis} width={46} />}
                 {tip}
-                <Bar dataKey="found" name="Found Strep A" stackId="a" fill="#ff5a3c" />
-                <Bar dataKey="notFound" name="Did not" stackId="a" fill="#101010" />
+                <Bar dataKey="found" name="Found Strep A" stackId="a" fill="#ff5a5f" />
+                <Bar dataKey="notFound" name="Did not" stackId="a" fill="#25303d" />
                 {showRate && <Line yAxisId="r" dataKey="rate" name="% found" unit="%" stroke="#ffffff" strokeWidth={5} dot={false} connectNulls />}
-                {showRate && <Line yAxisId="r" dataKey="rate" name="% found" unit="%" stroke="#101010" strokeWidth={2} strokeDasharray="5 3" dot={false} connectNulls legendType="none" tooltipType="none" />}
+                {showRate && <Line yAxisId="r" dataKey="rate" name="% found" unit="%" stroke="#25303d" strokeWidth={2} strokeDasharray="5 3" dot={false} connectNulls legendType="none" tooltipType="none" />}
                 {poctLine}
               </ComposedChart>
             </ResponsiveContainer>
@@ -204,7 +204,7 @@ export default function ClinicPage() {
                 <XAxis dataKey="label" {...axis} minTickGap={18} />
                 <YAxis {...axis} />
                 {tip}
-                <Line type="stepAfter" dataKey="hours" name="Hours" stroke="#101010" strokeWidth={3} dot={false} connectNulls />
+                <Line type="stepAfter" dataKey="hours" name="Hours" stroke="#25303d" strokeWidth={3} dot={false} connectNulls />
                 {poctLine}
               </ComposedChart>
             </ResponsiveContainer>
@@ -215,10 +215,10 @@ export default function ClinicPage() {
           <h3>People with Strep A: treated when?</h3>
           <p className="key">
             <span>
-              <i style={{ background: "#19c37d" }} /> Same day
+              <i style={{ background: "#2a75f3" }} /> Same day
             </span>
             <span>
-              <i style={{ background: "#101010" }} /> Later, or none recorded
+              <i style={{ background: "#25303d" }} /> Later, or none recorded
             </span>
           </p>
           <div style={{ width: "100%", height: 190 }}>
@@ -228,8 +228,8 @@ export default function ClinicPage() {
                 <XAxis dataKey="label" {...axis} minTickGap={18} />
                 <YAxis {...axis} allowDecimals={false} />
                 {tip}
-                <Bar dataKey="sameDay" name="Same day" stackId="a" fill="#19c37d" />
-                <Bar dataKey="later" name="Later or not recorded" stackId="a" fill="#101010" />
+                <Bar dataKey="sameDay" name="Same day" stackId="a" fill="#2a75f3" />
+                <Bar dataKey="later" name="Later or not recorded" stackId="a" fill="#25303d" />
                 {poctLine}
               </ComposedChart>
             </ResponsiveContainer>

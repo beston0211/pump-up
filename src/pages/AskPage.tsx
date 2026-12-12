@@ -3,7 +3,6 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api, type Dataset } from "../lib/api";
 import Screen from "../components/Screen";
 import Mascot from "../components/Mascot";
-import { brand } from "../brand";
 
 interface AskResponse {
   sql: string;
@@ -74,9 +73,9 @@ export default function AskPage() {
 
   if (datasets && datasets.length === 0) {
     return (
-      <Screen tone="sky" left={<Link to="/">← Home</Link>}>
+      <Screen tone="sky" left={<Link to="/">← Calls</Link>}>
         <div className="flood">
-          <h1 className="mega">No data yet.</h1>
+          <h1 className="mega">No data yet</h1>
           <p className="sub">Give me a file and I can answer questions about it.</p>
           <div className="pip">
             <Mascot mood="thinking" size={200} />
@@ -90,11 +89,11 @@ export default function AskPage() {
   }
 
   return (
-    <Screen tone="sky" left={<Link to="/">← Home</Link>} right={right}>
+    <Screen tone="sky" left={<Link to="/">← Calls</Link>} right={right}>
       <div className="flood">
         {msgs.length === 0 ? (
           <>
-            <h1 className="mega">{brand.ask}.</h1>
+            <h1 className="mega">Ask the data</h1>
             <p className="sub">{current ? `I'm looking at “${current.label}”. Ask in your own words, or tap one.` : " "}</p>
             <div className="opts">
               {suggestions.map((s) => (

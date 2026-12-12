@@ -1,49 +1,47 @@
-import { Link, Route, Routes, useLocation } from "react-router-dom";
-import Screen from "./components/Screen";
-import Mascot from "./components/Mascot";
-import HomePage from "./pages/HomePage";
-import DataPage from "./pages/DataPage";
-import TablePage from "./pages/TablePage";
-import AskPage from "./pages/AskPage";
-import FormPage from "./pages/FormPage";
-import ChartsPage from "./pages/ChartsPage";
+import { NavLink, Route, Routes, useLocation } from "react-router-dom";
+import Icon from "./components/Icon";
+import ClinicsPage from "./pages/ClinicsPage";
+import ClinicCallPage from "./pages/ClinicCallPage";
 import ClinicPage from "./pages/ClinicPage";
 import WorkedPage from "./pages/WorkedPage";
-import RunPage from "./pages/RunPage";
+import AskPage from "./pages/AskPage";
+import DataPage from "./pages/DataPage";
+import TablePage from "./pages/TablePage";
 
-// No tab bar: Home is the menu, and every other screen has one way back.
+const tabs = [
+  { to: "/", label: "Calls", icon: "phone", color: "#22a55b" },
+  { to: "/clinic", label: "Read-out", icon: "bars", color: "#2a75f3" },
+  { to: "/worked", label: "Did it work", icon: "trend", color: "#f59f0a" },
+  { to: "/ask", label: "Ask", icon: "chat", color: "#ff5a5f" },
+];
+
 export default function App() {
   const { pathname } = useLocation();
+  const showTabs = !pathname.startsWith("/c/") && !pathname.startsWith("/t/");
   return (
-    <div className="app" key={pathname}>
+    <div className={`app${showTabs ? " has-tabs" : ""}`} key={pathname}>
       <Routes>
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<ClinicsPage />} />
+        <Route path="/c/:id" element={<ClinicCallPage />} />
         <Route path="/clinic" element={<ClinicPage />} />
         <Route path="/worked" element={<WorkedPage />} />
-        <Route path="/run" element={<RunPage />} />
+        <Route path="/ask" element={<AskPage />} />
         <Route path="/data" element={<DataPage />} />
         <Route path="/t/:table" element={<TablePage />} />
-        <Route path="/ask" element={<AskPage />} />
-        <Route path="/record" element={<FormPage />} />
-        <Route path="/trends" element={<ChartsPage />} />
-        <Route
-          path="*"
-          element={
-            <Screen tone="paper" left={<Link to="/">← Home</Link>}>
-              <div className="flood">
-                <h1 className="mega">Lost.</h1>
-                <p className="sub">I can't find that page.</p>
-                <div className="pip">
-                  <Mascot mood="worried" size={170} />
-                </div>
-              </div>
-              <Link to="/" className="cta">
-                Back home <span>→</span>
-              </Link>
-            </Screen>
-          }
-        />
+        <Route path="*" element={<p className="empty">Page not found.</p>} />
       </Routes>
+      {showTabs && (
+        <nav className="tabs" aria-label="Main">
+          {tabs.map((t) => (
+            <NavLink key={t.to} to={t.to} end={t.to === "/"}>
+              <span style={{ color: t.color }}>
+                <Icon name={t.icon} size={26} />
+              </span>
+              {t.label}
+            </NavLink>
+          ))}
+        </nav>
+      )}
     </div>
   );
 }

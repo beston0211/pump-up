@@ -82,9 +82,9 @@ export default function DataPage() {
   }
 
   return (
-    <Screen tone="paper" left={<Link to="/">← Home</Link>} right={datasets ? `${datasets.length} ${datasets.length === 1 ? "table" : "tables"}` : ""}>
+    <Screen tone="paper" left={<Link to="/">← Calls</Link>} right={datasets ? `${datasets.length} ${datasets.length === 1 ? "table" : "tables"}` : ""}>
       <div className="flood flood-scroll">
-        <h1 className="mega">Data.</h1>
+        <h1 className="mega">Data</h1>
 
         <section className="card">
           <p className="label">Upload a CSV file</p>

@@ -40,10 +40,10 @@ export default function WorkedPage() {
     notYet: m.notYet.positive >= MIN_N ? pct(m.notYet.sameDay, m.notYet.positive) : null,
   }));
   const agreed = silver.agree.bothFound + silver.agree.bothClear;
-  const axis = { stroke: "#101010", fontSize: 11, tickLine: false, axisLine: false, fontWeight: 600 };
+  const axis = { stroke: "#25303d", fontSize: 11, tickLine: false, axisLine: false, fontWeight: 600 };
 
   return (
-    <Screen tone="green" left={<Link to="/">← Home</Link>} right="Synthetic data">
+    <Screen tone="green" left={<Link to="/">← Calls</Link>} right="Synthetic data">
       <div className="flood flood-scroll">
         <h1 className="mega mega-q">Did rapid testing work?</h1>
 
@@ -122,10 +122,10 @@ export default function WorkedPage() {
           <h3>Treated the same day, month by month</h3>
           <p className="key">
             <span>
-              <i style={{ background: "#101010" }} /> Rapid testing running
+              <i style={{ background: "#25303d" }} /> Rapid testing running
             </span>
             <span>
-              <i style={{ background: "#ff5a3c" }} /> Not yet
+              <i style={{ background: "#ff5a5f" }} /> Not yet
             </span>
           </p>
           <p className="small">% of people with Strep A. Months with under {MIN_N} people in a group are left blank.</p>
@@ -135,9 +135,9 @@ export default function WorkedPage() {
                 <CartesianGrid vertical={false} stroke="rgba(16,16,16,0.12)" />
                 <XAxis dataKey="label" {...axis} minTickGap={18} />
                 <YAxis {...axis} domain={[0, 100]} unit="%" />
-                <Tooltip contentStyle={{ border: "3px solid #101010", borderRadius: 0, fontSize: 13, fontWeight: 600 }} />
-                <Line dataKey="rapid" name="Rapid testing running" stroke="#101010" strokeWidth={3} dot={false} />
-                <Line dataKey="notYet" name="Not yet" stroke="#ff5a3c" strokeWidth={3} dot={false} />
+                <Tooltip contentStyle={{ border: "1px solid #e4e4e0", borderRadius: 10, fontSize: 13, fontWeight: 600 }} />
+                <Line dataKey="rapid" name="Rapid testing running" stroke="#25303d" strokeWidth={3} dot={false} />
+                <Line dataKey="notYet" name="Not yet" stroke="#ff5a5f" strokeWidth={3} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -154,11 +154,11 @@ export default function WorkedPage() {
                 <CartesianGrid vertical={false} stroke="rgba(16,16,16,0.12)" />
                 <XAxis dataKey="label" {...axis} interval={0} tick={{ fontSize: 10, fontWeight: 600 }} />
                 <YAxis {...axis} domain={[0, 100]} unit="%" />
-                <Tooltip cursor={{ fill: "rgba(16,16,16,0.06)" }} contentStyle={{ border: "3px solid #101010", borderRadius: 0, fontSize: 13, fontWeight: 600 }} formatter={(v) => [`${v}%`, "Treated same day"]} labelFormatter={(l) => `${l} months from start`} />
-                <ReferenceLine x="+1" stroke="#101010" strokeDasharray="4 3" label={{ value: "Rapid testing starts", position: "insideTopLeft", fontSize: 10, fontWeight: 800, fill: "#101010" }} />
+                <Tooltip cursor={{ fill: "rgba(16,16,16,0.06)" }} contentStyle={{ border: "1px solid #e4e4e0", borderRadius: 10, fontSize: 13, fontWeight: 600 }} formatter={(v) => [`${v}%`, "Treated same day"]} labelFormatter={(l) => `${l} months from start`} />
+                <ReferenceLine x="+1" stroke="#25303d" strokeDasharray="4 3" label={{ value: "Rapid testing starts", position: "insideTopLeft", fontSize: 10, fontWeight: 800, fill: "#25303d" }} />
                 <Bar dataKey="value">
                   {silver.beforeAfter.map((x) => (
-                    <Cell key={x.rel} fill={x.rel > 0 ? "#101010" : "#ff5a3c"} />
+                    <Cell key={x.rel} fill={x.rel > 0 ? "#25303d" : "#ff5a5f"} />
                   ))}
                 </Bar>
               </BarChart>
@@ -236,9 +236,6 @@ export default function WorkedPage() {
         </p>
         <p className="small">Both lists are A to Z. A flag is a reason to pick up the phone. It is not a score, and places are never ranked against each other.</p>
       </div>
-      <Link to="/clinic" className="cta">
-        Clinic read-out <span>→</span>
-      </Link>
     </Screen>
   );
 }
