@@ -165,7 +165,7 @@ export default function MachinesPage() {
               ))}
             </section>
             <p className="note">
-              No recent message means nothing for more than 21 days. A clinic that tests rarely can go that long normally, so it is a prompt to ask, not a fault. To check means 3 or more failed runs making up 10% or more of the last 90 days, or a run on an out-of-date cartridge. A person decides what
+              No recent message means nothing for longer than 3 of that machine's usual gaps, and at least 21 days. It is a prompt to ask, not a fault. To check means 3 or more failed runs making up 10% or more of the last 90 days, or a run on an out-of-date cartridge. A person decides what
               to do.
             </p>
           </div>

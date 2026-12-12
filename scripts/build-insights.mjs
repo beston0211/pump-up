@@ -413,7 +413,11 @@ const run = { today: TODAY, regions: runRegions };
     const last = mine.at(-1);
     const silentDays = daysAgo(last.time);
     const reasons = [];
-    if (silentDays > 21) reasons.push(`No message for ${silentDays} days.`);
+    // Quiet depends on how busy the machine usually is: longer than 3 of its usual gaps, and never less than 21 days.
+    const yearRuns = mine.filter((m) => daysAgo(m.time) <= 365).length;
+    const quietAfter = Math.max(21, Math.round((3 * 365) / Math.max(yearRuns, 1)));
+    const quiet = silentDays > quietAfter;
+    if (quiet) reasons.push(`No message for ${silentDays} days. That is longer than 3 of its usual gaps.`);
     if (failed.length >= 3 && failed.length / recent.length >= 0.1) reasons.push(`${failed.length} of ${recent.length} runs failed in the last 90 days.`);
     if (expired) reasons.push(`${expired} ${expired === 1 ? "run" : "runs"} in the last 90 days used a cartridge past its expiry date.`);
     const weeks = Array.from({ length: 12 }, (_, i) => {
@@ -423,7 +427,7 @@ const run = { today: TODAY, regions: runRegions };
     return {
       device, clinic: clinicOfDevice[device] ?? "Unknown clinic", software: last.software, lot: last.lot, tubeExpiry: last.tubeExpiry,
       runs: mine.length, recent: recent.length, failed: failed.length, expired, lastTime: last.time, lastResult: last.result, silentDays,
-      status: silentDays > 21 ? "silent" : reasons.length ? "check" : "ok", reasons, weeks,
+      status: quiet ? "silent" : reasons.length ? "check" : "ok", reasons, weeks,
       aborts: tally(recent.filter((m) => m.abort), "abort"),
     };
   }).sort((a, b) => a.clinic.localeCompare(b.clinic));
