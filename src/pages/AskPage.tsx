@@ -78,13 +78,13 @@ export default function AskPage() {
         <div className="flood">
           <h1 className="mega">No data yet.</h1>
           <p className="sub">Give me a file and I can answer questions about it.</p>
+          <Link to="/data" className="btn-link">
+            Upload data <span>→</span>
+          </Link>
           <div className="pip">
             <Mascot mood="thinking" size={200} />
           </div>
         </div>
-        <Link to="/data" className="cta">
-          Upload data <span>→</span>
-        </Link>
       </Screen>
     );
   }
