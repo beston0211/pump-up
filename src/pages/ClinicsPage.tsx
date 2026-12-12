@@ -67,6 +67,8 @@ export default function ClinicsPage() {
   const p = useMemo(() => plan(calls, region), [calls, region]);
   const made = p.done.length;
   const todays = [...p.done, ...p.queue.slice(0, Math.max(0, GOAL - made))];
+  // The list shows calls still to make first and finished ones at the bottom. Each keeps its number for the day.
+  const listed = [...todays.slice(made), ...p.done];
 
   const rows = useMemo(() => {
     const list = clinics
@@ -176,8 +178,8 @@ export default function ClinicsPage() {
           </Globe>
 
           <section className="panel dash-s">
-              {todays.map((c, i) => (
-                <Step key={c.id} c={c} n={i + 1} onHover={setSel} state={p.done.includes(c) ? "done" : c === p.next ? "next" : "later"} />
+              {listed.map((c) => (
+                <Step key={c.id} c={c} n={todays.indexOf(c) + 1} onHover={setSel} state={p.done.includes(c) ? "done" : c === p.next ? "next" : "later"} />
               ))}
           </section>
         </div>
