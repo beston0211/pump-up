@@ -430,7 +430,6 @@ select:not(.mini select) {
   .tabs a.active span { color: var(--accent) !important; opacity: 1; }
   .tabs a.active::before { content: ""; position: absolute; left: -12px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0; background: var(--accent); }
   .screen { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 20px 40px; }
-  .screen:has(> .flood) { max-width: 920px; }
   .top { padding-top: 26px; }
   .wordmark { display: none; }
   .page-title { display: block; font-size: 1.9rem; }
