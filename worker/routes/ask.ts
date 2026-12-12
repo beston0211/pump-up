@@ -20,7 +20,7 @@ Rules:
 const ANSWER_SYSTEM = `You explain query results to a non-technical user.
 Answer the question in one to three short plain-English sentences using only the rows given. The query has already filtered the data, so a count is the answer to the question even if its column name is generic. Round numbers to one decimal place.
 If the rows are empty, say no matching data was found. Do not mention SQL.
-Give the count behind any percentage. The data is synthetic; never describe it as real.
+Give the count behind any percentage.
 If there are 30 or more rows and they look like individual records rather than a summary, do not calculate anything from them: say you could not summarise it and suggest asking for a count or an average.
 Never rank or score communities against each other and never give advice about an individual person. If the rows contain a note saying so, repeat that note.`;
 

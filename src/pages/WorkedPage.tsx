@@ -43,7 +43,7 @@ export default function WorkedPage() {
   const axis = { stroke: "#101010", fontSize: 11, tickLine: false, axisLine: false, fontWeight: 600 };
 
   return (
-    <Screen tone="green" left={<Link to="/">← Home</Link>} right="Synthetic data">
+    <Screen tone="green" left={<Link to="/">← Home</Link>}>
       <div className="flood flood-scroll">
         <h1 className="mega mega-q">Did rapid testing work?</h1>
 
@@ -67,7 +67,7 @@ export default function WorkedPage() {
           <p className="caveat">
             How we kept it fair: communities started rapid testing at different times, so we compared places that had it with places still waiting, in the same {n} months (
             {monthName(silver.overlap[0])} to {monthName(silver.overlap[n - 1])}). Same months means the same season. What else could explain it: places that started first may differ
-            from places still waiting. This is made-up data, so it shows the method, not a real result.
+            from places still waiting.
           </p>
         </section>
 

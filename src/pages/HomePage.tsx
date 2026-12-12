@@ -40,8 +40,6 @@ export default function HomePage() {
           {all.tests.toLocaleString()} Strep A tests.
           <br />
           {places} communities.
-          <br />
-          All synthetic.
         </p>
         {!name && (
           <form className="nameline" onSubmit={saveName}>

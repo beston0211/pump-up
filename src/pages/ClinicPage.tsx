@@ -80,7 +80,7 @@ export default function ClinicPage() {
   const big = (n: number, d: number) => (d >= MIN_N ? `${pct(n, d)}%` : `${n} of ${d}`);
 
   return (
-    <Screen tone="paper" left={<Link to="/">← Home</Link>} right="Synthetic data">
+    <Screen tone="paper" left={<Link to="/">← Home</Link>}>
       <div className="flood flood-scroll">
         <h1 className="mega mega-q">{s.label}.</h1>
 
