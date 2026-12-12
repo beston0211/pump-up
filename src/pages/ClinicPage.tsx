@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Bar, CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import Screen from "../components/Screen";
+import Mascot from "../components/Mascot";
 import { insights, MIN_N, monthName, pct, readout, span, type Scope } from "../lib/insights";
 
 const NAME_KEY = "pip.userName";
@@ -46,10 +47,30 @@ export default function ClinicPage() {
     label: useQuarters ? p.period.replace("20", "'") : shortMonth(p.period),
     found: p.positive,
     notFound: p.valid - p.positive,
+    rate: p.valid >= MIN_N ? pct(p.positive, p.valid) : null,
     hours: p.tests >= 3 ? p.hours : null,
     sameDay: p.sameDay,
     later: p.positive - p.sameDay,
   }));
+  const showRate = periods.filter((p) => p.rate != null).length >= 3;
+  const quiet = (insights as unknown as { silver: { quiet: { id: string; month: string; value: number; expected: number }[] } }).silver.quiet.filter((q) => q.id === s.id);
+
+  // Read it out loud: useful in a busy clinic, and it works offline (the phone's own voice).
+  const [speaking, setSpeaking] = useState(false);
+  const canSpeak = typeof window !== "undefined" && "speechSynthesis" in window;
+  function listen() {
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      return setSpeaking(false);
+    }
+    const u = new SpeechSynthesisUtterance(`${s.label}. ${lines.join(" ")}`);
+    u.rate = 0.95;
+    u.onend = () => setSpeaking(false);
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+    setSpeaking(true);
+  }
+
   const poctLabel = s.poctStart ? (useQuarters ? quarterOf(s.poctStart).replace("20", "'") : shortMonth(s.poctStart.slice(0, 7))) : null;
 
   const axis = { stroke: "#101010", fontSize: 11, tickLine: false, axisLine: false, fontWeight: 600 };
@@ -83,10 +104,18 @@ export default function ClinicPage() {
         </div>
 
         <section className="readout" key={s.id}>
+          <div className="readout-pip">
+            <Mascot mood={speaking ? "cheer" : now.valid >= MIN_N ? "happy" : "thinking"} size={92} />
+          </div>
           <p className="label">The read-out · {when}</p>
           {lines.map((l) => (
             <p key={l}>{l}</p>
           ))}
+          {canSpeak && (
+            <button className="listen" onClick={listen}>
+              {speaking ? "■ Stop" : "▶ Listen"}
+            </button>
+          )}
           <p className="caveat">{caveat}</p>
           {approved && (
             <p className="label">
@@ -95,11 +124,19 @@ export default function ClinicPage() {
           )}
         </section>
 
+        {quiet.map((q) => (
+          <Link key={q.month} to="/worked" className="notice">
+            <b>Worth a call.</b> Testing went quiet in {monthName(q.month)}: {q.value} {q.value === 1 ? "test" : "tests"}, when this place usually does about {q.expected}.
+          </Link>
+        ))}
+
         <div className="tiles">
           <div className="tile">
             <b>{now.tests}</b>
             <span>Tests</span>
-            <small>{then.tests} a year earlier</small>
+            <small>
+              {now.poct} rapid, {now.tests - now.poct} lab
+            </small>
           </div>
           <div className="tile">
             <b>{now.valid ? big(now.positive, now.valid) : "–"}</b>
@@ -126,17 +163,31 @@ export default function ClinicPage() {
         <section className="card">
           <h3>Tests, and how many found Strep A</h3>
           <p className="key">
-            <i style={{ background: "#ff5a3c" }} /> Found Strep A <i style={{ background: "#101010" }} /> Did not · counts per {useQuarters ? "quarter" : "month"}
+            <span>
+              <i style={{ background: "#ff5a3c" }} /> Found Strep A
+            </span>
+            <span>
+              <i style={{ background: "#101010" }} /> Did not
+            </span>
+            {showRate && (
+              <span>
+                <i className="dash" /> % found (right)
+              </span>
+            )}
           </p>
+          <p className="small">Counts per {useQuarters ? "quarter" : "month"}.{showRate ? "" : " Too few tests here to draw a percentage line."}</p>
           <div style={{ width: "100%", height: 210 }}>
             <ResponsiveContainer>
-              <ComposedChart data={periods} margin={{ top: 14, right: 4, bottom: 0, left: -22 }}>
+              <ComposedChart data={periods} margin={{ top: 14, right: showRate ? 0 : 4, bottom: 0, left: -22 }}>
                 <CartesianGrid vertical={false} stroke="rgba(16,16,16,0.12)" />
                 <XAxis dataKey="label" {...axis} minTickGap={18} />
                 <YAxis {...axis} allowDecimals={false} />
+                {showRate && <YAxis yAxisId="r" orientation="right" domain={[0, 100]} unit="%" {...axis} width={46} />}
                 {tip}
                 <Bar dataKey="found" name="Found Strep A" stackId="a" fill="#ff5a3c" />
                 <Bar dataKey="notFound" name="Did not" stackId="a" fill="#101010" />
+                {showRate && <Line yAxisId="r" dataKey="rate" name="% found" unit="%" stroke="#ffffff" strokeWidth={5} dot={false} connectNulls />}
+                {showRate && <Line yAxisId="r" dataKey="rate" name="% found" unit="%" stroke="#101010" strokeWidth={2} strokeDasharray="5 3" dot={false} connectNulls legendType="none" tooltipType="none" />}
                 {poctLine}
               </ComposedChart>
             </ResponsiveContainer>
@@ -163,7 +214,12 @@ export default function ClinicPage() {
         <section className="card">
           <h3>People with Strep A: treated when?</h3>
           <p className="key">
-            <i style={{ background: "#19c37d" }} /> Same day <i style={{ background: "#101010" }} /> Later, or no treatment recorded
+            <span>
+              <i style={{ background: "#19c37d" }} /> Same day
+            </span>
+            <span>
+              <i style={{ background: "#101010" }} /> Later, or none recorded
+            </span>
           </p>
           <div style={{ width: "100%", height: 190 }}>
             <ResponsiveContainer>
