@@ -6,6 +6,7 @@ import ClinicCallPage from "./pages/ClinicCallPage";
 import ClinicPage from "./pages/ClinicPage";
 import WorkedPage from "./pages/WorkedPage";
 import HotmapPage from "./pages/HotmapPage";
+import MachinesPage from "./pages/MachinesPage";
 import AskPage from "./pages/AskPage";
 import DataPage from "./pages/DataPage";
 import TablePage from "./pages/TablePage";
@@ -14,6 +15,7 @@ const tabs = [
   { to: "/", label: "Calls", icon: "phone", color: "#22a55b" },
   { to: "/clinic", label: "Insights", icon: "bars", color: "#2a75f3" },
   { to: "/hotmap", label: "Heatmap", icon: "pin", color: "#25303d" },
+  { to: "/machines", label: "Machines", icon: "pulse", color: "#f5a50c" },
   { to: "/ask", label: "Ask", icon: "chat", color: "#ff5a5f" },
 ];
 
@@ -28,6 +30,7 @@ export default function App() {
         <Route path="/clinic" element={<ClinicPage />} />
         <Route path="/worked" element={<WorkedPage />} />
         <Route path="/hotmap" element={<HotmapPage />} />
+        <Route path="/machines" element={<MachinesPage />} />
         <Route path="/ask" element={<AskPage />} />
         <Route path="/data" element={<DataPage />} />
         <Route path="/t/:table" element={<TablePage />} />

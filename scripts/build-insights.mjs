@@ -393,6 +393,53 @@ const runRegions = [...new Set(communities.map((c) => c.region_id))].sort().map(
 });
 const run = { today: TODAY, regions: runRegions };
 
+// ---------- Machine health: one record per analyser, and the latest messages as a feed ----------
+// Rules, in plain words: "gone quiet" = no message for more than 21 days. "Needs a look" = 3 or more failed runs
+// making up 10% or more of the last 90 days, or any run on a cartridge past its expiry date.
+{
+  const seenIds = new Set();
+  const uniq = msgs.filter((m) => m.time && m.id && !seenIds.has(m.id) && seenIds.add(m.id)).sort((a, b) => a.time.localeCompare(b.time));
+  const end = new Date(TODAY + "T23:59:59Z");
+  const daysAgo = (t) => Math.floor((end - new Date(t)) / 86400000);
+  const firstOfSample = new Map();
+  for (const m of uniq) if (!firstOfSample.has(m.sample)) firstOfSample.set(m.sample, m.id);
+  const digits = (x) => (x ?? "").replace(/\D/g, "").slice(0, 8);
+  const pastExpiry = (m) => digits(m.tubeExpiry) && digits(m.tubeExpiry) < digits(m.time);
+  const fleet = [...new Set(uniq.map((m) => m.device))].map((device) => {
+    const mine = uniq.filter((m) => m.device === device);
+    const recent = mine.filter((m) => daysAgo(m.time) <= 90);
+    const failed = recent.filter((m) => FAIL.has(m.result));
+    const expired = recent.filter(pastExpiry).length;
+    const last = mine.at(-1);
+    const silentDays = daysAgo(last.time);
+    const reasons = [];
+    if (silentDays > 21) reasons.push(`No message for ${silentDays} days.`);
+    if (failed.length >= 3 && failed.length / recent.length >= 0.1) reasons.push(`${failed.length} of ${recent.length} runs failed in the last 90 days.`);
+    if (expired) reasons.push(`${expired} ${expired === 1 ? "run" : "runs"} in the last 90 days used a cartridge past its expiry date.`);
+    const weeks = Array.from({ length: 12 }, (_, i) => {
+      const w = mine.filter((m) => Math.floor(daysAgo(m.time) / 7) === 11 - i);
+      return [w.length, w.filter((m) => FAIL.has(m.result)).length];
+    });
+    return {
+      device, clinic: clinicOfDevice[device] ?? "Unknown clinic", software: last.software, lot: last.lot, tubeExpiry: last.tubeExpiry,
+      runs: mine.length, recent: recent.length, failed: failed.length, expired, lastTime: last.time, lastResult: last.result, silentDays,
+      status: silentDays > 21 ? "silent" : reasons.length ? "check" : "ok", reasons, weeks,
+      aborts: tally(recent.filter((m) => m.abort), "abort"),
+    };
+  }).sort((a, b) => a.clinic.localeCompare(b.clinic));
+  const recentAll = uniq.filter((m) => daysAgo(m.time) <= 90);
+  machines.fleet = fleet;
+  machines.feed = uniq.slice(-60).map((m) => ({ time: m.time, clinic: clinicOfDevice[m.device] ?? "Unknown clinic", device: m.device, result: m.result, ct: m.ct, abort: m.abort, lot: m.lot, repeat: firstOfSample.get(m.sample) !== m.id }));
+  machines.summary = {
+    today: TODAY, total: fleet.length,
+    ok: fleet.filter((f) => f.status === "ok").length, check: fleet.filter((f) => f.status === "check").length, silent: fleet.filter((f) => f.status === "silent").length,
+    runs90: recentAll.length, failed90: recentAll.filter((m) => FAIL.has(m.result)).length, expired90: recentAll.filter(pastExpiry).length,
+    aborts90: tally(recentAll.filter((m) => m.abort), "abort"), results90: tally(recentAll, "result"),
+    duplicates: msgs.length - uniq.length, versions: tally(fleet, "software"),
+  };
+  console.log("machines", JSON.stringify(machines.summary));
+}
+
 mkdirSync("src/data", { recursive: true });
 writeFileSync("src/data/insights.json", JSON.stringify({ latestMonths, yearAgoMonths, last12, silver, machines, run, source: "Hack for Hearts synthetic dataset, Interfuze (CC BY-NC 4.0).", months, scopes }));
 console.log(`insights.json: ${scopes.length} scopes, ${months.length} months, ${facts.length} tests`);

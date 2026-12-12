@@ -9,6 +9,8 @@
 **The regional outreach coordinator**, whose job is to follow up the person in charge of each clinic so that patients get followed up.
 - **Today's calls (Gold).** A daily goal of five calls. The app says who is next, and call-backs that are due come first.
 - **What to raise.** Each clinic page lists plain prompts for the conversation: Strep A follow-ups still open, injections running late, injections due soon, testing that went quiet, and test runs worth checking.
+- **The globe.** Every clinic is a point on a 3D globe, coloured by where it is in the call cycle. Tap one to see its counts and open it. It works offline.
+- **Machines.** One page shows whether each clinic's test analyser is working: which have gone quiet, which are failing more than usual, and a feed of the latest messages. The rules are written on the page.
 - **Log the call in three taps.** Did you get through, what did you talk about, when to call back. It saves with no signal and sends when the phone is back in range.
 - **Who to call.** The coordinator saves each clinic's contact themselves. It stays on their phone.
 - **Jobs follow people.** If someone is staying in another community, their follow-up is raised with the clinic where they are now.
@@ -36,7 +38,7 @@
 - Runs that never gave a valid answer are counted apart, not as negatives.
 
 - Counts on the call list are as at 15 December 2025, the last day in the data.
-- 39 analyser messages appear twice in the raw file. Our numbers come from the tests table, not the message file, so nothing is counted twice.
+- 39 analyser messages appear twice in the raw file. The Machines page counts each message ID once, and the other numbers come from the tests table.
 - 962 people were treated despite a negative result. They are not counted as "Strep A treated".
 
 **Would not claim**
