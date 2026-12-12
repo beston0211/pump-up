@@ -54,6 +54,10 @@ button:disabled { opacity: 0.35; cursor: default; }
 .mini > span { display: inline-flex; align-items: center; min-height: 44px; }
 .mini a, .mini button { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .mini select { border: 0; background: none; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; max-width: 46vw; padding: 0; }
+/* Home navbar: one normal-sized row on every screen width. */
+.mini:has(.navbar) { zoom: calc(1 / var(--zoom, 1)); flex-wrap: wrap; row-gap: 0; padding-bottom: 8px; background: var(--ink); color: var(--white); padding-top: calc(env(safe-area-inset-top) + 8px); }
+.navbar { display: flex; flex-wrap: wrap; column-gap: 20px; }
+.mini .navbar a { letter-spacing: 0.04em; }
 .flood { flex: 1; position: relative; display: flex; flex-direction: column; padding: 10px var(--pad) 0; overflow: hidden; min-height: 0; }
 .flood-scroll { overflow: visible; gap: 16px; padding-bottom: calc(env(safe-area-inset-bottom) + 32px); }
 
@@ -100,13 +104,11 @@ button:disabled { opacity: 0.35; cursor: default; }
 .cta-input button:disabled { opacity: 1; background: #333; color: #777; }
 
 /* Home menu */
-.sheet { background: var(--ink); color: var(--white); padding: 4px var(--pad) calc(env(safe-area-inset-bottom) + 10px); position: relative; z-index: 2; }
 .li {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 62px; padding: 8px 0;
   border-bottom: 1px solid #333; font-size: 1.5rem; font-weight: 800; font-stretch: 80%; text-transform: uppercase;
 }
 .li:last-child { border-bottom: 0; }
-.li.hot { color: var(--yellow); min-height: 72px; font-size: 1.75rem; font-weight: 900; }
 .li:active { opacity: 0.6; }
 .rows { display: flex; flex-direction: column; border-top: 3px solid var(--ink); }
 .li-ink { border-bottom: 3px solid var(--ink) !important; min-height: 76px; }
@@ -215,7 +217,7 @@ details summary { cursor: pointer; text-decoration: underline; text-underline-of
   .sub, .opts, input.big, textarea.big, .flood-scroll > :not(.mega), .msg { animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s both; }
   .pip .mascot { animation: pip-in 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) 0.12s both; }
   .mascot-cheer { animation: pip-in 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) 0.12s both, pip-hop 0.8s ease-in-out 0.6s 2 !important; }
-  .sheet, .cta { animation: up 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .cta { animation: up 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
   .typing i { animation: blink 1s infinite; }
   .typing i:nth-child(2) { animation-delay: 0.15s; }
   .typing i:nth-child(3) { animation-delay: 0.3s; }

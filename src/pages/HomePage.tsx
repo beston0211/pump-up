@@ -11,7 +11,18 @@ export default function HomePage() {
   const places = insights.scopes.filter((s) => s.kind === "community").length;
 
   return (
-    <Screen tone="tomato" left={brand.appName}>
+    <Screen
+      tone="tomato"
+      left={brand.appName}
+      right={
+        <nav className="navbar" aria-label="Main">
+          <Link to="/clinic">Clinic read-out</Link>
+          <Link to="/worked">Did it work?</Link>
+          <Link to="/ask">{brand.ask} the data</Link>
+          <Link to="/data">Data</Link>
+        </nav>
+      }
+    >
       <div className="flood">
         <h1 className="mega">
           G'day.
@@ -26,20 +37,6 @@ export default function HomePage() {
         </div>
       </div>
 
-      <nav className="sheet" aria-label="Main">
-        <Link to="/clinic" className="li hot">
-          Clinic read-out <span>→</span>
-        </Link>
-        <Link to="/worked" className="li">
-          Did it work? <span>→</span>
-        </Link>
-        <Link to="/ask" className="li">
-          {brand.ask} the data <span>→</span>
-        </Link>
-        <Link to="/data" className="li">
-          Data <span>→</span>
-        </Link>
-      </nav>
     </Screen>
   );
 }
