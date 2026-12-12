@@ -95,7 +95,10 @@ const FIRST = ["Alex", "Sam", "Jordan", "Casey", "Riley", "Morgan", "Taylor", "J
 const LAST = ["Carter", "Nguyen", "Walker", "Reid", "Hughes", "Bennett", "Foster", "Marsh", "Ellis", "Doyle", "Parker"];
 function madeUp(id: string): Contact {
   const n = [...id].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 9973, 7);
-  return { name: `${FIRST[n % FIRST.length]} ${LAST[n % LAST.length]}`, phone: `(08) 5550 ${String(n % 10000).padStart(4, "0")}` };
+  // Area code follows the state: 02 for NSW, 07 for Queensland, 08 for WA, SA and the NT.
+  const where = clinics.find((c) => c.id === id)?.regionLabel ?? "";
+  const area = /^(NSW|Sydney)/.test(where) ? "02" : /^(QLD|Brisbane)/.test(where) ? "07" : "08";
+  return { name: `${FIRST[n % FIRST.length]} ${LAST[n % LAST.length]}`, phone: `(${area}) 5550 ${String(n % 10000).padStart(4, "0")}` };
 }
 export const getContact = (id: string) => read<Record<string, Contact>>(CONTACTS, {})[id] ?? madeUp(id);
 export function setContact(id: string, c: Contact) {
