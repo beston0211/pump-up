@@ -90,7 +90,14 @@ const read = <T,>(k: string, fallback: T): T => {
 };
 
 export const getCalls = () => read<Call[]>(CALLS, []);
-export const getContact = (id: string) => read<Record<string, Contact>>(CONTACTS, {})[id] ?? { name: "", phone: "" };
+// The dataset has no contacts, so each clinic gets a made-up one. The numbers are in a range kept for fiction.
+const FIRST = ["Alex", "Sam", "Jordan", "Casey", "Riley", "Morgan", "Taylor", "Jamie", "Robin", "Drew"];
+const LAST = ["Carter", "Nguyen", "Walker", "Reid", "Hughes", "Bennett", "Foster", "Marsh", "Ellis", "Doyle", "Parker"];
+function madeUp(id: string): Contact {
+  const n = [...id].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 9973, 7);
+  return { name: `${FIRST[n % FIRST.length]} ${LAST[n % LAST.length]} (example)`, phone: `(08) 5550 ${String(n % 10000).padStart(4, "0")}` };
+}
+export const getContact = (id: string) => read<Record<string, Contact>>(CONTACTS, {})[id] ?? madeUp(id);
 export function setContact(id: string, c: Contact) {
   localStorage.setItem(CONTACTS, JSON.stringify({ ...read<Record<string, Contact>>(CONTACTS, {}), [id]: c }));
 }
