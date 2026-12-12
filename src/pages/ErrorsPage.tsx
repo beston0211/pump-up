@@ -9,9 +9,9 @@ import raw from "../data/errors.json";
  * Counts per clinic only, listed A to Z. Flags are about data quality, never about how well a clinic is doing.
  */
 type Kind = "duplicate" | "contradiction";
-interface Issue { id: string; kind: Kind; title: string; count: number; rows: number; unit: string; communities: number; found: string; done: string; affects: string; byCommunity: Record<string, number> }
+interface Issue { id: string; kind: Kind; title: string; count: number; rows: number; unit: string; communities: number; found: string; done: string; affects: string; byCommunity: Record<string, number>; records: { c: string; ids: string[]; x?: string }[] }
 interface Note { id: string; title: string; text: string }
-interface Place { id: string; name: string; clinic: string; regionId: string; regionLabel: string; blue: number; red: number }
+interface Place { id: string; name: string; clinic: string; regionId: string; regionLabel: string; visits: number; blue: number; red: number }
 const data = raw as unknown as { issues: Issue[]; notes: Note[]; communities: Place[] };
 const num = (n: number) => n.toLocaleString("en-AU");
 const rowsOf = (k: Kind) => data.issues.filter((i) => i.kind === k).reduce((n, i) => n + i.rows, 0);
@@ -34,7 +34,10 @@ function Flag({ kind, tip }: { kind: Kind; tip?: string }) {
   );
 }
 
+const placeName = new Map(data.communities.map((p) => [p.id, p.name]));
+
 function IssueCard({ i }: { i: Issue }) {
+  const [shown, setShown] = useState(20);
   return (
     <article className={`panel err-card err-${i.kind}`}>
       <header>
@@ -53,6 +56,24 @@ function IssueCard({ i }: { i: Issue }) {
         <dt>Effect on the numbers</dt>
         <dd>{i.affects}</dd>
       </dl>
+      <details className="err-records">
+        <summary>Show records ({num(i.records.length)})</summary>
+        <p className="muted">Record IDs only, grouped by community A to Z. No person can be identified from these.</p>
+        <ul>
+          {i.records.slice(0, shown).map((r) => (
+            <li key={r.ids.join()}>
+              <span>{placeName.get(r.c) ?? r.c}</span>
+              <code>{r.ids.join(" · ")}</code>
+              {r.x && <em>{r.x}</em>}
+            </li>
+          ))}
+        </ul>
+        {shown < i.records.length && (
+          <button type="button" className="link" onClick={() => setShown((n) => n + 20)}>
+            Show more ({num(i.records.length - shown)} left)
+          </button>
+        )}
+      </details>
     </article>
   );
 }
@@ -167,7 +188,7 @@ export default function ErrorsPage() {
                 Has red flags
               </button>
             </div>
-            <p className="note err-wide">Flags are about data quality only. They don't say how well a clinic is doing. Clinics with more records have more flags.</p>
+            <p className="note err-wide">Flags are about data quality only. They don't say how well a clinic is doing. Clinics with more records have more flags, so each row also shows flags per 100 visits.</p>
           </div>
           <div className="thead err-row" aria-hidden>
             <span>Clinic</span>
@@ -182,6 +203,9 @@ export default function ErrorsPage() {
                   <strong>{p.clinic}</strong>
                   <small>
                     {p.name} · {p.regionLabel}
+                  </small>
+                  <small>
+                    {num(p.visits)} visits · {p.visits ? (((p.blue + p.red) / p.visits) * 100).toFixed(1) : "0"} flags per 100 visits
                   </small>
                 </span>
                 <span className="flag flag-duplicate err-n" aria-label={`${p.blue} possible duplicates`}>
