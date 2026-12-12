@@ -59,7 +59,7 @@ export default function ClinicPage() {
 
   const axis = { stroke: "#25303d", fontSize: 11, tickLine: false, axisLine: false, fontWeight: 600 };
   const tip = <Tooltip cursor={{ fill: "rgba(16,16,16,0.06)" }} contentStyle={{ border: "1px solid #e4e4e0", borderRadius: 10, fontSize: 13, fontWeight: 600 }} />;
-  const poctLine = poctLabel && <ReferenceLine x={poctLabel} stroke="#25303d" strokeDasharray="4 3" label={{ value: "Rapid test starts", position: "insideTopLeft", fontSize: 10, fontWeight: 800, fill: "#25303d" }} />;
+  const poctLine = poctLabel && <ReferenceLine x={poctLabel} stroke="#25303d" strokeDasharray="4 3" label={{ value: "Rapid test starts", position: "insideTopLeft", fontSize: 10, fontWeight: 700, fill: "#25303d" }} />;
 
   const big = (n: number, d: number) => (d >= MIN_N ? `${pct(n, d)}%` : `${n} of ${d}`);
 

@@ -155,7 +155,7 @@ export default function WorkedPage() {
                 <XAxis dataKey="label" {...axis} interval={0} tick={{ fontSize: 10, fontWeight: 600 }} />
                 <YAxis {...axis} domain={[0, 100]} unit="%" />
                 <Tooltip cursor={{ fill: "rgba(16,16,16,0.06)" }} contentStyle={{ border: "1px solid #e4e4e0", borderRadius: 10, fontSize: 13, fontWeight: 600 }} formatter={(v) => [`${v}%`, "Treated same day"]} labelFormatter={(l) => `${l} months from start`} />
-                <ReferenceLine x="+1" stroke="#25303d" strokeDasharray="4 3" label={{ value: "Rapid testing starts", position: "insideTopLeft", fontSize: 10, fontWeight: 800, fill: "#25303d" }} />
+                <ReferenceLine x="+1" stroke="#25303d" strokeDasharray="4 3" label={{ value: "Rapid testing starts", position: "insideTopLeft", fontSize: 10, fontWeight: 700, fill: "#25303d" }} />
                 <Bar dataKey="value">
                   {silver.beforeAfter.map((x) => (
                     <Cell key={x.rel} fill={x.rel > 0 ? "#25303d" : "#ff5a5f"} />
