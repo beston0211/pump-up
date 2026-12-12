@@ -95,13 +95,13 @@ export default function ErrorsPage() {
             <b>
               <Icon name="flag" size={22} /> {num(blue)}
             </b>
-            <span>Possible duplicate rows</span>
+            <span>Blue flags: possible duplicates and reused labels</span>
           </div>
           <div className="tile err-contradiction">
             <b>
               <Icon name="flag" size={22} /> {num(red)}
             </b>
-            <span>Records that contradict themselves</span>
+            <span>Red flags: records worth checking</span>
           </div>
           <div className="tile err-note">
             <b>
@@ -119,7 +119,7 @@ export default function ErrorsPage() {
         </div>
 
         <div className="sec-head">
-          <h2>Records that contradict themselves</h2>
+          <h2>Records worth checking</h2>
         </div>
         <div className="err-grid">
           {data.issues.filter((i) => i.kind === "contradiction").map((i) => <IssueCard key={i.id} i={i} />)}
@@ -172,7 +172,7 @@ export default function ErrorsPage() {
           <div className="thead err-row" aria-hidden>
             <span>Clinic</span>
             <span>Possible duplicates</span>
-            <span>Contradictions</span>
+            <span>Worth checking</span>
           </div>
           {rows.length === 0 && <p className="empty">No clinics match.</p>}
           {rows.map((p) => (
