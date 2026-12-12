@@ -546,9 +546,10 @@ select:not(.mini select) {
 .kv b { font-weight: 800; text-align: right; }
 .kv-mark { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
 .kv-ok { background: var(--green); } .kv-warn { background: var(--amber); }
-.feed .frow { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 10px; padding: 9px 14px; font-size: 0.88rem; }
+.feed .frow { display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; gap: 8px; padding: 9px 14px; font-size: 0.88rem; align-items: start; }
 .frow time { font-variant-numeric: tabular-nums; color: var(--text-secondary); font-weight: 600; font-size: 0.8rem; }
-.frow-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.frow-name { font-weight: 700; overflow-wrap: anywhere; }
+.feed .fres { white-space: nowrap; }
 .fres { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 0.8rem; white-space: nowrap; }
 .fres-red { color: var(--red-text); } .fres-amber { color: var(--amber-text); } .fres-green { color: var(--green-lip); }
 .fres .fdot { width: 8px; height: 8px; }
