@@ -29,7 +29,7 @@ export default function App() {
         <Route
           path="*"
           element={
-            <Screen tone="paper" left={<Link to="/">← Home</Link>}>
+            <Screen tone="paper">
               <div className="flood">
                 <h1 className="mega">Lost.</h1>
                 <p className="sub">I can't find that page.</p>

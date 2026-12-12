@@ -23,7 +23,7 @@
   --pad: 22px;
   color-scheme: light;
   font-family: "Archivo Variable", "Arial Narrow", system-ui, sans-serif;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.35;
   -webkit-font-smoothing: antialiased;
 }
@@ -39,7 +39,7 @@ button:disabled { opacity: 0.35; cursor: default; }
 
 /* Screen skeleton */
 .app, .screen { min-height: 100dvh; display: flex; flex-direction: column; }
-.app { max-width: 560px; margin: 0 auto; }
+/* Full width, one column. */
 .tone-tomato { background: var(--tomato); }
 .tone-yellow { background: var(--yellow); }
 .tone-green { background: var(--green); }
@@ -53,15 +53,20 @@ button:disabled { opacity: 0.35; cursor: default; }
 .mini > span { display: inline-flex; align-items: center; min-height: 44px; }
 .mini a, .mini button { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .mini select { border: 0; background: none; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; max-width: 46vw; padding: 0; }
+/* Navbar: one normal-sized row on every screen width. */
+.topnav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 20px; padding: calc(env(safe-area-inset-top) + 8px) var(--pad) 8px; background: var(--ink); color: var(--white); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.topnav a { display: inline-flex; align-items: center; min-height: 44px; }
+.topnav nav { display: flex; flex-wrap: wrap; column-gap: 20px; letter-spacing: 0.04em; }
+.topnav nav a.active { color: var(--yellow); }
+.topnav :focus-visible { outline-color: var(--white); }
 .flood { flex: 1; position: relative; display: flex; flex-direction: column; padding: 10px var(--pad) 0; overflow: hidden; min-height: 0; }
 .flood-scroll { overflow: visible; gap: 16px; padding-bottom: calc(env(safe-area-inset-bottom) + 32px); }
 
 /* Type */
 .mega {
   font-weight: 900; font-stretch: 68%; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.86;
-  font-size: clamp(4rem, 21vw, 6rem); text-wrap: balance; overflow-wrap: break-word; position: relative; z-index: 1;
+  font-size: 2.75rem; text-wrap: balance; overflow-wrap: break-word; position: relative; z-index: 1;
 }
-.mega-q { font-size: clamp(2.9rem, 14.5vw, 4.2rem); line-height: 0.9; }
 .sub { font-size: 1.12rem; font-weight: 600; line-height: 1.25; margin-top: 14px; max-width: 26ch; position: relative; z-index: 1; text-wrap: pretty; }
 .label { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .muted { color: var(--text-secondary); font-weight: 500; }
@@ -73,7 +78,8 @@ button:disabled { opacity: 0.35; cursor: default; }
 .pip .mascot { margin-bottom: -14px; }
 .pip-big { position: absolute; right: -58px; bottom: -44px; margin: 0; padding: 0; }
 .pip-big .mascot { margin: 0; width: min(270px, 68vw); height: auto; }
-.tone-tomato .sub { max-width: 9.5em; }
+.tone-tomato .flood { min-height: 300px; }
+.tone-tomato .sub { max-width: 14em; }
 .mascot { flex: none; user-select: none; object-fit: contain; display: block; }
 
 /* The black bar: the one thing to tap */
@@ -96,21 +102,15 @@ button:disabled { opacity: 0.35; cursor: default; }
 .cta-input button:disabled { opacity: 1; background: #333; color: #777; }
 
 /* Home menu */
-.sheet { background: var(--ink); color: var(--white); padding: 4px var(--pad) calc(env(safe-area-inset-bottom) + 10px); position: relative; z-index: 2; }
 .li {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 62px; padding: 8px 0;
   border-bottom: 1px solid #333; font-size: 1.5rem; font-weight: 800; font-stretch: 80%; text-transform: uppercase;
 }
 .li:last-child { border-bottom: 0; }
-.li.hot { color: var(--yellow); min-height: 72px; font-size: 1.75rem; font-weight: 900; }
 .li:active { opacity: 0.6; }
 .rows { display: flex; flex-direction: column; border-top: 3px solid var(--ink); }
 .li-ink { border-bottom: 3px solid var(--ink) !important; min-height: 76px; }
 .li-ink small { display: block; font-size: 0.82rem; font-weight: 600; font-stretch: 100%; text-transform: none; opacity: 0.65; }
-.nameline { display: flex; align-items: stretch; margin-top: 16px; width: min(210px, 56%); border-bottom: 3px solid var(--ink); position: relative; z-index: 1; }
-.nameline input { flex: 1; min-width: 0; height: 46px; border: 0; outline: 0; background: none; font-size: 1.15rem; font-weight: 700; }
-.nameline input::placeholder { color: rgba(16, 16, 16, 0.55); }
-.nameline button { width: 44px; font-size: 1.5rem; font-weight: 900; text-align: center; }
 
 /* Guided flow */
 .bar { height: 12px; background: var(--line); margin: 6px 0 22px; }
@@ -145,8 +145,8 @@ input.big-num { font-size: 4rem; font-weight: 900; font-stretch: 68%; padding: 6
 input:not([type="file"]):not(.big), select:not(.mini select), textarea:not(.big) {
   width: 100%; padding: 14px; border: 3px solid var(--ink); background: var(--white); font-size: 16px; font-weight: 600; outline: 0;
 }
-.mini select, .nameline input:not(.big), .cta-input input:not(.big) { border: 0; padding: 0; width: auto; background: none; }
-.nameline input:not(.big), .cta-input input:not(.big) { width: 100%; }
+.mini select, .cta-input input:not(.big) { border: 0; padding: 0; width: auto; background: none; }
+.cta-input input:not(.big) { width: 100%; }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field > span { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 input[type="file"] { width: 100%; font-size: 0.9rem; font-weight: 600; padding: 16px; border: 3px dashed var(--ink); }
@@ -183,7 +183,6 @@ details summary { cursor: pointer; text-decoration: underline; text-underline-of
 .readout { position: relative; }
 .readout-pip { position: absolute; top: -34px; right: -6px; pointer-events: none; }
 .readout > .label:first-of-type { padding-right: 84px; }
-.listen { align-self: flex-start; min-height: 44px; padding: 0 16px; background: var(--yellow); color: var(--ink); font-weight: 900; font-stretch: 80%; text-transform: uppercase; font-size: 1rem; }
 .notice { display: block; background: var(--yellow); border: 3px solid var(--ink); padding: 14px 16px; font-weight: 600; line-height: 1.3; }
 .notice b { font-weight: 900; text-transform: uppercase; font-stretch: 80%; }
 .key i.dash { width: 18px; height: 0; border-top: 3px dashed var(--ink); background: none; }
@@ -211,6 +210,7 @@ details summary { cursor: pointer; text-decoration: underline; text-underline-of
 .card p { font-weight: 500; }
 
 /* Today's run (Gold) */
+.listen { align-self: flex-start; min-height: 44px; padding: 0 16px; background: var(--yellow); color: var(--ink); font-weight: 900; font-stretch: 80%; text-transform: uppercase; font-size: 1rem; }
 .map { padding: 6px; }
 .map svg { width: 100%; height: auto; display: block; overflow: visible; }
 .road { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.2s ease-out 0.3s forwards; }
@@ -241,10 +241,10 @@ details summary { cursor: pointer; text-decoration: underline; text-underline-of
 /* Motion: quick and physical, off under "reduce motion" */
 @media (prefers-reduced-motion: no-preference) {
   .mega { animation: slam 0.45s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
-  .sub, .opts, input.big, textarea.big, .nameline, .flood-scroll > :not(.mega), .msg { animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s both; }
+  .sub, .opts, input.big, textarea.big, .flood-scroll > :not(.mega), .msg { animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s both; }
   .pip .mascot { animation: pip-in 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) 0.12s both; }
   .mascot-cheer { animation: pip-in 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) 0.12s both, pip-hop 0.8s ease-in-out 0.6s 2 !important; }
-  .sheet, .cta { animation: up 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .cta { animation: up 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
   .typing i { animation: blink 1s infinite; }
   .typing i:nth-child(2) { animation-delay: 0.15s; }
   .typing i:nth-child(3) { animation-delay: 0.3s; }
@@ -255,3 +255,16 @@ details summary { cursor: pointer; text-decoration: underline; text-underline-of
   @keyframes pip-hop { 40% { transform: translateY(-16px); } 70% { transform: translateY(0) scale(1.03, 0.97); } }
   @keyframes blink { 0%, 60%, 100% { opacity: 0.25; } 30% { opacity: 1; } }
 }
+
+/* Our own dropdown arrow, inset from the edge (the browser's sits against the border). */
+select:not(.mini select) {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23101010' stroke-width='2.5'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 44px !important;
+}
+
+/* A main action that sits in the page rather than in the bottom bar. */
+.btn-link { align-self: flex-start; display: inline-flex; align-items: center; gap: 16px; min-height: 56px; margin-top: 20px; padding: 0 22px; background: var(--ink); color: var(--white); font-size: 1.3rem; font-weight: 900; font-stretch: 75%; text-transform: uppercase; position: relative; z-index: 1; }
+.btn-link:active { background: #2a2a2a; }

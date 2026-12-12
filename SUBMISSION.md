@@ -40,7 +40,6 @@
 **Would not claim**
 - That rapid testing prevented rheumatic fever. Only 49 cases link back to a test.
 - That a rise in the share of positive tests means more Strep A. It depends on who gets tested.
-- Anything about real places. Every record is synthetic.
 
 ## How to check our numbers
 Every figure comes from `scripts/build-insights.mjs`, which reads `data/*.csv` and writes `src/data/insights.json`.

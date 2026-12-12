@@ -1,3 +1,5 @@
+import { Link, NavLink } from "react-router-dom";
+import { brand } from "../brand";
 import { useEffect, type ReactNode } from "react";
 
 /** One flat colour per screen. The colour says what kind of moment this is. */
@@ -19,10 +21,23 @@ export default function Screen({ tone, left, right, children }: { tone: Tone; le
 
   return (
     <div className={`screen tone-${tone}`}>
-      <header className="mini">
-        <span>{left}</span>
-        <span>{right}</span>
+      <header className="topnav">
+        <Link to="/">{brand.appName}</Link>
+        <nav aria-label="Main">
+          <NavLink to="/run">Today's run</NavLink>
+          <NavLink to="/clinic">Clinic read-out</NavLink>
+          <NavLink to="/worked">Did it work?</NavLink>
+          <NavLink to="/ask">{brand.ask} the data</NavLink>
+          <NavLink to="/data">Data</NavLink>
+        </nav>
       </header>
+      {/* Page controls (back, filters), only when a page has some. */}
+      {(left || right) && (
+        <div className="mini">
+          <span>{left}</span>
+          <span>{right}</span>
+        </div>
+      )}
       {children}
     </div>
   );

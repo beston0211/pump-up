@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import Screen from "../components/Screen";
 import pipArt from "../assets/mascot/happy.webp";
 import { insights, pct } from "../lib/insights";
@@ -110,7 +110,7 @@ export default function RunPage() {
   const path = pts.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
 
   return (
-    <Screen tone={live ? "tomato" : "yellow"} left={<Link to="/">← Home</Link>} right={online ? "● Online" : "○ No signal"}>
+    <Screen tone={live ? "tomato" : "yellow"} right={online ? "● Online" : "○ No signal"}>
       <div className="flood flood-scroll">
         <h1 className="mega">Today's run.</h1>
         <p className="sub" style={{ maxWidth: "none", marginTop: 0 }}>
