@@ -77,7 +77,7 @@ export default function ErrorsPage() {
           </span>
           {brand.appName}
         </h1>
-        <h1 className="page-title">Error logistics</h1>
+        <h1 className="page-title">Error Logistics</h1>
         <span className="pill">Strep A data to 15 Dec 2025 · register to 31 Dec 2025</span>
       </header>
 

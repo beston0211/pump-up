@@ -17,7 +17,7 @@ const tabs = [
   { to: "/clinic", label: "Insights", icon: "bars", color: "#2a75f3" },
   { to: "/hotmap", label: "Heatmap", icon: "pin", color: "#25303d" },
   { to: "/machines", label: "Machines", icon: "pulse", color: "#f5a50c" },
-  { to: "/errors", label: "Error logistics", icon: "flag", color: "#2a75f3" },
+  { to: "/errors", label: "Error Logistics", icon: "flag", color: "#2a75f3" },
 ];
 
 export default function App() {
