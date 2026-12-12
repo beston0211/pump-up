@@ -16,7 +16,7 @@ const data = raw as unknown as { issues: Issue[]; notes: Note[]; communities: Pl
 const num = (n: number) => n.toLocaleString("en-AU");
 const rowsOf = (k: Kind) => data.issues.filter((i) => i.kind === k).reduce((n, i) => n + i.rows, 0);
 const blue = rowsOf("duplicate"), red = rowsOf("contradiction");
-const LABEL: Record<Kind, string> = { duplicate: "Possible duplicate", contradiction: "Contradicts itself" };
+const LABEL: Record<Kind, string> = { duplicate: "Possible duplicate", contradiction: "Worth checking" };
 const regionList = [...new Map(data.communities.map((p) => [p.regionId, p.regionLabel])).entries()].map(([id, label]) => ({ id, label })).sort((a, b) => a.label.localeCompare(b.label));
 
 /** A flag with its meaning in words. Hover, focus or tap it for the full explanation. */
@@ -85,7 +85,7 @@ export default function ErrorsPage() {
         <section className="hero err-hero">
           <Mascot mood="thinking" size={120} />
           <p className="bubble">
-            I found {num(blue)} possible duplicate rows (blue flags) and {num(red)} records that contradict themselves (red flags). I kept them all so a person can check.
+            I found 8 possible duplicate visit pairs, 39 resent machine messages and 369 tests with a reused tube label (blue flags), plus {num(red)} records worth checking (red flags). I kept them all so a person can check.
             <small>Every problem we found in the data, and exactly what we did with it. Nothing here was deleted or changed, except 39 exact copies.</small>
           </p>
         </section>
