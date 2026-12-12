@@ -186,15 +186,15 @@ export default function MachinesPage() {
                       {f.clinic}
                       {f.repeat ? " · repeat" : ""}
                     </span>
-                    <span className={`fres ${bad ? "fres-amber" : f.result === "Detected" ? "fres-red" : "fres-green"}`}>
-                      <i className={`fdot fdot-${bad ? "amber" : f.result === "Detected" ? "red" : "green"}`} />
-                      {bad ? (f.abort ? f.abort.replace("Aborted", "Stopped") : f.result) : f.result === "Detected" ? "Strep A found" : "Not found"}
+                    <span className={`fres ${bad ? "fres-amber" : "fres-green"}`}>
+                      <i className={`fdot fdot-${bad ? "amber" : "green"}`} />
+                      {bad ? (f.abort ? f.abort.replace("Aborted", "Stopped") : f.result) : "Run completed"}
                     </span>
                   </div>
                 );
               })}
             </section>
-            <p className="note">A replay of the latest {m.feed.length} analyser messages in the data, one every few seconds, to show how a live line from the machines would look. No patient names.</p>
+            <p className="note">A replay of the latest {m.feed.length} analyser messages in the data, one every few seconds, to show how a live line from the machines would look. It shows whether the run worked, not the test result. No patient names.</p>
           </div>
         </div>
       </div>
