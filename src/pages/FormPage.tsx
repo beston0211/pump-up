@@ -104,7 +104,7 @@ export default function FormPage() {
           <i style={{ width: `${((i + 1) / steps.length) * 100}%` }} />
         </div>
         <div className="q" key={step.key}>
-          <h1 className="mega mega-q">{step.ask}</h1>
+          <h1 className="mega">{step.ask}</h1>
           {step.hint && <p className="sub">{step.hint}</p>}
 
           {step.type === "choice" && (

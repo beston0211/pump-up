@@ -58,7 +58,7 @@ export default function TablePage() {
   return (
     <Screen tone="paper" left={<Link to="/data">← Data</Link>} right={<Link to={`/ask?table=${table}`}>{brand.ask} →</Link>}>
       <div className="flood flood-scroll">
-        <h1 className="mega mega-q">{data?.label ?? table}</h1>
+        <h1 className="mega">{data?.label ?? table}</h1>
       <section className="card">
         <input
           type="search"

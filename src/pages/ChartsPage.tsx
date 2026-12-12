@@ -23,7 +23,7 @@ export default function ChartsPage() {
 
   if (hasData === false) {
     return (
-      <Screen tone="paper" left={<Link to="/">← Home</Link>}>
+      <Screen tone="paper">
         <div className="flood">
           <h1 className="mega">Nothing to chart.</h1>
           <p className="sub">Add a record and I'll start drawing the picture.</p>
@@ -39,7 +39,7 @@ export default function ChartsPage() {
   }
 
   return (
-    <Screen tone="paper" left={<Link to="/">← Home</Link>} right="Live">
+    <Screen tone="paper" right="Live">
       <div className="flood flood-scroll">
         <h1 className="mega">Trends.</h1>
         {hasData && (

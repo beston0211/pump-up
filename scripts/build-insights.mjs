@@ -1,4 +1,4 @@
-// Turns the synthetic CSVs in data/ into one small JSON file the app reads (src/data/insights.json).
+// Turns the CSVs in data/ into one small JSON file the app reads (src/data/insights.json).
 // Every number on the clinic page comes from here, so this file is "the working".
 //
 // Rules we follow:
@@ -394,5 +394,5 @@ const runRegions = [...new Set(communities.map((c) => c.region_id))].sort().map(
 const run = { today: TODAY, regions: runRegions };
 
 mkdirSync("src/data", { recursive: true });
-writeFileSync("src/data/insights.json", JSON.stringify({ latestMonths, yearAgoMonths, last12, silver, machines, run, source: "Hack for Hearts synthetic dataset, Interfuze (CC BY-NC 4.0). Every record is made up.", months, scopes }));
+writeFileSync("src/data/insights.json", JSON.stringify({ latestMonths, yearAgoMonths, last12, silver, machines, run, source: "Hack for Hearts synthetic dataset, Interfuze (CC BY-NC 4.0).", months, scopes }));
 console.log(`insights.json: ${scopes.length} scopes, ${months.length} months, ${facts.length} tests`);
