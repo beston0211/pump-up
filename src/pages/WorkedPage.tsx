@@ -45,7 +45,7 @@ export default function WorkedPage() {
   return (
     <Screen tone="green">
       <div className="flood flood-scroll">
-        <h1 className="mega mega-q">Did rapid testing work?</h1>
+        <h1 className="mega">Did rapid testing work?</h1>
 
         <section className="readout">
           <p className="label">The short answer</p>

@@ -66,9 +66,8 @@ button:disabled { opacity: 0.35; cursor: default; }
 /* Type */
 .mega {
   font-weight: 900; font-stretch: 68%; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.86;
-  font-size: clamp(4rem, 21vw, 6rem); text-wrap: balance; overflow-wrap: break-word; position: relative; z-index: 1;
+  font-size: 2.75rem; text-wrap: balance; overflow-wrap: break-word; position: relative; z-index: 1;
 }
-.mega-q { font-size: clamp(2.9rem, 14.5vw, 4.2rem); line-height: 0.9; }
 .sub { font-size: 1.12rem; font-weight: 600; line-height: 1.25; margin-top: 14px; max-width: 26ch; position: relative; z-index: 1; text-wrap: pretty; }
 .label { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .muted { color: var(--text-secondary); font-weight: 500; }

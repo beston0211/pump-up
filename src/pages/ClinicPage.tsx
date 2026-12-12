@@ -66,7 +66,7 @@ export default function ClinicPage() {
   return (
     <Screen tone="paper">
       <div className="flood flood-scroll">
-        <h1 className="mega mega-q">{s.label}.</h1>
+        <h1 className="mega">{s.label}.</h1>
 
         <div className="pickers">
           <select aria-label="Region" value={regionId} onChange={(e) => setParams(e.target.value ? { place: e.target.value } : {})}>
