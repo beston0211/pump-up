@@ -106,7 +106,7 @@ export default function HotmapPage() {
         <div className="dash">
           <div className="col dash-a">
             <section className="hero">
-              <Mascot mood="happy" size={140} />
+              <Mascot mood="cheer" size={140} />
               <p className="bubble">
                 {say}
                 <small>Where the follow-up and injection work is, and whether each community is busier or quieter than its own usual.</small>
