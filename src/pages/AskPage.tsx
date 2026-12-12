@@ -56,7 +56,7 @@ export default function AskPage() {
       ? ["How many tests found Strep A in 2025?", "How long does a rapid test result take, compared with lab culture?", "How many people with Strep A had no treatment?"]
       : ["How many rows are there?", `Most common ${current.columns[0]}?`, "Show me 5 example rows"];
   const lastPip = msgs.at(-1)?.from === "pip" ? (msgs.at(-1) as { failed?: boolean }) : null;
-  const mood = loading ? "thinking" : lastPip ? (lastPip.failed ? "worried" : "cheer") : "happy";
+  const mood = loading ? "thinking" : lastPip ? (lastPip.failed ? "worried" : "cheer") : "thinking";
 
   const right =
     datasets && datasets.length > 1 ? (
