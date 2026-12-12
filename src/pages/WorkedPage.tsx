@@ -124,7 +124,7 @@ export default function WorkedPage() {
           <h3>Treated the same day, month by month</h3>
           <p className="key">
             <span>
-              <i style={{ background: "#25303d" }} /> Rapid testing running
+              <i style={{ background: "#5f6f82" }} /> Rapid testing running
             </span>
             <span>
               <i style={{ background: "#ff5a5f" }} /> Not yet
@@ -138,7 +138,7 @@ export default function WorkedPage() {
                 <XAxis dataKey="label" {...axis} minTickGap={18} />
                 <YAxis {...axis} domain={[0, 100]} unit="%" />
                 <Tooltip contentStyle={{ border: "1px solid #e4e4e0", borderRadius: 10, fontSize: 13, fontWeight: 600 }} />
-                <Line dataKey="rapid" name="Rapid testing running" stroke="#25303d" strokeWidth={3} dot={false} />
+                <Line dataKey="rapid" name="Rapid testing running" stroke="#5f6f82" strokeWidth={3} dot={false} />
                 <Line dataKey="notYet" name="Not yet" stroke="#ff5a5f" strokeWidth={3} dot={false} />
               </LineChart>
             </ResponsiveContainer>
@@ -160,7 +160,7 @@ export default function WorkedPage() {
                 <ReferenceLine x="+1" stroke="#25303d" strokeDasharray="4 3" label={{ value: "Rapid testing starts", position: "insideTopLeft", fontSize: 10, fontWeight: 700, fill: "#25303d" }} />
                 <Bar dataKey="value">
                   {silver.beforeAfter.map((x) => (
-                    <Cell key={x.rel} fill={x.rel > 0 ? "#25303d" : "#ff5a5f"} />
+                    <Cell key={x.rel} fill={x.rel > 0 ? "#93a3b5" : "#ff5a5f"} />
                   ))}
                 </Bar>
               </BarChart>
