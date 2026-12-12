@@ -263,6 +263,7 @@ textarea { resize: vertical; }
 .hm-how p { margin-top: 10px; font-size: 0.9rem; color: var(--text-secondary); font-weight: 600; }
 .hm-how p b { color: var(--text); }
 .hm-seg { grid-template-columns: repeat(2, 1fr); }
+.hm-seg button { white-space: nowrap; }
 .thead.hm-row, .trow.hm-row { grid-template-columns: minmax(0, 1fr) 56px; width: 100%; text-align: left; }
 .trow.hm-row .hm-status { grid-column: 1 / -1; }
 .trow.hm-on { background: var(--accent-soft); }
