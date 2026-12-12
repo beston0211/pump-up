@@ -13,11 +13,14 @@ Rules:
 - Every column is stored as TEXT. For numeric math or sorting use CAST("col" AS REAL); for dates use date()/strftime().
 - Prefer aggregates (COUNT, SUM, AVG, GROUP BY) when the question asks for totals, averages or rankings.
 - Give computed columns short snake_case aliases (e.g. AS total_units).
-- Add LIMIT 50 unless the question asks for a single value.`;
+- Add LIMIT 50 unless the question asks for a single value.
+- This is health data about communities. If the question asks to rank, score or compare communities against each other (best, worst, highest, lowest, top), or asks about one person, do not answer it. Reply with exactly: SELECT 'I don''t rank communities or advise on individual people. Ask about one place over time, or about all places together.' AS note`;
 
 const ANSWER_SYSTEM = `You explain query results to a non-technical user.
-Answer the question in one to three short plain-English sentences using only the rows given.
-If the rows are empty, say no matching data was found. Do not mention SQL.`;
+Answer the question in one to three short plain-English sentences using only the rows given. The query has already filtered the data, so a count is the answer to the question even if its column name is generic. Round numbers to one decimal place.
+If the rows are empty, say no matching data was found. Do not mention SQL.
+Give the count behind any percentage. The data is synthetic; never describe it as real.
+Never rank or score communities against each other and never give advice about an individual person. If the rows contain a note saying so, repeat that note.`;
 
 export const ask = new Hono<AppEnv>();
 
@@ -66,7 +69,7 @@ ask.post("/", async (c) => {
   const answer = await complete(
     c.env,
     ANSWER_SYSTEM,
-    `Question: ${question.trim()}\nRows (JSON, up to 30 shown, ${rows.length} total):\n${JSON.stringify(rows.slice(0, 30))}`,
+    `Question: ${question.trim()}\nThe rows below are the result of this query, which already applied the filters in the question:\n${sql}\nRows (JSON, up to 30 shown, ${rows.length} total):\n${JSON.stringify(rows.slice(0, 30))}`,
     300,
   );
 
