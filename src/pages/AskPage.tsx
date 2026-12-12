@@ -68,9 +68,7 @@ export default function AskPage() {
           </option>
         ))}
       </select>
-    ) : (
-      current?.label
-    );
+    ) : null;
 
   if (datasets && datasets.length === 0) {
     return (
