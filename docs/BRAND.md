@@ -35,7 +35,7 @@ Use `<Screen tone="yellow" left={...} right={...}>`. It also colours the phone's
 - `.mini` and `.label`: small caps with wide tracking, for the top row and section labels.
 
 ## Pip, the mascot
-A small egg-shaped companion robot with a glowing coral heart. Artwork generated with Sunra (Nano Banana 3).
+A small companion robot shaped like the point-of-care analyser the clinics use: a boxy white body, a screen for a face, four buttons, an arrow pad and a green light, with a glowing coral heart. It is an original character and carries no maker's logo or name. Artwork generated with Sunra (Nano Banana 3).
 App-size images are in `src/assets/mascot/`, full-size ones for slides in `docs/mascot/`.
 Pip stands at the bottom of the colour, just above the black bar, and reacts:
 
