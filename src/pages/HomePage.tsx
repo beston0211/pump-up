@@ -88,7 +88,7 @@ export default function HomePage() {
           </button>
         )}
         <Link to="/ask" className="li">
-          Ask Pip <span>→</span>
+          {brand.ask} <span>→</span>
         </Link>
         <Link to="/data" className="li">
           Data <span>→</span>

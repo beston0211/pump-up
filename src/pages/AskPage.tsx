@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api, type Dataset } from "../lib/api";
 import Screen from "../components/Screen";
 import Mascot from "../components/Mascot";
+import { brand } from "../brand";
 
 interface AskResponse {
   sql: string;
@@ -13,7 +14,7 @@ interface AskResponse {
 }
 type Msg = { from: "me"; text: string } | { from: "pip"; text: string; result?: AskResponse; sql?: string; failed?: boolean };
 
-/** Chat with Pip about a table. Each question goes to POST /api/ask. */
+/** Chat with the mascot about a table. Each question goes to POST /api/ask. */
 export default function AskPage() {
   const [params, setParams] = useSearchParams();
   const [datasets, setDatasets] = useState<Dataset[] | null>(null);
@@ -89,7 +90,7 @@ export default function AskPage() {
       <div className="flood">
         {msgs.length === 0 ? (
           <>
-            <h1 className="mega">Ask Pip.</h1>
+            <h1 className="mega">{brand.ask}.</h1>
             <p className="sub">{current ? `I'm looking at “${current.label}”. Ask in your own words, or tap one.` : " "}</p>
             <div className="opts">
               {suggestions.map((s) => (
@@ -141,7 +142,7 @@ export default function AskPage() {
               ),
             )}
             {loading && (
-              <div className="msg msg-pip typing" aria-label="Pip is thinking">
+              <div className="msg msg-pip typing" aria-label="Thinking">
                 <i />
                 <i />
                 <i />

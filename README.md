@@ -1,4 +1,4 @@
-# Hackathon Starter
+# Pump Up
 
 A mobile-first PWA on Cloudflare. One Worker serves a React app and a small JSON API backed by D1 and an LLM.
 
@@ -141,6 +141,6 @@ Each person's local D1 is separate (it lives in `.wrangler/`). Everyone shares t
 ## Live app, brand and deploy notes
 
 - Live at https://hearts.beston.one (Worker `hackathon-starter`, D1 `hackathon-starter-db`).
-- Brand, mascot (Pip) and theme rules: see `docs/BRAND.md`. Rename the app in `src/brand.ts`.
+- Brand, mascot (Pip) and theme rules: see `docs/BRAND.md`. App and mascot names are set in `src/brand.ts`.
 - `npm run deploy` bundles the built frontend into the Worker (`scripts/embed-assets.mjs` writes `.embed/`)
   instead of using Cloudflare's separate static-asset upload. Local dev (`npm run dev`) is unchanged.

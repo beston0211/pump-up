@@ -1,6 +1,6 @@
 # Brand and theme
 
-**App name:** Pip (working name; change it in `src/brand.ts`). **Live:** https://hearts.beston.one
+**App name:** Pump Up. **Mascot name:** not decided yet (set `mascotName` in `src/brand.ts`; the docs call it "Pip" as a placeholder). **Live:** https://hearts.beston.one
 
 ## The idea: a poster, not an app
 Built for a busy clinic and for people who don't love technology. Every screen is one flat colour, one giant

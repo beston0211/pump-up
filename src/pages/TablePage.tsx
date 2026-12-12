@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { api } from "../lib/api";
 import Chart from "../components/Chart";
 import Screen from "../components/Screen";
+import { brand } from "../brand";
 
 interface RowsResponse {
   table: string;
@@ -55,7 +56,7 @@ export default function TablePage() {
   const pages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
 
   return (
-    <Screen tone="paper" left={<Link to="/data">← Data</Link>} right={<Link to={`/ask?table=${table}`}>Ask Pip →</Link>}>
+    <Screen tone="paper" left={<Link to="/data">← Data</Link>} right={<Link to={`/ask?table=${table}`}>{brand.ask} →</Link>}>
       <div className="flood flood-scroll">
         <h1 className="mega mega-q">{data?.label ?? table}</h1>
       <section className="card">
