@@ -227,7 +227,7 @@ export default function ClinicPage() {
           {copied ? "Copied" : "Copy to share"} <span>→</span>
         </button>
       ) : (
-        <button className="cta" onClick={approve}>
+        <button className="cta cta-narrow" onClick={approve}>
           I've checked this <span>✓</span>
         </button>
       )}
