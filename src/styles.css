@@ -86,6 +86,8 @@ button:disabled { opacity: 0.35; cursor: default; }
   font-size: 1.85rem; font-weight: 900; font-stretch: 75%; text-transform: uppercase; letter-spacing: -0.01em;
   position: sticky; bottom: 0; z-index: 5; transition: background 0.15s;
 }
+/* The bar stays its normal size on wide screens. */
+.cta { zoom: calc(1 / var(--zoom, 1)); }
 .cta:active:not(:disabled) { background: #2a2a2a; }
 .cta:disabled { opacity: 1; color: rgba(255, 255, 255, 0.35); }
 .cta span { font-stretch: 100%; }
