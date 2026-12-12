@@ -3,11 +3,11 @@
 **Live demo:** https://hearts.beston.one
 
 ## Name and one line
-**Pump Up.** The outreach team's run sheet: today's stops, what is waiting at each, spoken aloud, and it works with no signal.
+**Pump Up.** The outreach team's run sheet: today's stops, what is waiting at each, and it works with no signal.
 
 ## Who it is for, and what they do with it
 **The outreach nurse or health worker on the road between remote clinics**, and the clinic manager they report to.
-- **Today's run (Gold).** One poster per stop: injections due, injections running late, follow-ups still open. The route draws on a map. Tap Listen for a spoken briefing while driving. Tap "Done here" at each stop, even with no signal; it sends when the phone is back in range.
+- **Today's run (Gold).** One poster per stop: injections due, injections running late, follow-ups still open. The route draws on a map. Tap "Done here" at each stop, even with no signal; it sends when the phone is back in range.
 - **A result comes in.** When a clinic's test machine reports Strep A, a follow-up job lands on that clinic's stop straight away. In the demo we replay a real machine message from the dataset.
 - **Jobs follow people.** If someone is staying in another community, their follow-up sits with the clinic where they are now.
 - **Did we show up?** Each stop shows the share of injections the service gave on time. It measures the service, not the patient.

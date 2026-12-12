@@ -4,7 +4,7 @@ import Screen from "../components/Screen";
 import pipArt from "../assets/mascot/happy.webp";
 import { insights, pct } from "../lib/insights";
 import { parseHl7 } from "../lib/hl7";
-import { saveEntry, useOnline, usePending } from "../lib/outbox";
+import { saveEntry, usePending } from "../lib/outbox";
 
 interface Stop {
   id: string;
@@ -32,19 +32,17 @@ const DONE_KEY = `pumpup.run.${run.today}`;
 const nice = (d: string) => new Date(d + "T00:00:00").toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
 
 /**
- * Gold: the outreach team's day as a delivery run. One poster per stop, a spoken briefing,
+ * Gold: the outreach team's day as a delivery run. One poster per stop, a short briefing,
  * stops marked done with no signal, and live machine results that add a job to the right stop.
  */
 export default function RunPage() {
   const [params, setParams] = useSearchParams();
   const region = run.regions.find((r) => r.id === params.get("region")) ?? run.regions[0];
-  const online = useOnline();
   const waiting = usePending().filter((e) => e.category === "stop").length;
 
   const [done, setDone] = useState<string[]>(() => JSON.parse(localStorage.getItem(DONE_KEY) ?? "[]"));
   const [extra, setExtra] = useState<Record<string, number>>({});
   const [live, setLive] = useState<{ stop: string; clinic: string; time: string; sample: string } | null>(null);
-  const [speaking, setSpeaking] = useState(false);
   const cards = useRef<Record<string, HTMLElement | null>>({});
 
   const stops = region.stops;
@@ -66,17 +64,6 @@ export default function RunPage() {
     total.visitors ? `${total.visitors} of those jobs followed people who are staying away from home.` : "",
     `First stop: ${stops[0].name}.`,
   ].filter(Boolean);
-
-  function listen() {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    if (speaking) return setSpeaking(false);
-    const u = new SpeechSynthesisUtterance(`Today's run. ${briefing.join(" ")}`);
-    u.rate = 0.95;
-    u.onend = () => setSpeaking(false);
-    window.speechSynthesis.speak(u);
-    setSpeaking(true);
-  }
 
   async function markDone(s: Stop) {
     const next = done.includes(s.id) ? done.filter((d) => d !== s.id) : [...done, s.id];
@@ -110,7 +97,7 @@ export default function RunPage() {
   const path = pts.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
 
   return (
-    <Screen tone={live ? "tomato" : "yellow"} right={online ? "● Online" : "○ No signal"}>
+    <Screen tone={live ? "tomato" : "yellow"}>
       <div className="flood flood-scroll">
         <h1 className="mega">Today's run.</h1>
         <p className="sub" style={{ maxWidth: "none", marginTop: 0 }}>
@@ -152,9 +139,6 @@ export default function RunPage() {
           {briefing.map((l) => (
             <p key={l}>{l}</p>
           ))}
-          <button className="listen" onClick={listen}>
-            {speaking ? "■ Stop" : "▶ Listen while you drive"}
-          </button>
           <p className="caveat">
             Counts per clinic only. No names, and no ordering of people. Each clinic decides who to see first.
             {waiting > 0 ? ` ${waiting} finished ${waiting === 1 ? "stop is" : "stops are"} saved on this phone, waiting for signal.` : ""}
