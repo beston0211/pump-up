@@ -42,6 +42,14 @@ const communities = csv("communities.csv").filter((c) => c.in_gas_trial === "Yes
 const visits = new Map(csv("gas_visits.csv").map((v) => [v.visit_id, v]));
 const treatment = new Map(csv("gas_treatment.csv").map((t) => [t.visit_id, t]));
 const tests = csv("gas_tests.csv");
+const participants = new Map(csv("gas_participants.csv").map((p) => [p.participant_id, p]));
+const outcomes = new Map(csv("gas_outcomes.csv").map((o) => [o.visit_id, o]));
+const ageBand = (dob, on) => {
+  if (!dob) return "Not recorded";
+  const age = (new Date(on) - new Date(dob)) / 31557600000;
+  return age < 5 ? "0 to 4" : age < 15 ? "5 to 14" : age < 25 ? "15 to 24" : "25 and over";
+};
+const REASON = { "GAS impetigo": "Skin sores", "GAS Pharyngitis": "Sore throat" };
 const runs = csv("gas_poct_runs.csv");
 const runsByTest = new Map();
 for (const r of runs) runsByTest.set(r.test_id, [...(runsByTest.get(r.test_id) ?? []), r]);
@@ -75,6 +83,11 @@ for (const t of tests) {
     deviation: t.collected_according_to_protocol === "No",
     hours: Number(t.result_turnaround_hours),
     days: tr && tr.days_to_treatment !== "" ? Number(tr.days_to_treatment) : null,
+    age: ageBand(participants.get(v.participant_id)?.date_of_birth, v.visit_date),
+    reason: REASON[v.diagnosis] ?? "Other",
+    site: t.skin_sample_site || null,
+    followed: outcomes.get(t.visit_id)?.follow_up_completed === "Yes",
+    followNote: outcomes.get(t.visit_id)?.comments || null,
   });
 }
 
@@ -93,6 +106,7 @@ function summarise(list) {
     sameDay: pos.filter((f) => f.days === 0).length,
     treated: treated.length,
     days: round(median(treated.map((f) => f.days))),
+    followed: pos.filter((f) => f.followed).length,
     firstRunFailed: list.filter((f) => f.firstRunFailed).length,
     deviations: list.filter((f) => f.deviation).length,
   };
@@ -110,7 +124,37 @@ const yearAgoMonths = latestMonths.map((m) => shift(m, -12));
 const quarterOf = (m) => `${m.slice(0, 4)} Q${Math.floor((+m.slice(5, 7) - 1) / 3) + 1}`;
 const quarters = [...new Set(months.map(quarterOf))];
 
+// Who was tested, over the last 12 full months (three months is too few to split this many ways).
+const count = (list, key, order) => {
+  const m = new Map();
+  for (const f of list) if (f[key] != null) m.set(f[key], (m.get(f[key]) ?? 0) + 1);
+  const keys = order ? order.filter((k) => m.has(k)) : [...m.keys()].sort((a, b) => m.get(b) - m.get(a));
+  return keys.map((k) => ({ label: k, n: m.get(k) }));
+};
+const last12 = months.slice(-13, -1);
+const popOf = new Map(communities.map((c) => [c.community_id, Number(c.population)]));
+
 function scope(id, label, kind, list, extra = {}) {
+  const year = list.filter((f) => last12.includes(f.month));
+  const people = [...new Set(list.map((f) => f.community))].reduce((a, c) => a + (popOf.get(c) ?? 0), 0);
+  const missed = year.filter((f) => f.valid && f.positive && !f.followed);
+  extra = {
+    ...extra,
+    population: people,
+    // Tests in the last 12 full months for every 1,000 people the clinics serve.
+    perThousand: people ? round((year.length / people) * 1000) : null,
+    who: {
+      n: year.length,
+      ages: count(year, "age", ["0 to 4", "5 to 14", "15 to 24", "25 and over", "Not recorded"]),
+      reasons: count(year, "reason", ["Skin sores", "Sore throat", "Other"]),
+      sites: count(year, "site"),
+    },
+    followUp: {
+      positives: year.filter((f) => f.valid && f.positive).length,
+      done: year.filter((f) => f.valid && f.positive && f.followed).length,
+      notes: count(missed, "followNote").slice(0, 3),
+    },
+  };
   const group = (keys, keyOf) => {
     const map = new Map(keys.map((k) => [k, []]));
     for (const f of list) map.get(keyOf(f.month))?.push(f);
@@ -237,6 +281,61 @@ const silver = {
   partialMonth: months.at(-1),
 };
 
+// ---------- The analyser's own messages (raw HL7), parsed here rather than trusting the ready-made CSV ----------
+function parseHl7(text) {
+  const seg = (name, nth = 0) => text.split("\n").filter((l) => l.startsWith(name + "|"))[nth]?.split("|") ?? [];
+  const msh = seg("MSH"), pid = seg("PID"), obr = seg("OBR"), run = seg("NTE", 0), note = seg("NTE", 1);
+  const head = seg("OBX", 0), res = seg("OBX", 1), ct = seg("OBX", 2);
+  const kv = Object.fromEntries((run[3] ?? "").split(";").map((p) => p.split("=")));
+  const t = head[19] ?? msh[6] ?? "";
+  return {
+    id: msh[9], sample: pid[3], assay: obr[4], operator: obr[34],
+    device: kv.Device, lot: kv.TubeLot, tubeExpiry: kv.TubeExp, software: kv.Version,
+    time: t ? `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6, 8)}T${t.slice(8, 10)}:${t.slice(10, 12)}:${t.slice(12, 14)}Z` : null,
+    result: res[5], ct: ct[5] && ct[5] !== '""' ? Number(ct[5]) : null,
+    abort: (note[3] ?? "").split(";").map((x) => x.trim()).find((x) => x.startsWith("Aborted")) ?? null,
+  };
+}
+const rawMessages = readFileSync("data/gas_poct_hl7_messages.txt", "utf8").split(/\n\s*\n/).map((m) => m.trim()).filter((m) => m.startsWith("MSH|"));
+const msgs = rawMessages.map(parseHl7);
+const runById = new Map(runs.map((r) => [r.message_control_id, r]));
+const clinicOfDevice = Object.fromEntries(runs.map((r) => [r.device_serial, r.clinic_name]));
+const FAIL = new Set(["Invalid", "Indeterminate", "Aborted"]);
+const tally = (list, key) => count(list.map((m) => ({ k: m[key] })), "k");
+const bySample = new Map();
+for (const m of msgs) bySample.set(m.sample, [...(bySample.get(m.sample) ?? []), m]);
+const repeats = [...bySample.values()].filter((g) => g.length > 1).map((g) => g.sort((a, b) => a.time.localeCompare(b.time)));
+const failedFirst = [...bySample.values()].filter((g) => FAIL.has(g.sort((a, b) => a.time.localeCompare(b.time))[0].result));
+const lots = [...new Set(msgs.map((m) => m.lot))].sort().map((lot) => {
+  const mine = msgs.filter((m) => m.lot === lot);
+  return { lot, runs: mine.length, failed: mine.filter((m) => FAIL.has(m.result)).length, from: mine.map((m) => m.time).sort()[0].slice(0, 7) };
+});
+const machineQuarters = quarters.map((q) => {
+  const mine = msgs.filter((m) => quarterOf(m.time.slice(0, 7)) === q);
+  return { period: q, runs: mine.length, failed: mine.filter((m) => FAIL.has(m.result)).length };
+}).filter((q) => q.runs > 0);
+const pick = (want) => rawMessages[msgs.findIndex((m) => m.result === want && m.time > "2025-06")];
+const machines = {
+  messages: msgs.length,
+  matched: msgs.filter((m) => runById.has(m.id) && runById.get(m.id).interpretation === m.result).length,
+  devices: new Set(msgs.map((m) => m.device)).size,
+  results: tally(msgs, "result"),
+  aborts: tally(msgs.filter((m) => m.abort), "abort"),
+  failedFirst: failedFirst.length,
+  repeated: repeats.length,
+  repeatWorked: repeats.filter((g) => !FAIL.has(g.at(-1).result)).length,
+  repeatMinutes: round(median(repeats.map((g) => (new Date(g.at(-1).time) - new Date(g[0].time)) / 60000)), 0),
+  lots,
+  quarters: machineQuarters,
+  clinicOfDevice,
+  samples: [
+    { label: "Strep A found", text: pick("Detected") },
+    { label: "Not found", text: pick("Not Detected") },
+    { label: "Run failed", text: pick("Invalid") },
+    { label: "Run stopped", text: pick("Aborted") },
+  ],
+};
+
 mkdirSync("src/data", { recursive: true });
-writeFileSync("src/data/insights.json", JSON.stringify({ latestMonths, yearAgoMonths, silver, source: "Hack for Hearts synthetic dataset, Interfuze (CC BY-NC 4.0). Every record is made up.", months, scopes }));
+writeFileSync("src/data/insights.json", JSON.stringify({ latestMonths, yearAgoMonths, last12, silver, machines, source: "Hack for Hearts synthetic dataset, Interfuze (CC BY-NC 4.0). Every record is made up.", months, scopes }));
 console.log(`insights.json: ${scopes.length} scopes, ${months.length} months, ${facts.length} tests`);
