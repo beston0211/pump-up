@@ -74,7 +74,7 @@ strong, b { font-weight: 700; }
 .mini { font-size: 0.9rem; font-weight: 700; color: var(--text-secondary); }
 .mini a, .mini button { color: var(--accent); font-weight: 700; min-height: 40px; display: inline-flex; align-items: center; }
 .mini select { min-height: 40px; padding: 4px 8px; max-width: 44vw; }
-.body, .flood { padding: 14px 18px 0; display: flex; flex-direction: column; gap: 14px; }
+.body, .flood { padding: 14px 18px 0; display: flex; flex-direction: column; gap: 24px; }
 .flood-scroll { padding-bottom: 12px; }
 .chip { flex: none; font-size: 0.8rem; font-weight: 700; padding: 6px 10px; border-radius: 999px; border: 2px solid var(--border); color: var(--text-secondary); white-space: nowrap; }
 .chip-ok { color: var(--green-lip); }
@@ -125,13 +125,13 @@ textarea { resize: vertical; }
 .search input { border: 0; padding: 0; background: none; }
 .search:focus-within { border-color: var(--accent-line); background: var(--surface); }
 .filters, .pickers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; }
 .sec-head select { width: auto; min-height: 40px; padding: 4px 10px; border-radius: 12px; font-size: 0.9rem; max-width: 50%; }
 .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .seg button { min-height: 44px; border-radius: 14px; border: 2px solid var(--border); text-align: center; font-size: 0.9rem; font-weight: 700; color: var(--text-secondary); }
 .seg button[aria-selected="true"] { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-lip); }
 .seg b { margin-left: 2px; }
-.seg-links { grid-template-columns: 1fr 1fr; max-width: 520px; }
+.seg-links { grid-template-columns: repeat(3, 1fr); max-width: 640px; }
 .seg-links a { min-height: 44px; display: grid; place-items: center; padding: 0 10px; border-radius: 14px; border: 2px solid var(--border); text-align: center; font-size: 0.9rem; font-weight: 700; color: var(--text-secondary); background: var(--surface); }
 .seg-links a.active { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-lip); }
 .field { display: flex; flex-direction: column; gap: 6px; }
@@ -277,7 +277,7 @@ textarea { resize: vertical; }
 .page-title, .tabs-brand, .tabs.tabs-m-hide { display: none; }
 
 /* Tabs */
-.tabs { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%, 560px); z-index: 10; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 2px solid var(--border); }
+.tabs { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%, 560px); z-index: 10; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 2px solid var(--border); }
 .tabs a { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 0 5px; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; color: var(--text-secondary); border-radius: 14px; border: 2px solid transparent; white-space: nowrap; }
 .tabs a span { display: grid; }
 .tabs a.active { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-lip); }
@@ -299,7 +299,7 @@ textarea { resize: vertical; }
 .key { font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .key span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .key i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
-.key i.dash { width: 16px; height: 0; border-top: 3px dashed var(--text); background: none; border-radius: 0; }
+.key i.dash { width: 16px; height: 0; border-top: 3px dashed #5f6f82; background: none; border-radius: 0; }
 .cta { position: sticky; bottom: calc(var(--tabs-h) + 14px); z-index: 6; margin: 12px 18px 4px; min-height: 56px; background: var(--green); box-shadow: 0 4px 0 var(--green-lip); }
 .cta.cta-narrow { align-self: center; min-width: 220px; }
 .cta-quiet { position: static; background: var(--surface); color: var(--accent); border: 2px solid var(--border); box-shadow: 0 4px 0 var(--border); }
