@@ -16,7 +16,6 @@ const tabs = [
   { to: "/clinic", label: "Insights", icon: "bars", color: "#2a75f3" },
   { to: "/hotmap", label: "Heatmap", icon: "pin", color: "#25303d" },
   { to: "/machines", label: "Machines", icon: "pulse", color: "#f5a50c" },
-  { to: "/ask", label: "Ask", icon: "chat", color: "#ff5a5f" },
 ];
 
 export default function App() {
@@ -45,7 +44,7 @@ export default function App() {
           {brand.appName}
         </div>
         {tabs.map((t) => (
-          <NavLink key={t.to} to={t.to} end={t.to === "/"} className={({ isActive }) => (isActive || (t.to === "/" && pathname.startsWith("/c/")) || (t.to === "/clinic" && pathname.startsWith("/worked")) ? "active" : "")}>
+          <NavLink key={t.to} to={t.to} end={t.to === "/"} className={({ isActive }) => (isActive || (t.to === "/" && pathname.startsWith("/c/")) || (t.to === "/clinic" && (pathname.startsWith("/worked") || pathname.startsWith("/ask") || pathname.startsWith("/data"))) ? "active" : "")}>
             <span style={{ color: t.color }}>
               <Icon name={t.icon} size={26} />
             </span>

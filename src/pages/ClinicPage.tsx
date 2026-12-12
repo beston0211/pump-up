@@ -148,7 +148,7 @@ export default function ClinicPage() {
               <i style={{ background: "#ff5a5f" }} /> Found Strep A
             </span>
             <span>
-              <i style={{ background: "#25303d" }} /> Did not
+              <i style={{ background: "#93a3b5" }} /> Did not
             </span>
             {showRate && (
               <span>
@@ -166,9 +166,9 @@ export default function ClinicPage() {
                 {showRate && <YAxis yAxisId="r" orientation="right" domain={[0, 100]} unit="%" {...axis} width={46} />}
                 {tip}
                 <Bar dataKey="found" name="Found Strep A" stackId="a" fill="#ff5a5f" />
-                <Bar dataKey="notFound" name="Did not" stackId="a" fill="#25303d" />
+                <Bar dataKey="notFound" name="Did not" stackId="a" fill="#93a3b5" />
                 {showRate && <Line yAxisId="r" dataKey="rate" name="% found" unit="%" stroke="#ffffff" strokeWidth={5} dot={false} connectNulls />}
-                {showRate && <Line yAxisId="r" dataKey="rate" name="% found" unit="%" stroke="#25303d" strokeWidth={2} strokeDasharray="5 3" dot={false} connectNulls legendType="none" tooltipType="none" />}
+                {showRate && <Line yAxisId="r" dataKey="rate" name="% found" unit="%" stroke="#5f6f82" strokeWidth={2} strokeDasharray="5 3" dot={false} connectNulls legendType="none" tooltipType="none" />}
                 {poctLine}
               </ComposedChart>
             </ResponsiveContainer>
@@ -185,7 +185,7 @@ export default function ClinicPage() {
                 <XAxis dataKey="label" {...axis} minTickGap={18} />
                 <YAxis {...axis} />
                 {tip}
-                <Line type="stepAfter" dataKey="hours" name="Hours" stroke="#25303d" strokeWidth={3} dot={false} connectNulls />
+                <Line type="stepAfter" dataKey="hours" name="Hours" stroke="#5f6f82" strokeWidth={3} dot={false} connectNulls />
                 {poctLine}
               </ComposedChart>
             </ResponsiveContainer>
@@ -199,7 +199,7 @@ export default function ClinicPage() {
               <i style={{ background: "#2a75f3" }} /> Same day
             </span>
             <span>
-              <i style={{ background: "#25303d" }} /> Later, or none recorded
+              <i style={{ background: "#93a3b5" }} /> Later, or none recorded
             </span>
           </p>
           <div style={{ width: "100%", height: 190 }}>
@@ -210,7 +210,7 @@ export default function ClinicPage() {
                 <YAxis {...axis} allowDecimals={false} />
                 {tip}
                 <Bar dataKey="sameDay" name="Same day" stackId="a" fill="#2a75f3" />
-                <Bar dataKey="later" name="Later or not recorded" stackId="a" fill="#25303d" />
+                <Bar dataKey="later" name="Later or not recorded" stackId="a" fill="#93a3b5" />
                 {poctLine}
               </ComposedChart>
             </ResponsiveContainer>
