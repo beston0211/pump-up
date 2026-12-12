@@ -243,6 +243,8 @@ export default function ClinicCallPage() {
       </header>
 
       <div className="body">
+       <div className="cols cols-even">
+        <div className="col">
         <section className="hero">
           <Mascot mood={mood} size={88} />
           <p className="bubble">
@@ -270,6 +272,8 @@ export default function ClinicCallPage() {
         </div>
         <p className="note">These are prompts for a conversation. The clinic decides who to see and when.</p>
 
+        </div>
+        <div className="col">
         <div className="sec-head">
           <h2>Who to call</h2>
           <button className="link" onClick={() => setEditing(!editing)}>
@@ -351,6 +355,8 @@ export default function ClinicCallPage() {
             </section>
           </>
         )}
+        </div>
+       </div>
       </div>
 
       <footer className="foot">

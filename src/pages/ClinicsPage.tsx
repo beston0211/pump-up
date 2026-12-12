@@ -86,6 +86,7 @@ export default function ClinicsPage() {
           </span>
           {brand.appName}
         </h1>
+        <h1 className="page-title">Today</h1>
         <div className="pills">
           <span className="pill pill-green">
             <Icon name="phone" size={16} />
@@ -96,6 +97,8 @@ export default function ClinicsPage() {
       </header>
 
       <div className="body">
+       <div className="cols">
+        <div className="col col-main">
         <section className="hero">
           <Mascot mood={mood} size={104} />
           <p className="bubble">{say}</p>
@@ -143,6 +146,8 @@ export default function ClinicsPage() {
           ))}
         </div>
 
+        </div>
+        <div className="col col-wide">
         <div className="sec-head">
           <h2>All clinics</h2>
         </div>
@@ -171,6 +176,8 @@ export default function ClinicsPage() {
           Clinics are listed by where they are in the call cycle, then A to Z. They are never ranked by their numbers. Counts only, no patient names. The counts are as at{" "}
           {new Date(TODAY + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}, the last day in the data.
         </p>
+        </div>
+       </div>
       </div>
     </div>
   );

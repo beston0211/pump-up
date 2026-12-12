@@ -1,5 +1,6 @@
 import { NavLink, Route, Routes, useLocation } from "react-router-dom";
 import Icon from "./components/Icon";
+import { brand } from "./brand";
 import ClinicsPage from "./pages/ClinicsPage";
 import ClinicCallPage from "./pages/ClinicCallPage";
 import ClinicPage from "./pages/ClinicPage";
@@ -30,18 +31,23 @@ export default function App() {
         <Route path="/t/:table" element={<TablePage />} />
         <Route path="*" element={<p className="empty">Page not found.</p>} />
       </Routes>
-      {showTabs && (
-        <nav className="tabs" aria-label="Main">
-          {tabs.map((t) => (
-            <NavLink key={t.to} to={t.to} end={t.to === "/"}>
-              <span style={{ color: t.color }}>
-                <Icon name={t.icon} size={26} />
-              </span>
-              {t.label}
-            </NavLink>
-          ))}
-        </nav>
-      )}
+      {/* Bottom tabs on a phone, a sidebar on a wide screen (where it always shows). */}
+      <nav className={`tabs${showTabs ? "" : " tabs-m-hide"}`} aria-label="Main">
+        <div className="tabs-brand">
+          <span>
+            <Icon name="heart" size={26} />
+          </span>
+          {brand.appName}
+        </div>
+        {tabs.map((t) => (
+          <NavLink key={t.to} to={t.to} end={t.to === "/"} className={({ isActive }) => (isActive || (t.to === "/" && pathname.startsWith("/c/")) ? "active" : "")}>
+            <span style={{ color: t.color }}>
+              <Icon name={t.icon} size={26} />
+            </span>
+            {t.label}
+          </NavLink>
+        ))}
+      </nav>
     </div>
   );
 }
