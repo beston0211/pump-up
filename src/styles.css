@@ -185,7 +185,8 @@ details summary { cursor: pointer; text-decoration: underline; text-underline-of
 .tile b { font-size: clamp(2.6rem, 13vw, 3.6rem); font-weight: 900; font-stretch: 66%; line-height: 0.95; letter-spacing: -0.02em; white-space: nowrap; }
 .tile span { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 8px; }
 .tile small { font-size: 0.82rem; font-weight: 500; opacity: 0.7; }
-.key { font-size: 0.8rem; font-weight: 600; opacity: 0.8; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: -6px; }
+.key { font-size: 0.8rem; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: -6px; }
+.key span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .key i { width: 12px; height: 12px; display: inline-block; }
 
 /* Did it work? (Silver) */

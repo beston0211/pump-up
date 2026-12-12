@@ -208,6 +208,19 @@ for (const c of communities) {
       shaky.push({ community: name(c.community_id), id: c.community_id, period: q, rule: "deviation", value: dev, of: inQ.length });
   }
 }
+// Before and after, in the same places: months counted from each community's own start date.
+// Month 0 (the start month itself) is mixed, so it is left out.
+const monthIndex = (m) => +m.slice(0, 4) * 12 + +m.slice(5, 7);
+const startOf = new Map(communities.filter((c) => c.poct_start_date).map((c) => [c.community_id, c.poct_start_date.slice(0, 7)]));
+const rel = (f) => (startOf.has(f.community) ? monthIndex(f.month) - monthIndex(startOf.get(f.community)) : null);
+const beforeAfter = [];
+for (let r = -9; r <= 9; r++) {
+  if (r === 0) continue;
+  beforeAfter.push({ rel: r, ...arm(facts.filter((f) => rel(f) === r)) });
+}
+const window6 = (lo, hi) => arm(facts.filter((f) => rel(f) != null && rel(f) >= lo && rel(f) <= hi));
+const ownPast = { places: startOf.size, before: window6(-6, -1), after: window6(1, 6) };
+
 const byName = (a, b) => a.community.localeCompare(b.community) || String(a.month ?? a.period).localeCompare(String(b.month ?? b.period));
 
 const silver = {
@@ -215,6 +228,8 @@ const silver = {
   all: { rapid: arm(facts.filter((f) => f.rapid)), notYet: arm(facts.filter((f) => !f.rapid)) },
   fair: { rapid: arm(inOverlap.filter((f) => f.rapid)), notYet: arm(inOverlap.filter((f) => !f.rapid)) },
   byArm,
+  beforeAfter,
+  ownPast,
   arf: { linked: arfFacts.length, rapid: arfFacts.filter((f) => f.rapid).length, notYet: arfFacts.filter((f) => !f.rapid).length, byTiming: arfByTiming },
   agree,
   quiet: quiet.sort(byName),

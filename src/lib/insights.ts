@@ -78,11 +78,14 @@ export function readout(s: Scope): { lines: string[]; caveat: string } {
 
   // 3. What happened next.
   if (now.positive > 0) {
-    lines.push(
+    let line =
       now.positive >= MIN_N
         ? `${pct(now.sameDay, now.positive)}% of people with Strep A were treated the same day (${now.sameDay} of ${now.positive}).`
-        : `${now.sameDay} of the ${now.positive} people with Strep A were treated the same day.`,
-    );
+        : `${now.sameDay} of the ${now.positive} people with Strep A were treated the same day.`;
+    if (now.days != null && now.days >= 1) line += ` The usual wait for treatment was ${now.days} ${now.days === 1 ? "day" : "days"}.`;
+    const missed = now.positive - now.treated;
+    if (missed > 0) line += ` ${missed} had no treatment recorded.`;
+    lines.push(line);
   }
 
   return {

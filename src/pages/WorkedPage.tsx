@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import Screen from "../components/Screen";
 import { insights, MIN_N, monthName, pct } from "../lib/insights";
 
@@ -17,6 +17,8 @@ interface Silver {
   all: { rapid: Arm; notYet: Arm };
   fair: { rapid: Arm; notYet: Arm };
   byArm: { month: string; rapid: Arm; notYet: Arm }[];
+  beforeAfter: (Arm & { rel: number })[];
+  ownPast: { places: number; before: Arm; after: Arm };
   arf: { linked: number; rapid: number; notYet: number; byTiming: { timing: string; positives: number; arf: number }[] };
   agree: { both: number; bothFound: number; bothClear: number; rapidOnly: number; labOnly: number };
   quiet: { community: string; id: string; month: string; value: number; expected: number }[];
@@ -53,6 +55,10 @@ export default function WorkedPage() {
           <p>
             Yes for treatment. {pct(rapid.sameDay, rapid.positive)}% of people with Strep A were treated the same day with rapid testing ({rapid.sameDay.toLocaleString()} of{" "}
             {rapid.positive.toLocaleString()}), against {pct(notYet.sameDay, notYet.positive)}% without ({notYet.sameDay.toLocaleString()} of {notYet.positive.toLocaleString()}).
+          </p>
+          <p>
+            It holds in the same places too. In the {silver.ownPast.places} communities that started, same-day treatment went from {pct(silver.ownPast.before.sameDay, silver.ownPast.before.positive)}% in
+            the six months before to {pct(silver.ownPast.after.sameDay, silver.ownPast.after.positive)}% in the six months after.
           </p>
           <p>
             Fewer were left untreated: {pct(rapid.untreated, rapid.positive)}% against {pct(notYet.untreated, notYet.positive)}%.
@@ -115,9 +121,14 @@ export default function WorkedPage() {
         <section className="card">
           <h3>Treated the same day, month by month</h3>
           <p className="key">
-            <i style={{ background: "#101010" }} /> Rapid testing running <i style={{ background: "#ff5a3c" }} /> Not yet · % of people with Strep A. Months with under {MIN_N} people are left
-            blank.
+            <span>
+              <i style={{ background: "#101010" }} /> Rapid testing running
+            </span>
+            <span>
+              <i style={{ background: "#ff5a3c" }} /> Not yet
+            </span>
           </p>
+          <p className="small">% of people with Strep A. Months with under {MIN_N} people in a group are left blank.</p>
           <div style={{ width: "100%", height: 220 }}>
             <ResponsiveContainer>
               <LineChart data={chart} margin={{ top: 10, right: 8, bottom: 0, left: -22 }}>
@@ -128,6 +139,29 @@ export default function WorkedPage() {
                 <Line dataKey="rapid" name="Rapid testing running" stroke="#101010" strokeWidth={3} dot={false} />
                 <Line dataKey="notYet" name="Not yet" stroke="#ff5a3c" strokeWidth={3} dot={false} />
               </LineChart>
+            </ResponsiveContainer>
+          </div>
+        </section>
+
+        <section className="card">
+          <h3>Before and after, in the same places</h3>
+          <p className="small">
+            % treated the same day, counted in months from each community's own start. This compares each place with its own past, so differences between places drop out.
+          </p>
+          <div style={{ width: "100%", height: 210 }}>
+            <ResponsiveContainer>
+              <BarChart data={silver.beforeAfter.map((x) => ({ label: x.rel > 0 ? `+${x.rel}` : `${x.rel}`, rel: x.rel, value: x.positive >= MIN_N ? pct(x.sameDay, x.positive) : null }))} margin={{ top: 16, right: 4, bottom: 0, left: -22 }}>
+                <CartesianGrid vertical={false} stroke="rgba(16,16,16,0.12)" />
+                <XAxis dataKey="label" {...axis} interval={0} tick={{ fontSize: 10, fontWeight: 600 }} />
+                <YAxis {...axis} domain={[0, 100]} unit="%" />
+                <Tooltip cursor={{ fill: "rgba(16,16,16,0.06)" }} contentStyle={{ border: "3px solid #101010", borderRadius: 0, fontSize: 13, fontWeight: 600 }} formatter={(v) => [`${v}%`, "Treated same day"]} labelFormatter={(l) => `${l} months from start`} />
+                <ReferenceLine x="+1" stroke="#101010" strokeDasharray="4 3" label={{ value: "Rapid testing starts", position: "insideTopLeft", fontSize: 10, fontWeight: 800, fill: "#101010" }} />
+                <Bar dataKey="value">
+                  {silver.beforeAfter.map((x) => (
+                    <Cell key={x.rel} fill={x.rel > 0 ? "#101010" : "#ff5a3c"} />
+                  ))}
+                </Bar>
+              </BarChart>
             </ResponsiveContainer>
           </div>
         </section>
