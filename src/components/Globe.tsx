@@ -7,15 +7,15 @@ import Icon from "./Icon";
  * A globe you can drag, zoom and tap. Drawn on a canvas from bundled coastlines, so it works offline.
  * Points are coloured by where a clinic is in the call cycle, never by its numbers.
  */
-export interface GlobePoint { id: string; label: string; lat: number; lon: number; tone: "blue" | "amber" | "grey" | "green"; n?: number }
-const TONE = { blue: "#2a75f3", amber: "#f5a50c", grey: "#9aa5b1", green: "#22a55b" };
+export interface GlobePoint { id: string; label: string; lat: number; lon: number; tone: "blue" | "amber" | "grey" | "green" | "ink" | "hollow"; n?: number; /** Dot radius in CSS px. Leave out for the usual size. */ r?: number }
+const TONE = { blue: "#2a75f3", amber: "#f5a50c", grey: "#9aa5b1", green: "#22a55b", ink: "#9aa5b1", hollow: "#ffffff" };
 const land = landData as unknown as GeoPermissibleObjects;
 const HOME = { lon: 133, lat: -22, zoom: 0.46 };
 const STATES: [string, number, number][] = [["WA", 121.5, -26], ["NT", 133.4, -19.8], ["QLD", 144.2, -22.8], ["SA", 135, -29.8], ["NSW", 146.5, -32.3]];
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
-export default function Globe({ points, selected, onSelect, children }: { points: GlobePoint[]; selected: string | null; onSelect: (id: string) => void; children?: ReactNode }) {
+export default function Globe({ points, selected, onSelect, children, label: ariaLabel, hideKey }: { points: GlobePoint[]; selected: string | null; onSelect: (id: string) => void; children?: ReactNode; label?: string; hideKey?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const live = useRef({ points, selected, onSelect });
   live.current = { points, selected, onSelect };
@@ -109,20 +109,26 @@ export default function Globe({ points, selected, onSelect, children }: { points
       const pulse = calm ? 0.5 : (Math.sin(now / 320) + 1) / 2;
       hits = [];
       let tip: { text: string; x: number; y: number } | null = null;
-      for (const p of [...points].sort((a, b) => rank(a) - rank(b))) {
+      // Sized dots: bigger ones first, so small ones sit on top and stay tappable.
+      for (const p of [...points].sort((a, b) => rank(a) - rank(b) || (b.r ?? 0) - (a.r ?? 0))) {
         if (!seen(p.lon, p.lat)) continue;
         const xy = projection([p.lon, p.lat]);
         if (!xy) continue;
         const [x, y] = xy, sel = p.id === selected, near = view.zoom > 0.9;
-        const r = !near ? (sel ? 8 : p.n ? 5.5 : p.id === hover ? 5.5 : 4) : sel ? 14 : p.n ? 11 : p.id === hover ? 9 : 7;
+        const sized = p.r != null;
+        const r = sized ? p.r! * (near ? 1 : 0.6) + (p.id === hover ? 1.5 : 0) : !near ? (sel ? 8 : p.n ? 5.5 : p.id === hover ? 5.5 : 4) : sel ? 14 : p.n ? 11 : p.id === hover ? 9 : 7;
+        const halo = p.tone === "hollow" || p.tone === "ink" ? "#677381" : TONE[p.tone];
         if (sel) {
           ctx.beginPath(); ctx.arc(x, y, r + 6 + pulse * 8, 0, Math.PI * 2);
-          ctx.fillStyle = TONE[p.tone] + "33"; ctx.fill();
+          ctx.fillStyle = halo + "33"; ctx.fill();
         }
         ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fillStyle = TONE[p.tone]; ctx.fill();
-        ctx.lineWidth = near ? (sel ? 3.5 : 2.5) : 1.5; ctx.strokeStyle = "#fff"; ctx.stroke();
-        if (p.n && near) {
+        ctx.fillStyle = sized && p.tone !== "hollow" ? TONE[p.tone] + "d9" : TONE[p.tone]; ctx.fill();
+        if (p.tone === "hollow") { ctx.lineWidth = 2; ctx.strokeStyle = "#9aa5b1"; }
+        else if (sized) { ctx.lineWidth = sel ? 3.5 : 2; ctx.strokeStyle = sel ? "#25303d" : "#fff"; }
+        else { ctx.lineWidth = near ? (sel ? 3.5 : 2.5) : 1.5; ctx.strokeStyle = "#fff"; }
+        ctx.stroke();
+        if (p.n && near && !sized) {
           ctx.font = `900 ${sel ? 14 : 12}px 'Archivo Variable', system-ui, sans-serif`;
           ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#fff";
           ctx.fillText(String(p.n), x, y + 0.5);
@@ -229,8 +235,8 @@ export default function Globe({ points, selected, onSelect, children }: { points
 
   return (
     <div className="globe">
-      <canvas ref={ref} aria-label="Globe of clinics. Drag to turn, scroll or pinch to zoom, tap a clinic to select it." />
-      <div className="globe-key">
+      <canvas ref={ref} aria-label={ariaLabel ?? "Globe of clinics. Drag to turn, scroll or pinch to zoom, tap a clinic to select it."} />
+      <div className="globe-key" hidden={hideKey}>
         <span><i style={{ background: TONE.blue }} />To call</span>
         <span><i style={{ background: TONE.amber }} />Call back</span>
         <span><i style={{ background: TONE.green }} />Called</span>
