@@ -103,6 +103,8 @@ function summarise(list) {
     positive: pos.length,
     poct: list.filter((f) => f.poct).length,
     hours: round(median(list.map((f) => f.hours))),
+    hoursRapid: list.some((f) => f.poct) ? round(median(list.filter((f) => f.poct).map((f) => f.hours))) : null,
+    hoursLab: list.some((f) => !f.poct) ? round(median(list.filter((f) => !f.poct).map((f) => f.hours))) : null,
     sameDay: pos.filter((f) => f.days === 0).length,
     treated: treated.length,
     days: round(median(treated.map((f) => f.days))),

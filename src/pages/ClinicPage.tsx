@@ -51,6 +51,8 @@ export default function ClinicPage() {
     notFound: p.valid - p.positive,
     rate: p.valid >= MIN_N ? pct(p.positive, p.valid) : null,
     hours: p.tests >= 3 ? p.hours : null,
+    rapid: p.poct >= 3 ? (p.hoursRapid ?? null) : null,
+    lab: p.tests - p.poct >= 3 ? (p.hoursLab ?? null) : null,
     sameDay: p.sameDay,
     later: p.positive - p.sameDay,
   }));
@@ -178,7 +180,10 @@ export default function ClinicPage() {
 
         <section className="card">
           <h3>Hours to get a result</h3>
-          <p className="key">The middle result each {useQuarters ? "quarter" : "month"}: half were faster, half slower</p>
+          <p className="key">
+            <i style={{ background: "#2a75f3" }} /> Rapid test <i style={{ background: "#93a3b5" }} /> Lab test
+          </p>
+          <p className="key">The middle result each {useQuarters ? "quarter" : "month"}: half were faster, half slower. Rapid and lab are shown separately.</p>
           <div style={{ width: "100%", height: 190 }}>
             <ResponsiveContainer>
               <ComposedChart data={periods} margin={{ top: 14, right: 8, bottom: 0, left: -22 }}>
@@ -186,7 +191,8 @@ export default function ClinicPage() {
                 <XAxis dataKey="label" {...axis} minTickGap={18} />
                 <YAxis {...axis} />
                 {tip}
-                <Line type="stepAfter" dataKey="hours" name="Hours" stroke="#5f6f82" strokeWidth={3} dot={false} connectNulls />
+                <Line type="stepAfter" dataKey="lab" name="Lab test, hours" stroke="#93a3b5" strokeWidth={3} dot={false} connectNulls />
+                <Line type="stepAfter" dataKey="rapid" name="Rapid test, hours" stroke="#2a75f3" strokeWidth={3} dot={false} connectNulls />
                 {poctLine}
               </ComposedChart>
             </ResponsiveContainer>

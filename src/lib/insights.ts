@@ -7,6 +7,8 @@ export interface Summary {
   positive: number;
   poct: number;
   hours: number | null;
+  hoursRapid?: number | null;
+  hoursLab?: number | null;
   sameDay: number;
   treated: number;
   days: number | null;
@@ -73,7 +75,8 @@ export function readout(s: Scope): { lines: string[]; caveat: string } {
     if (then.hours != null && then.tests >= 5 && Math.abs(then.hours - now.hours) >= 1) {
       line += ` A year earlier it took ${then.hours < 24 ? `${then.hours} hours` : `${Math.round(then.hours / 24)} days`}.`;
     }
-    if (now.poct > 0 && now.tests > now.poct) line += ` That is mostly rapid tests (${now.poct} of ${now.tests}). Lab tests take days, not hours.`;
+    const span = (h: number) => (h < 24 ? `${h} hours` : `${(h / 24).toFixed(1)} days`);
+    if (now.hoursRapid != null && now.hoursLab != null) line = `A rapid test result usually took ${span(now.hoursRapid)} (${now.poct} tests). A lab result usually took ${span(now.hoursLab)} (${now.tests - now.poct} tests).`;
     lines.push(line);
   }
 
