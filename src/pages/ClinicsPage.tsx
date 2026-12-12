@@ -121,7 +121,7 @@ export default function ClinicsPage() {
         <div className="dash">
           <div className="col dash-a">
             <section className="hero">
-              <Mascot mood={mood} size={104} />
+              <Mascot mood={mood} size={140} />
               <p className="bubble">{say}</p>
             </section>
 

@@ -80,10 +80,11 @@ strong, b { font-weight: 800; }
 .chip-ok { color: var(--green-lip); }
 
 /* Mascot and speech bubble */
-.hero { display: flex; align-items: flex-end; gap: 8px; }
-.mascot { flex: none; object-fit: contain; display: block; }
+.hero { display: flex; flex-direction: row-reverse; align-items: flex-end; gap: 8px; }
+/* The artwork is trimmed to the figure, so the height is fixed and the width follows the pose. */
+.mascot { flex: none; object-fit: contain; display: block; width: auto; max-width: 100%; }
 .bubble { position: relative; flex: 1; min-width: 0; border: 2px solid var(--border); border-radius: 18px; padding: 12px 14px; font-weight: 800; font-size: 1.05rem; line-height: 1.3; background: var(--surface); margin-bottom: 14px; }
-.bubble::before { content: ""; position: absolute; left: -9px; bottom: 20px; width: 14px; height: 14px; background: var(--surface); border-left: 2px solid var(--border); border-bottom: 2px solid var(--border); transform: rotate(45deg); border-radius: 0 0 0 4px; }
+.bubble::before { content: ""; position: absolute; right: -9px; bottom: 20px; width: 14px; height: 14px; background: var(--surface); border-right: 2px solid var(--border); border-top: 2px solid var(--border); transform: rotate(45deg); border-radius: 0 4px 0 0; }
 .bubble small { display: block; margin-top: 6px; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); }
 .bubble-plain { flex: none; margin: 0; text-align: center; }
 .bubble-plain::before { display: none; }
@@ -345,7 +346,7 @@ details summary { cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) {
   .body > *, .flood > * { animation: rise 0.28s ease-out both; }
   .hero .mascot, .party .mascot { animation: pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both, bob 3s 0.5s ease-in-out infinite; }
-  .hero .bubble { animation: pop 0.35s 0.12s cubic-bezier(0.2, 1.4, 0.4, 1) both; transform-origin: left bottom; }
+  .hero .bubble { animation: pop 0.35s 0.12s cubic-bezier(0.2, 1.4, 0.4, 1) both; transform-origin: right bottom; }
   .meter i { animation: fill 0.7s 0.15s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
   .confetti i { animation: fall 1.6s ease-in both; }
   .typing i { animation: blink 1s infinite; }
