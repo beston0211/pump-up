@@ -167,7 +167,7 @@ export default function ErrorsPage() {
                 Has red flags
               </button>
             </div>
-            <p className="note err-wide">Flags are about data quality only. They don't say how well a clinic is doing.</p>
+            <p className="note err-wide">Flags are about data quality only. They don't say how well a clinic is doing. Clinics with more records have more flags.</p>
           </div>
           <div className="thead err-row" aria-hidden>
             <span>Clinic</span>
