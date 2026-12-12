@@ -11,7 +11,7 @@ export default function HomePage() {
   const places = insights.scopes.filter((s) => s.kind === "community").length;
 
   return (
-    <Screen tone="tomato" left={brand.appName} right={online ? "● Online" : "○ Offline"}>
+    <Screen tone="tomato" left={brand.appName}>
       <div className="flood">
         <h1 className="mega">
           G'day.
