@@ -173,6 +173,21 @@ tr:last-child td { border-bottom: 0; }
 .code { padding: 12px; background: var(--ink); color: var(--yellow); font-size: 0.78rem; white-space: pre-wrap; word-break: break-word; margin-top: 8px; }
 details summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 
+/* Clinic read-out (Bronze) */
+.pickers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pickers select { font-weight: 800; padding: 14px 10px !important; text-overflow: ellipsis; }
+.readout { background: var(--ink); color: var(--white); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.readout p { font-size: 1.22rem; font-weight: 700; line-height: 1.28; text-wrap: pretty; }
+.readout .label { font-size: 0.78rem; color: var(--yellow); }
+.readout .caveat { font-size: 0.88rem; font-weight: 500; line-height: 1.4; opacity: 0.75; border-top: 1px solid #444; padding-top: 12px; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile { background: var(--white); border: 3px solid var(--ink); padding: 14px 14px 12px; display: flex; flex-direction: column; min-width: 0; }
+.tile b { font-size: clamp(2.6rem, 13vw, 3.6rem); font-weight: 900; font-stretch: 66%; line-height: 0.95; letter-spacing: -0.02em; white-space: nowrap; }
+.tile span { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 8px; }
+.tile small { font-size: 0.82rem; font-weight: 500; opacity: 0.7; }
+.key { font-size: 0.8rem; font-weight: 600; opacity: 0.8; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: -6px; }
+.key i { width: 12px; height: 12px; display: inline-block; }
+
 /* Motion: quick and physical, off under "reduce motion" */
 @media (prefers-reduced-motion: no-preference) {
   .mega { animation: slam 0.45s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
