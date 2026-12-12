@@ -73,6 +73,7 @@ export function readout(s: Scope): { lines: string[]; caveat: string } {
     if (then.hours != null && then.tests >= 5 && Math.abs(then.hours - now.hours) >= 1) {
       line += ` A year earlier it took ${then.hours < 24 ? `${then.hours} hours` : `${Math.round(then.hours / 24)} days`}.`;
     }
+    if (now.poct > 0 && now.tests > now.poct) line += ` That is mostly rapid tests (${now.poct} of ${now.tests}). Lab tests take days, not hours.`;
     lines.push(line);
   }
 
