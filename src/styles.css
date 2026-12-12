@@ -93,8 +93,8 @@ button:disabled { opacity: 0.35; cursor: default; }
 }
 /* The bar stays its normal size on wide screens. */
 .cta { zoom: calc(1 / var(--zoom, 1)); }
-/* Dropdowns too. */
-.app select { zoom: calc(1 / var(--zoom, 1)); }
+/* Dropdowns and the upload box too. */
+.app select, .upload { zoom: calc(1 / var(--zoom, 1)); }
 .cta:active:not(:disabled) { background: #2a2a2a; }
 .cta:disabled { opacity: 1; color: rgba(255, 255, 255, 0.35); }
 .cta span { font-stretch: 100%; }
