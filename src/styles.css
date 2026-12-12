@@ -267,6 +267,7 @@ textarea { resize: vertical; }
 .key i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
 .key i.dash { width: 16px; height: 0; border-top: 3px dashed var(--text); background: none; border-radius: 0; }
 .cta { position: sticky; bottom: calc(var(--tabs-h) + 14px); z-index: 6; margin: 12px 18px 4px; min-height: 56px; background: var(--green); box-shadow: 0 4px 0 var(--green-lip); }
+.cta.cta-narrow { align-self: center; min-width: 220px; }
 .cta-quiet { position: static; background: var(--surface); color: var(--accent); border: 2px solid var(--border); box-shadow: 0 4px 0 var(--border); }
 .cta-input { padding: 6px 6px 6px 16px; background: var(--surface); border: 2px solid var(--border); box-shadow: 0 4px 0 var(--border); text-transform: none; letter-spacing: 0; }
 .cta-input:active { transform: none; box-shadow: 0 4px 0 var(--border); }

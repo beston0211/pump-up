@@ -221,7 +221,7 @@ export default function ClinicPage() {
       </div>
 
       {approved ? (
-        <button className="cta" onClick={() => void copy()}>
+        <button className="cta cta-narrow" onClick={() => void copy()}>
           {copied ? "Copied" : "Copy to share"} <span>→</span>
         </button>
       ) : (
