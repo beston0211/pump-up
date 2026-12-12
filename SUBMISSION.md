@@ -37,8 +37,4 @@ A clinic manager or health service lead in a remote community.
 Every figure comes from `scripts/build-insights.mjs`, which reads `data/*.csv` and writes `src/data/insights.json`.
 Run `node scripts/build-insights.mjs` to rebuild it. The read-out sentences are written by rules in `src/lib/insights.ts`, not by an AI model.
 
-## What was built before the day
-The app shell (poster design, mascot, offline support, the Ask chat and deploy setup) was built the night before on a
-generic starter. Everything about Strep A (the data work, Clinic read-out and Did it work?) was built on the day.
-
 Data: Hack for Hearts synthetic dataset, Interfuze (CC BY-NC 4.0).
