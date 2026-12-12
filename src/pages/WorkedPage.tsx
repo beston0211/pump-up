@@ -236,9 +236,6 @@ export default function WorkedPage() {
         </p>
         <p className="small">Both lists are A to Z. A flag is a reason to pick up the phone. It is not a score, and places are never ranked against each other.</p>
       </div>
-      <Link to="/clinic" className="cta">
-        Clinic read-out <span>→</span>
-      </Link>
     </Screen>
   );
 }
