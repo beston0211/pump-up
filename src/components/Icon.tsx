@@ -46,6 +46,7 @@ const paths: Record<string, ReactNode> = {
   alert: <path {...S} d="M12 6v7M12 18v.2" strokeWidth={3.5} />,
   pulse: <path {...S} d="M2.5 12h4l2.5-6 4 12 2.5-6h6" />,
   star: <path d="M12 2.8l2.8 5.8 6.4.9-4.7 4.4 1.2 6.3L12 17.2l-5.7 3 1.2-6.3L2.8 9.5l6.4-.9z" />,
+  flag: <path d="M5 2.5a1.5 1.5 0 013 0V3h10.2a1 1 0 01.8 1.6L16.3 8l2.7 3.4a1 1 0 01-.8 1.6H8v8.5a1.5 1.5 0 01-3 0z" />,
   pin: <path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z" />,
   search: (
     <>
