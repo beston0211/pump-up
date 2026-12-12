@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, type Dataset } from "../lib/api";
 import Screen from "../components/Screen";
+import InsightsSwitch from "../components/InsightsSwitch";
 import Mascot from "../components/Mascot";
 
 interface AskResponse {
@@ -75,6 +76,7 @@ export default function AskPage() {
     return (
       <Screen tone="sky">
         <div className="flood">
+          <InsightsSwitch />
           <h1 className="mega">No data yet</h1>
           <p className="sub">Give me a file and I can answer questions about it.</p>
           <Link to="/data" className="btn-link">
@@ -91,6 +93,7 @@ export default function AskPage() {
   return (
     <Screen tone="sky" right={right}>
       <div className="flood">
+        <InsightsSwitch />
         {msgs.length === 0 ? (
           <>
             <h1 className="mega">Ask the data</h1>
