@@ -57,7 +57,10 @@ export default function HomePage() {
       </div>
 
       <nav className="sheet" aria-label="Main">
-        <Link to="/clinic" className="li hot">
+        <Link to="/run" className="li hot">
+          Today's run <span>→</span>
+        </Link>
+        <Link to="/clinic" className="li">
           Clinic read-out <span>→</span>
         </Link>
         <Link to="/worked" className="li">

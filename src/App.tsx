@@ -9,6 +9,7 @@ import FormPage from "./pages/FormPage";
 import ChartsPage from "./pages/ChartsPage";
 import ClinicPage from "./pages/ClinicPage";
 import WorkedPage from "./pages/WorkedPage";
+import RunPage from "./pages/RunPage";
 
 // No tab bar: Home is the menu, and every other screen has one way back.
 export default function App() {
@@ -19,6 +20,7 @@ export default function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/clinic" element={<ClinicPage />} />
         <Route path="/worked" element={<WorkedPage />} />
+        <Route path="/run" element={<RunPage />} />
         <Route path="/data" element={<DataPage />} />
         <Route path="/t/:table" element={<TablePage />} />
         <Route path="/ask" element={<AskPage />} />

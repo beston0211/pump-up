@@ -336,6 +336,63 @@ const machines = {
   ],
 };
 
+// ---------- The run sheet: an outreach day, stop by stop ----------
+// "Today" is the last day in the data. Everything is counts per clinic: no names, no priority order of people.
+const TODAY = [...visits.values()].map((v) => v.visit_date).sort().at(-1);
+const addDays = (d, n) => new Date(new Date(d).getTime() + n * 86400000).toISOString().slice(0, 10);
+const allCommunities = csv("communities.csv");
+const patientCommunity = new Map(csv("patients.csv").map((p) => [p.patient_id, p.community_id]));
+const inj = new Map(allCommunities.map((c) => [c.community_id, { due: 0, late: 0, sched: 0, onTime: 0, schedPrev: 0, onTimePrev: 0 }]));
+for (const d of csv("prophylaxis_doses.csv")) {
+  const x = inj.get(patientCommunity.get(d.patient_id));
+  if (!x) continue;
+  const day = d.scheduled_date;
+  if (day > TODAY && day <= addDays(TODAY, 14)) x.due++; // due in the next fortnight
+  if (day > addDays(TODAY, -28) && day <= TODAY && d.status === "Missed") x.late++; // due in the last four weeks, not given
+  if (day > addDays(TODAY, -365) && day <= TODAY) { x.sched++; if (d.status === "Given") x.onTime++; }
+  if (day > addDays(TODAY, -730) && day <= addDays(TODAY, -365)) { x.schedPrev++; if (d.status === "Given") x.onTimePrev++; }
+}
+// Follow-ups still open: Strep A found in the last six weeks, follow-up not marked done.
+const open = new Map();
+for (const t of tests) {
+  const v = visits.get(t.visit_id);
+  if (!v || v.visit_date <= addDays(TODAY, -42)) continue;
+  if ((t.result_2_if_repeat || t.result_1) !== DETECTED) continue;
+  if (outcomes.get(t.visit_id)?.follow_up_completed === "Yes") continue;
+  const p = participants.get(v.participant_id);
+  // The job follows the person: it sits with the clinic where they are staying now.
+  const at = p?.community_currently_staying_in || v.community_id;
+  const o = open.get(at) ?? { n: 0, visitors: 0 };
+  o.n++;
+  if (p && p.community_currently_staying_in !== p.community_of_residence) o.visitors++;
+  open.set(at, o);
+}
+const km = (a, b) => {
+  const R = 6371, r = Math.PI / 180;
+  const h = Math.sin(((b.lat - a.lat) * r) / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(((b.lon - a.lon) * r) / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+};
+const lastDetected = new Map();
+rawMessages.forEach((raw, i) => { const m = msgs[i]; if (m.result === "Detected") lastDetected.set(clinicOfDevice[m.device], raw); });
+const runRegions = [...new Set(communities.map((c) => c.region_id))].sort().map((rid) => {
+  let left = communities.filter((c) => c.region_id === rid).map((c) => ({
+    id: c.community_id, name: c.community_name, clinic: c.clinic_name, lat: +c.lat, lon: +c.lon, people: +c.population,
+    ...inj.get(c.community_id), open: open.get(c.community_id)?.n ?? 0, visitors: open.get(c.community_id)?.visitors ?? 0,
+    message: lastDetected.get(c.clinic_name) ?? null,
+  }));
+  // Order the stops as a simple drive: start at the biggest place, then always go to the nearest one left.
+  left.sort((a, b) => b.people - a.people);
+  const stops = [left.shift()];
+  while (left.length) {
+    const here = stops.at(-1);
+    left.sort((a, b) => km(here, a) - km(here, b));
+    stops.push(left.shift());
+  }
+  stops.forEach((s, i) => (s.kmFromLast = i ? Math.round(km(stops[i - 1], s)) : 0));
+  return { id: rid, label: regionLabel(rid), stops };
+});
+const run = { today: TODAY, regions: runRegions };
+
 mkdirSync("src/data", { recursive: true });
-writeFileSync("src/data/insights.json", JSON.stringify({ latestMonths, yearAgoMonths, last12, silver, machines, source: "Hack for Hearts synthetic dataset, Interfuze (CC BY-NC 4.0). Every record is made up.", months, scopes }));
+writeFileSync("src/data/insights.json", JSON.stringify({ latestMonths, yearAgoMonths, last12, silver, machines, run, source: "Hack for Hearts synthetic dataset, Interfuze (CC BY-NC 4.0). Every record is made up.", months, scopes }));
 console.log(`insights.json: ${scopes.length} scopes, ${months.length} months, ${facts.length} tests`);
