@@ -39,7 +39,8 @@
 
 - Counts on the call list are as at 15 December 2025, the last day in the data.
 - 39 analyser messages appear twice in the raw file. The Machines page counts each message ID once, and the other numbers come from the tests table.
-- 962 people were treated despite a negative result. They are not counted as "Strep A treated".
+- 962 tests with a negative result had treatment recorded. 447 were lab cultures treated before the result came back (normal practice). 515 were rapid tests treated the same day despite a negative result; these are flagged red on the Error logistics tab. None are counted as "Strep A treated".
+- Every duplicate and contradiction is listed, with what we did about it, on the Error logistics tab.
 
 **Would not claim**
 - That rapid testing prevented rheumatic fever. Only 49 cases link back to a test.
