@@ -1,4 +1,4 @@
-@import "@fontsource-variable/nunito";
+@import "@fontsource-variable/archivo";
 
 /* Chunky and friendly. Big press-down buttons, round type, the mascot talking on every screen.
    Colour means one thing each: green = go / done, blue = info and links, amber = waiting or late, red = follow-ups open. */
@@ -31,7 +31,7 @@
   --r: 18px;
   --tabs-h: 0px;
   color-scheme: light;
-  font-family: "Nunito Variable", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: "Archivo Variable", "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 17px;
   font-weight: 600;
   line-height: 1.4;

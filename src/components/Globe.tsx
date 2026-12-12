@@ -41,7 +41,7 @@ export default function Globe({ points, selected, onSelect, children }: { points
     api.current = { fly, zoomBy: (k) => fly(view.lon, view.lat, clamp(view.zoom * k, 0.44, 7), 350), zoom: () => view.zoom };
 
     function label(text: string, x: number, y: number) {
-      ctx.font = "800 13px 'Nunito Variable', system-ui, sans-serif";
+      ctx.font = "800 13px 'Archivo Variable', system-ui, sans-serif";
       const tw = ctx.measureText(text).width + 18;
       const bx = clamp(x - tw / 2, 6, w - tw - 6), by = y - 30;
       ctx.beginPath();
@@ -94,7 +94,7 @@ export default function Globe({ points, selected, onSelect, children }: { points
       const centre: [number, number] = [view.lon, view.lat];
       const seen = (lon: number, lat: number) => geoDistance([lon, lat], centre) < Math.PI / 2 - 0.08;
       if (view.zoom > 0.9) {
-        ctx.font = `900 ${clamp(11 * view.zoom, 12, 22)}px 'Nunito Variable', system-ui, sans-serif`;
+        ctx.font = `900 ${clamp(11 * view.zoom, 12, 22)}px 'Archivo Variable', system-ui, sans-serif`;
         ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "rgba(34,120,70,0.28)";
         for (const [name, lon, lat] of STATES) {
           if (!seen(lon, lat)) continue;
@@ -123,7 +123,7 @@ export default function Globe({ points, selected, onSelect, children }: { points
         ctx.fillStyle = TONE[p.tone]; ctx.fill();
         ctx.lineWidth = near ? (sel ? 3.5 : 2.5) : 1.5; ctx.strokeStyle = "#fff"; ctx.stroke();
         if (p.n && near) {
-          ctx.font = `900 ${sel ? 14 : 12}px 'Nunito Variable', system-ui, sans-serif`;
+          ctx.font = `900 ${sel ? 14 : 12}px 'Archivo Variable', system-ui, sans-serif`;
           ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#fff";
           ctx.fillText(String(p.n), x, y + 0.5);
         }
