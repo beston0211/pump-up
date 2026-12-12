@@ -22,7 +22,7 @@ const m = (insights as unknown as {
   };
 }).machines;
 const s = m.summary;
-const STATUS = { ok: { label: "Working", tone: "green", icon: "check" }, check: { label: "Needs a look", tone: "amber", icon: "alert" }, silent: { label: "Gone quiet", tone: "red", icon: "pulse" } } as const;
+const STATUS = { ok: { label: "Working", tone: "green", icon: "check" }, check: { label: "Needs a look", tone: "amber", icon: "alert" }, silent: { label: "No recent message", tone: "amber", icon: "pulse" } } as const;
 const FAILED = new Set(["Invalid", "Indeterminate", "Aborted"]);
 const ago = (d: number) => (d === 0 ? "today" : d === 1 ? "yesterday" : `${d} days ago`);
 
@@ -113,7 +113,7 @@ export default function MachinesPage() {
             <p className="board-key">
               <span><i className="fdot fdot-green" />{s.ok} working</span>
               <span><i className="fdot fdot-amber" />{s.check} to check</span>
-              <span><i className="fdot fdot-red" />{s.silent} gone quiet</span>
+              <span><i className="fdot fdot-red" />{s.silent} no recent message</span>
             </p>
           </div>
           <div className="fleet" role="list" aria-label="One square per machine, A to Z by clinic">
@@ -165,7 +165,7 @@ export default function MachinesPage() {
               ))}
             </section>
             <p className="note">
-              Gone quiet means no message for more than 21 days. To check means 3 or more failed runs making up 10% or more of the last 90 days, or a run on an out-of-date cartridge. A person decides what
+              No recent message means nothing for more than 21 days. A clinic that tests rarely can go that long normally, so it is a prompt to ask, not a fault. To check means 3 or more failed runs making up 10% or more of the last 90 days, or a run on an out-of-date cartridge. A person decides what
               to do.
             </p>
           </div>
@@ -181,7 +181,7 @@ export default function MachinesPage() {
                 const bad = FAILED.has(f.result);
                 return (
                   <div key={f.time + f.device} className={`frow${i === 0 ? " frow-new" : ""}`}>
-                    <time>{new Date(f.time).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false })}</time>
+                    <time>{new Date(f.time).toLocaleDateString(undefined, { day: "numeric", month: "short" })}</time>
                     <span className="frow-name">
                       {f.clinic}
                       {f.repeat ? " · repeat" : ""}
