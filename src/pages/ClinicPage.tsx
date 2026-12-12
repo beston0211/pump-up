@@ -44,7 +44,8 @@ export default function ClinicPage() {
   // Small places get quarters, so each bar has enough tests behind it to be worth drawing.
   const monthly = s.months.filter((m) => m.tests > 0);
   const useQuarters = monthly.length === 0 || monthly.reduce((a, m) => a + m.tests, 0) / monthly.length < MIN_N;
-  const periods = (useQuarters ? s.quarters : s.months).map((p) => ({
+  // December 2025 is only half a month in the data, so its bar would look like a drop. Leave it off.
+  const periods = (useQuarters ? s.quarters : s.months.filter((m) => m.period !== "2025-12")).map((p) => ({
     label: useQuarters ? p.period.replace("20", "'") : shortMonth(p.period),
     found: p.positive,
     notFound: p.valid - p.positive,
