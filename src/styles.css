@@ -188,6 +188,20 @@ details summary { cursor: pointer; text-decoration: underline; text-underline-of
 .key { font-size: 0.8rem; font-weight: 600; opacity: 0.8; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: -6px; }
 .key i { width: 12px; height: 12px; display: inline-block; }
 
+/* Did it work? (Silver) */
+.cmp { font-size: 0.92rem; }
+.cmp th { background: none; color: var(--ink); text-align: left; vertical-align: bottom; white-space: normal; padding: 0 8px 8px 0; border-bottom: 3px solid var(--ink); }
+.cmp td { white-space: normal; padding: 10px 8px 10px 0; font-weight: 600; }
+.cmp td b { font-size: 1.5rem; font-weight: 900; font-stretch: 75%; white-space: nowrap; }
+.rows-thin { border-top-width: 1px; }
+.flag { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); font-weight: 600; }
+.flag b { font-weight: 800; text-align: right; }
+.flag small { display: block; font-size: 0.8rem; font-weight: 600; opacity: 0.65; }
+.flag-link { border-bottom: 3px solid var(--ink); font-size: 1.1rem; font-weight: 800; }
+.flag-link b { font-size: 0.9rem; font-weight: 600; max-width: 55%; }
+.bigline { font-size: 1.7rem; font-weight: 900; font-stretch: 75%; }
+.card p { font-weight: 500; }
+
 /* Motion: quick and physical, off under "reduce motion" */
 @media (prefers-reduced-motion: no-preference) {
   .mega { animation: slam 0.45s cubic-bezier(0.2, 0.9, 0.2, 1) both; }

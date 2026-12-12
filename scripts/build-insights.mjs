@@ -60,6 +60,12 @@ for (const t of tests) {
   const tr = treatment.get(t.visit_id);
   facts.push({
     month: v.visit_date.slice(0, 7),
+    visit: t.visit_id,
+    // "Rapid testing running" is decided by the community's start date, not by which test a person got.
+    // That way we compare places and months, not hand-picked patients.
+    rapid: Boolean(com.poct_start_date) && v.visit_date >= com.poct_start_date,
+    lab: t.lab_culture_result,
+    first: t.result_1,
     community: com.community_id,
     region: com.region_id,
     poct: t.test_type === "PoCT",
@@ -135,6 +141,87 @@ for (const c of [...communities].sort((a, b) => a.community_name.localeCompare(b
   );
 }
 
+// ---------- Silver: did rapid testing make a difference? ----------
+const arf = csv("arf_episodes.csv").filter((e) => e.preceding_gas_visit_id);
+const factByVisit = new Map(facts.map((f) => [f.visit, f]));
+const arfFacts = arf.map((e) => factByVisit.get(e.preceding_gas_visit_id)).filter(Boolean);
+
+function arm(list) {
+  const pos = list.filter((f) => f.valid && f.positive);
+  return {
+    tests: list.length,
+    positive: pos.length,
+    hours: round(median(list.map((f) => f.hours))),
+    sameDay: pos.filter((f) => f.days === 0).length,
+    later: pos.filter((f) => f.days != null && f.days > 0).length,
+    untreated: pos.filter((f) => f.days == null).length,
+    days: round(median(pos.filter((f) => f.days != null).map((f) => f.days))),
+  };
+}
+const fullMonths = months.slice(0, -1); // the last month is part-finished
+const byArm = fullMonths.map((m) => {
+  const inMonth = facts.filter((f) => f.month === m);
+  return { month: m, rapid: arm(inMonth.filter((f) => f.rapid)), notYet: arm(inMonth.filter((f) => !f.rapid)) };
+});
+// Fair comparison: only months where both groups had at least 20 people with Strep A.
+const overlap = byArm.filter((x) => x.rapid.positive >= 20 && x.notYet.positive >= 20).map((x) => x.month);
+const inOverlap = facts.filter((f) => overlap.includes(f.month));
+
+const timing = (f) => (f.days == null ? "untreated" : f.days === 0 ? "sameDay" : "later");
+const positives = facts.filter((f) => f.valid && f.positive);
+const arfByTiming = ["sameDay", "later", "untreated"].map((k) => ({
+  timing: k,
+  positives: positives.filter((f) => timing(f) === k).length,
+  arf: arfFacts.filter((f) => timing(f) === k).length,
+}));
+
+// Rapid test against the lab, where the same sample went to both.
+const both = facts.filter((f) => f.poct && f.lab && (f.first === DETECTED || f.first === NOT));
+const agree = {
+  both: both.length,
+  bothFound: both.filter((f) => f.first === DETECTED && f.lab === DETECTED).length,
+  bothClear: both.filter((f) => f.first === NOT && f.lab === NOT).length,
+  rapidOnly: both.filter((f) => f.first === DETECTED && f.lab === NOT).length,
+  labOnly: both.filter((f) => f.first === NOT && f.lab === DETECTED).length,
+};
+
+// Flags. Each rule is one sentence a person can check. Places are compared with their own past only.
+const name = (id) => communities.find((c) => c.community_id === id).community_name;
+const recent = fullMonths.slice(-12);
+const quiet = [], shaky = [];
+for (const c of communities) {
+  const mine = facts.filter((f) => f.community === c.community_id);
+  const count = fullMonths.map((m) => mine.filter((f) => f.month === m).length);
+  fullMonths.forEach((m, i) => {
+    if (i < 6 || !recent.includes(m)) return;
+    const usual = median(count.slice(i - 6, i));
+    if (usual >= 5 && count[i] <= usual * 0.3) quiet.push({ community: name(c.community_id), id: c.community_id, month: m, value: count[i], expected: usual });
+  });
+  for (const q of quarters.slice(-5, -1)) {
+    const inQ = mine.filter((f) => quarterOf(f.month) === q);
+    const rapidTests = inQ.filter((f) => f.poct);
+    const failed = rapidTests.filter((f) => f.firstRunFailed).length;
+    if (rapidTests.length >= 10 && failed / rapidTests.length >= 0.15)
+      shaky.push({ community: name(c.community_id), id: c.community_id, period: q, rule: "failed", value: failed, of: rapidTests.length });
+    const dev = inQ.filter((f) => f.deviation).length;
+    if (inQ.length >= 10 && dev / inQ.length >= 0.15)
+      shaky.push({ community: name(c.community_id), id: c.community_id, period: q, rule: "deviation", value: dev, of: inQ.length });
+  }
+}
+const byName = (a, b) => a.community.localeCompare(b.community) || String(a.month ?? a.period).localeCompare(String(b.month ?? b.period));
+
+const silver = {
+  overlap,
+  all: { rapid: arm(facts.filter((f) => f.rapid)), notYet: arm(facts.filter((f) => !f.rapid)) },
+  fair: { rapid: arm(inOverlap.filter((f) => f.rapid)), notYet: arm(inOverlap.filter((f) => !f.rapid)) },
+  byArm,
+  arf: { linked: arfFacts.length, rapid: arfFacts.filter((f) => f.rapid).length, notYet: arfFacts.filter((f) => !f.rapid).length, byTiming: arfByTiming },
+  agree,
+  quiet: quiet.sort(byName),
+  shaky: shaky.sort(byName),
+  partialMonth: months.at(-1),
+};
+
 mkdirSync("src/data", { recursive: true });
-writeFileSync("src/data/insights.json", JSON.stringify({ latestMonths, yearAgoMonths, source: "Hack for Hearts synthetic dataset, Interfuze (CC BY-NC 4.0). Every record is made up.", months, scopes }));
+writeFileSync("src/data/insights.json", JSON.stringify({ latestMonths, yearAgoMonths, silver, source: "Hack for Hearts synthetic dataset, Interfuze (CC BY-NC 4.0). Every record is made up.", months, scopes }));
 console.log(`insights.json: ${scopes.length} scopes, ${months.length} months, ${facts.length} tests`);

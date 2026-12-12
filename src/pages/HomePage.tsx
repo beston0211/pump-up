@@ -60,6 +60,9 @@ export default function HomePage() {
         <Link to="/clinic" className="li hot">
           Clinic read-out <span>→</span>
         </Link>
+        <Link to="/worked" className="li">
+          Did it work? <span>→</span>
+        </Link>
         <Link to="/ask" className="li">
           {brand.ask} the data <span>→</span>
         </Link>

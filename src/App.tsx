@@ -8,6 +8,7 @@ import AskPage from "./pages/AskPage";
 import FormPage from "./pages/FormPage";
 import ChartsPage from "./pages/ChartsPage";
 import ClinicPage from "./pages/ClinicPage";
+import WorkedPage from "./pages/WorkedPage";
 
 // No tab bar: Home is the menu, and every other screen has one way back.
 export default function App() {
@@ -17,6 +18,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/clinic" element={<ClinicPage />} />
+        <Route path="/worked" element={<WorkedPage />} />
         <Route path="/data" element={<DataPage />} />
         <Route path="/t/:table" element={<TablePage />} />
         <Route path="/ask" element={<AskPage />} />
