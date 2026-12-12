@@ -42,6 +42,7 @@ const paths: Record<string, ReactNode> = {
     </>
   ),
   plus: <path {...S} strokeWidth={3.5} d="M12 5v14M5 12h14" />,
+  minus: <path {...S} strokeWidth={3.5} d="M5 12h14" />,
   alert: <path {...S} d="M12 6v7M12 18v.2" strokeWidth={3.5} />,
   pulse: <path {...S} d="M2.5 12h4l2.5-6 4 12 2.5-6h6" />,
   star: <path d="M12 2.8l2.8 5.8 6.4.9-4.7 4.4 1.2 6.3L12 17.2l-5.7 3 1.2-6.3L2.8 9.5l6.4-.9z" />,

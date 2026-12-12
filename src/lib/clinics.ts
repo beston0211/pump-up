@@ -5,7 +5,7 @@ import { saveEntry } from "./outbox";
  * The coordinator's view: one record per clinic, with what is outstanding and what to raise on a call.
  * Counts only. No names of patients, and clinics are never ranked by their numbers.
  */
-interface Stop { id: string; name: string; clinic: string; due: number; late: number; sched: number; onTime: number; schedPrev: number; onTimePrev: number; open: number; visitors: number }
+interface Stop { id: string; name: string; clinic: string; lat: number; lon: number; due: number; late: number; sched: number; onTime: number; schedPrev: number; onTimePrev: number; open: number; visitors: number }
 interface Extra {
   run: { today: string; regions: { id: string; label: string; stops: Stop[] }[] };
   silver: {
@@ -22,6 +22,8 @@ export interface Clinic {
   clinic: string;
   region: string;
   regionLabel: string;
+  lat: number;
+  lon: number;
   open: number;
   visitors: number;
   late: number;
@@ -63,7 +65,7 @@ export const clinics: Clinic[] = x.run.regions
         );
       if (!points.length) add("thanks", "Nothing outstanding. A good time for a thank-you call.");
       return {
-        id: s.id, name: s.name, clinic: s.clinic, region: r.id, regionLabel: r.label,
+        id: s.id, name: s.name, clinic: s.clinic, region: r.id, regionLabel: r.label, lat: s.lat, lon: s.lon,
         open: s.open, visitors: s.visitors, late: s.late, due: s.due,
         onTime: share(s.onTime, s.sched), onTimeBefore: share(s.onTimePrev, s.schedPrev),
         quiet, shaky, latest: scope.latest, points,
