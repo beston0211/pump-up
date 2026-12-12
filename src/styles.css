@@ -485,3 +485,34 @@ select:not(.mini select) {
   @keyframes live { 70%, 100% { box-shadow: 0 0 0 9px rgba(34, 165, 91, 0); } }
   @keyframes feed-in { from { opacity: 0; transform: translateY(-14px); background: var(--accent-soft); } }
 }
+
+/* Machines: status board, fleet grid, checks table, log-style feed */
+.board { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.board-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; }
+.board-big { font-size: 1.15rem; font-weight: 700; color: var(--text-secondary); }
+.board-big b { font-size: 2.4rem; font-weight: 900; color: var(--text); line-height: 1; margin-right: 4px; }
+.board-key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.85rem; font-weight: 700; color: var(--text-secondary); }
+.board-key span { display: inline-flex; align-items: center; gap: 6px; }
+.board-hint { font-size: 0.8rem; color: var(--text-secondary); }
+.fleet { display: grid; grid-template-columns: repeat(auto-fill, minmax(26px, 1fr)); gap: 6px; }
+.sq { aspect-ratio: 1; border-radius: 7px; background: var(--green); opacity: 0.85; transition: transform 0.08s; }
+.sq-check { background: var(--amber); opacity: 1; }
+.sq-silent { background: var(--red); opacity: 1; }
+.sq:hover { transform: scale(1.15); opacity: 1; }
+.sq.on { outline: 3px solid var(--text); outline-offset: 2px; opacity: 1; }
+.kv { display: flex; align-items: center; gap: 10px; padding: 11px 14px; font-size: 0.95rem; }
+.kv + .kv { border-top: 2px solid var(--border); }
+.kv-label { flex: 1; min-width: 0; font-weight: 600; color: var(--text-secondary); }
+.kv b { font-weight: 800; text-align: right; }
+.kv-mark { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+.kv-ok { background: var(--green); } .kv-warn { background: var(--amber); }
+.feed .frow { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 10px; padding: 9px 14px; font-size: 0.88rem; }
+.frow time { font-variant-numeric: tabular-nums; color: var(--text-secondary); font-weight: 600; font-size: 0.8rem; }
+.frow-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fres { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 0.8rem; white-space: nowrap; }
+.fres-red { color: var(--red-text); } .fres-amber { color: var(--amber-text); } .fres-green { color: var(--green-lip); }
+.fres .fdot { width: 8px; height: 8px; }
+@media (min-width: 960px) {
+  .fleet { grid-template-columns: repeat(38, minmax(0, 1fr)); gap: 5px; }
+  .sq { border-radius: 6px; }
+}
