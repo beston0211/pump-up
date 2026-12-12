@@ -11,6 +11,7 @@
     "migrate": "wrangler d1 migrations apply DB --local",
     "migrate:remote": "wrangler d1 migrations apply DB --remote",
     "deploy": "npm run build && node scripts/embed-assets.mjs && wrangler d1 migrations apply DB --remote && wrangler deploy -c .embed/wrangler.json",
+    "deploy:preview": "npm run build && PREVIEW=${PREVIEW:-$(git rev-parse --abbrev-ref HEAD | sed 's#.*/##')} node scripts/embed-assets.mjs && wrangler deploy -c .embed/wrangler.json",
     "cf-typegen": "wrangler types worker/worker-configuration.d.ts"
   },
   "dependencies": {

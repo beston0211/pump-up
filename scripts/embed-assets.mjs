@@ -61,6 +61,13 @@ const cfg = JSON.parse(raw);
 delete cfg.assets;
 delete cfg.$schema;
 cfg.main = "entry.ts";
+// Branch previews: PREVIEW=<name> deploys a separate Worker at <name>.beston.one, sharing the same database.
+const preview = (process.env.PREVIEW ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30);
+if (preview) {
+  cfg.name = `pump-up-${preview}`;
+  cfg.routes = [{ pattern: `${preview}.beston.one`, custom_domain: true }];
+  console.log(`Preview build: Worker ${cfg.name} at https://${preview}.beston.one`);
+}
 cfg.rules = [{ type: "Data", globs: ["**/*.bin"], fallthrough: true }];
 for (const d of cfg.d1_databases ?? []) if (d.migrations_dir) d.migrations_dir = "../" + d.migrations_dir;
 writeFileSync(join(OUT, "wrangler.json"), JSON.stringify(cfg, null, 2));
