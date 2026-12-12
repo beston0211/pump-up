@@ -14,8 +14,8 @@ import TablePage from "./pages/TablePage";
 
 const tabs = [
   { to: "/", label: "Calls", icon: "phone", color: "#22a55b" },
-  { to: "/clinic", label: "Insights", icon: "bars", color: "#2a75f3" },
   { to: "/hotmap", label: "Heatmap", icon: "pin", color: "#25303d" },
+  { to: "/clinic", label: "Insights", icon: "bars", color: "#2a75f3" },
   { to: "/machines", label: "Machines", icon: "pulse", color: "#f5a50c" },
   { to: "/errors", label: "Error Logistics", icon: "flag", color: "#2a75f3" },
 ];
