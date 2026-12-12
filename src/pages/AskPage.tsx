@@ -74,7 +74,7 @@ export default function AskPage() {
 
   if (datasets && datasets.length === 0) {
     return (
-      <Screen tone="sky" left={<Link to="/">← Home</Link>}>
+      <Screen tone="sky">
         <div className="flood">
           <h1 className="mega">No data yet.</h1>
           <p className="sub">Give me a file and I can answer questions about it.</p>
@@ -90,7 +90,7 @@ export default function AskPage() {
   }
 
   return (
-    <Screen tone="sky" left={<Link to="/">← Home</Link>} right={right}>
+    <Screen tone="sky" right={right}>
       <div className="flood">
         {msgs.length === 0 ? (
           <>

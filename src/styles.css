@@ -54,10 +54,12 @@ button:disabled { opacity: 0.35; cursor: default; }
 .mini > span { display: inline-flex; align-items: center; min-height: 44px; }
 .mini a, .mini button { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .mini select { border: 0; background: none; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; max-width: 46vw; padding: 0; }
-/* Home navbar: one normal-sized row on every screen width. */
-.mini:has(.navbar) { zoom: calc(1 / var(--zoom, 1)); flex-wrap: wrap; row-gap: 0; padding-bottom: 8px; background: var(--ink); color: var(--white); padding-top: calc(env(safe-area-inset-top) + 8px); }
-.navbar { display: flex; flex-wrap: wrap; column-gap: 20px; }
-.mini .navbar a { letter-spacing: 0.04em; }
+/* Navbar: one normal-sized row on every screen width. */
+.topnav { zoom: calc(1 / var(--zoom, 1)); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 20px; padding: calc(env(safe-area-inset-top) + 8px) var(--pad) 8px; background: var(--ink); color: var(--white); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.topnav a { display: inline-flex; align-items: center; min-height: 44px; }
+.topnav nav { display: flex; flex-wrap: wrap; column-gap: 20px; letter-spacing: 0.04em; }
+.topnav nav a.active { color: var(--yellow); }
+.topnav :focus-visible { outline-color: var(--white); }
 .flood { flex: 1; position: relative; display: flex; flex-direction: column; padding: 10px var(--pad) 0; overflow: hidden; min-height: 0; }
 .flood-scroll { overflow: visible; gap: 16px; padding-bottom: calc(env(safe-area-inset-bottom) + 32px); }
 

@@ -43,7 +43,7 @@ export default function WorkedPage() {
   const axis = { stroke: "#101010", fontSize: 11, tickLine: false, axisLine: false, fontWeight: 600 };
 
   return (
-    <Screen tone="green" left={<Link to="/">← Home</Link>}>
+    <Screen tone="green">
       <div className="flood flood-scroll">
         <h1 className="mega mega-q">Did rapid testing work?</h1>
 
