@@ -14,7 +14,7 @@ const tabs = [
   { to: "/", label: "Calls", icon: "phone", color: "#22a55b" },
   { to: "/clinic", label: "Read-out", icon: "bars", color: "#2a75f3" },
   { to: "/worked", label: "Did it work", icon: "trend", color: "#f59f0a" },
-  { to: "/hotmap", label: "Hotmap", icon: "pin", color: "#25303d" },
+  { to: "/hotmap", label: "Heatmap", icon: "pin", color: "#25303d" },
   { to: "/ask", label: "Ask", icon: "chat", color: "#ff5a5f" },
 ];
 
