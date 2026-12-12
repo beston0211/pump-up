@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link, Route, Routes, useLocation } from "react-router-dom";
 import Screen from "./components/Screen";
 import Mascot from "./components/Mascot";
@@ -14,12 +13,6 @@ import WorkedPage from "./pages/WorkedPage";
 // No tab bar: Home is the menu, and every other screen has one way back.
 export default function App() {
   const { pathname } = useLocation();
-  useEffect(() => {
-    const scale = () => document.documentElement.style.setProperty("--zoom", String(Math.max(1, document.documentElement.clientWidth / 720)));
-    scale();
-    window.addEventListener("resize", scale);
-    return () => window.removeEventListener("resize", scale);
-  }, []);
   return (
     <div className="app" key={pathname}>
       <Routes>

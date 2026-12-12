@@ -23,7 +23,7 @@
   --pad: 22px;
   color-scheme: light;
   font-family: "Archivo Variable", "Arial Narrow", system-ui, sans-serif;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.35;
   -webkit-font-smoothing: antialiased;
 }
@@ -38,9 +38,8 @@ button:disabled { opacity: 0.35; cursor: default; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 /* Screen skeleton */
-.app, .screen { min-height: calc(100dvh / var(--zoom, 1)); display: flex; flex-direction: column; }
-/* Full width, one column: wider windows get bigger elements (--zoom is set in App.tsx). */
-.app { zoom: var(--zoom, 1); }
+.app, .screen { min-height: 100dvh; display: flex; flex-direction: column; }
+/* Full width, one column. */
 .tone-tomato { background: var(--tomato); }
 .tone-yellow { background: var(--yellow); }
 .tone-green { background: var(--green); }
@@ -55,7 +54,7 @@ button:disabled { opacity: 0.35; cursor: default; }
 .mini a, .mini button { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .mini select { border: 0; background: none; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; max-width: 46vw; padding: 0; }
 /* Navbar: one normal-sized row on every screen width. */
-.topnav { zoom: calc(1 / var(--zoom, 1)); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 20px; padding: calc(env(safe-area-inset-top) + 8px) var(--pad) 8px; background: var(--ink); color: var(--white); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.topnav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 20px; padding: calc(env(safe-area-inset-top) + 8px) var(--pad) 8px; background: var(--ink); color: var(--white); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .topnav a { display: inline-flex; align-items: center; min-height: 44px; }
 .topnav nav { display: flex; flex-wrap: wrap; column-gap: 20px; letter-spacing: 0.04em; }
 .topnav nav a.active { color: var(--yellow); }
@@ -91,10 +90,6 @@ button:disabled { opacity: 0.35; cursor: default; }
   font-size: 1.85rem; font-weight: 900; font-stretch: 75%; text-transform: uppercase; letter-spacing: -0.01em;
   position: sticky; bottom: 0; z-index: 5; transition: background 0.15s;
 }
-/* The bar stays its normal size on wide screens. */
-.cta { zoom: calc(1 / var(--zoom, 1)); }
-/* Dropdowns and the upload box too. */
-.app select, .upload { zoom: calc(1 / var(--zoom, 1)); }
 .cta:active:not(:disabled) { background: #2a2a2a; }
 .cta:disabled { opacity: 1; color: rgba(255, 255, 255, 0.35); }
 .cta span { font-stretch: 100%; }

@@ -86,7 +86,7 @@ export default function DataPage() {
       <div className="flood flood-scroll">
         <h1 className="mega">Data.</h1>
 
-        <section className="card upload">
+        <section className="card">
           <p className="label">Upload a CSV file</p>
           <input type="file" accept=".csv,text/csv" onChange={(e) => void onFile(e.target.files?.[0])} disabled={progress !== null} />
           {parsed && (
