@@ -49,7 +49,6 @@ export default function App() {
             {t.label}
           </NavLink>
         ))}
-        <p className="tabs-foot">Synthetic data. Counts per clinic only, no patient names.</p>
       </nav>
     </div>
   );
